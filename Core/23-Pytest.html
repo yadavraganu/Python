@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="pytest: Testing Python Applications — Python Core technical guide." name="description"/><title>pytest: Testing Python Applications | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Engineering practice and architecture</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Engineering practice and architecture</div><h1>pytest: Testing Python Applications</h1><div class="hero-meta"><span class="pill">CHAPTER 23</span><span class="pill">ENGINEERING PRACTICE AND ARCHITECTURE</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-how-pytest-works">1. How pytest Works</a><a href="#2-installing-running-and-project-layout">2. Installing, Running, and Project Layout</a><a href="#3-configuration">3. Configuration</a><a href="#4-test-discovery-and-selection">4. Test Discovery and Selection</a><a href="#5-writing-assertions">5. Writing Assertions</a><a href="#6-testing-exceptions-and-warnings">6. Testing Exceptions and Warnings</a><a href="#7-fixtures">7. Fixtures</a><a href="#8-parametrization">8. Parametrization</a><a href="#9-markers">9. Markers</a><a href="#10-built-in-fixtures">10. Built-in Fixtures</a><a href="#11-mocking-and-test-isolation">11. Mocking and Test Isolation</a><a href="#12-async-tests">12. Async Tests</a><a href="#13-plugins-youll-actually-use">13. Plugins You'll Actually Use</a><a href="#14-customizing-pytest-with-hooks-and-conftestpy">14. Customizing pytest with Hooks and `conftest.py`</a><a href="#15-working-with-unittest-and-legacy-style">15. Working With `unittest` and Legacy Style</a><a href="#16-debugging-and-reading-output">16. Debugging and Reading Output</a><a href="#17-running-pytest-well-in-ci">17. Running pytest Well in CI</a><a href="#18-common-pitfalls">18. Common Pitfalls</a><a href="#19-interview-questions-and-answers">19. Interview Questions and Answers</a><a href="#quick-reference">Quick Reference</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><h2 class="section-anchor" id="1-how-pytest-works">1. How pytest Works</h2>
+<p>Understanding the pipeline explains most "why did pytest do that?" moments.</p>
+<ol>
+<li><strong>Startup:</strong> pytest finds the <strong>rootdir</strong> and a <strong>config file</strong>, loads built-in and third-party plugins, and imports <code>conftest.py</code> files.</li>
+<li><strong>Collection:</strong> it walks the filesystem and imports test modules, building a tree: <em>Session → Directory/Package → Module → Class → Function</em>. Each leaf is a test <strong>item</strong> with a <strong>node ID</strong> like <code>tests/test_cart.py::TestCart::test_add</code>. <strong>Parametrization happens here</strong>, so a parametrized test becomes several items.</li>
+<li><strong>Run, per item:</strong> <em>setup</em> (fixtures are created) → <em>call</em> (your test body) → <em>teardown</em> (fixtures are finalized in reverse order). Each phase can pass, fail, or be skipped, and a failure in setup is reported as an <strong>error</strong>, not a failure.</li>
+<li><strong>Reporting:</strong> results are summarized, and the process exits with a code.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Exit code</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>All tests passed</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Some tests failed</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Run interrupted (e.g. Ctrl+C)</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Internal error</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Command-line usage error</td>
+</tr>
+<tr>
+<td>5</td>
+<td>No tests were collected</td>
+</tr>
+</tbody>
+</table>
+<p>Exit code 5 matters in CI: a typo in a path can make "zero tests ran" look like a pass if your script ignores the code.</p>
+<h2 class="section-anchor" id="2-installing-running-and-project-layout">2. Installing, Running, and Project Layout</h2>
+<pre><code class="language-bash">pip<span class="w"> </span>install<span class="w"> </span>pytest
+
+pytest<span class="w">                              </span><span class="c1"># discover and run everything from the rootdir</span>
+python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w">                    </span><span class="c1"># same, but also adds the current directory to sys.path</span>
+pytest<span class="w"> </span>tests/test_cart.py<span class="w">           </span><span class="c1"># one file</span>
+pytest<span class="w"> </span>tests/test_cart.py::TestCart::test_add<span class="w">          </span><span class="c1"># one test, by node ID</span>
+pytest<span class="w"> </span><span class="s2">"tests/test_pricing.py::test_apply_discount[100-25-75.0]"</span><span class="w">   </span><span class="c1"># one parametrized case (quote the brackets)</span>
+</code></pre>
+<p><strong><code>pytest</code> vs <code>python -m pytest</code>:</strong> the second form puts your current directory on <code>sys.path</code>, which can make imports "just work" locally and then fail in CI. Prefer an editable install (below) so both behave the same.</p>
+<h3 class="section-anchor" id="recommended-layout-src-layout">Recommended layout (<code>src/</code> layout)</h3>
+<pre><code>my_project/
+├── pyproject.toml
+├── src/
+│   └── shop/
+│       ├── __init__.py
+│       ├── pricing.py
+│       └── cart.py
+└── tests/
+    ├── conftest.py            # shared fixtures and hooks
+    ├── test_pricing.py
+    ├── test_cart.py
+    └── integration/
+        ├── conftest.py        # fixtures only for this directory
+        └── test_checkout.py
+</code></pre>
+<p>Make the package importable by installing it in editable mode:</p>
+<pre><code class="language-bash">pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</code></pre>
+<p>or, as a lighter alternative, tell pytest where to look with the <code>pythonpath</code> option (section 3).</p>
+<h3 class="section-anchor" id="import-modes-and-duplicate-file-names">Import modes and duplicate file names</h3>
+<p>By default pytest uses <code>--import-mode=prepend</code>: it inserts each test file's root directory at the front of <code>sys.path</code> and imports it. Two consequences:</p>
+<ul>
+<li><strong>Without <code>__init__.py</code></strong>, test files must have <strong>unique base names</strong> across the whole suite. Two <code>tests/a/test_utils.py</code> and <code>tests/b/test_utils.py</code> files raise an <em>import file mismatch</em> error.</li>
+<li><strong>With <code>__init__.py</code></strong> in the test directories, modules are imported by their full package path, so duplicate base names are fine.</li>
+</ul>
+<p><code>--import-mode=importlib</code> avoids touching <code>sys.path</code> and relaxes both rules (it was substantially improved in ). Tests can't import each other in that mode, which is usually the right constraint.</p>
+<h2 class="section-anchor" id="3-configuration">3. Configuration</h2>
+<p>pytest reads one configuration file. <strong>The first match wins</strong>, searching the starting directory and then each parent, in this precedence order (current docs):</p>
+<ol>
+<li><code>pytest.toml</code></li>
+<li><code>.pytest.toml</code></li>
+<li><code>pytest.ini</code></li>
+<li><code>.pytest.ini</code></li>
+<li><code>pyproject.toml</code> (with a <code>[tool.pytest]</code> or <code>[tool.pytest.ini_options]</code> table)</li>
+<li><code>tox.ini</code> (needs a <code>[pytest]</code> section)</li>
+<li><code>setup.cfg</code> (needs a <code>[tool:pytest]</code> section)</li>
+</ol>
+<p><code>-c FILE</code> forces a specific file, and its directory becomes the rootdir. Since  pytest also <strong>warns</strong> if configuration is spread across more than one file, because only one is ever used. The header of every run prints <code>rootdir:</code> and <code>configfile:</code> so you can always see which was picked.</p>
+<h3 class="section-anchor" id="native-toml-configuration">Native TOML Configuration</h3>
+<pre><code class="language-toml"><span class="c1"># pyproject.toml</span>
+<span class="k">[tool.pytest]</span>
+<span class="n">minversion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="n">testpaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tests"</span><span class="p">]</span>
+<span class="n">pythonpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src"</span><span class="p">]</span>
+<span class="n">addopts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"-ra"</span><span class="p">,</span><span class="w"> </span><span class="s2">"--strict-markers"</span><span class="p">]</span>
+<span class="n">markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"slow: marks tests as slow (deselect with -m 'not slow')"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"integration: needs external services"</span><span class="p">,</span>
+<span class="p">]</span>
+<span class="n">filterwarnings</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"error"</span><span class="p">]</span>
+</code></pre>
+<p>Values use real TOML types (lists are lists). A standalone <code>pytest.toml</code> or <code>.pytest.toml</code> uses a <code>[pytest]</code> table instead of <code>[tool.pytest]</code>.</p>
+<h3 class="section-anchor" id="ini-compatibility-mode-works-on-all-supported-versions">INI-compatibility mode (works on all supported versions)</h3>
+<pre><code class="language-toml"><span class="c1"># pyproject.toml</span>
+<span class="k">[tool.pytest.ini_options]</span>
+<span class="n">minversion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">""</span>
+<span class="n">testpaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"tests"</span><span class="p">]</span>
+<span class="n">pythonpath</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src"</span><span class="p">]</span>
+<span class="n">addopts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"-ra --strict-markers"</span>
+<span class="n">markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">    </span><span class="s2">"slow: marks tests as slow"</span><span class="p">,</span>
+<span class="w">    </span><span class="s2">"integration: needs external services"</span><span class="p">,</span>
+<span class="p">]</span>
+</code></pre>
+<p>Here every value is treated as a string or list of strings. The two tables <strong>cannot be used together</strong>, and <code>[tool.pytest.ini_options]</code> remains supported.</p>
+<pre><code class="language-ini"><span class="c1"># pytest.ini</span>
+<span class="k">[pytest]</span>
+<span class="na">minversion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s"></span>
+<span class="na">testpaths</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">tests</span>
+<span class="na">addopts</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">-ra --strict-markers</span>
+<span class="na">markers</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="na">slow</span><span class="o">:</span><span class="w"> </span><span class="s">marks tests as slow</span>
+<span class="w">    </span><span class="na">integration</span><span class="o">:</span><span class="w"> </span><span class="s">needs external services</span>
+</code></pre>
+<h3 class="section-anchor" id="options-worth-knowing">Options worth knowing</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>testpaths</code></td>
+<td>Where to look when you run plain <code>pytest</code></td>
+</tr>
+<tr>
+<td><code>pythonpath</code></td>
+<td>Extra <code>sys.path</code> entries (e.g. <code>src</code>)</td>
+</tr>
+<tr>
+<td><code>addopts</code></td>
+<td>Command-line flags always applied</td>
+</tr>
+<tr>
+<td><code>markers</code></td>
+<td>Register custom markers</td>
+</tr>
+<tr>
+<td><code>filterwarnings</code></td>
+<td>Turn warnings into errors, or ignore specific ones</td>
+</tr>
+<tr>
+<td><code>python_files</code>, <code>python_classes</code>, <code>python_functions</code></td>
+<td>Change the discovery naming rules</td>
+</tr>
+<tr>
+<td><code>norecursedirs</code></td>
+<td>Directories to skip</td>
+</tr>
+<tr>
+<td><code>minversion</code>, <code>required_plugins</code></td>
+<td>Fail early if pytest or a plugin is too old or missing</td>
+</tr>
+<tr>
+<td><code>xfail_strict</code> / <code>strict_xfail</code></td>
+<td>Make unexpected passes of <code>xfail</code> tests fail</td>
+</tr>
+<tr>
+<td><code>log_cli</code>, <code>log_cli_level</code></td>
+<td>Show log records live while tests run</td>
+</tr>
+<tr>
+<td><code>tmp_path_retention_count</code> (default 3), <code>tmp_path_retention_policy</code> (<code>all</code>, <code>failed</code>, <code>none</code>; default <code>all</code>)</td>
+<td>How many runs of <code>tmp_path</code> directories to keep, and for which outcomes</td>
+</tr>
+<tr>
+<td><code>collect_imported_tests</code></td>
+<td>Set <code>false</code> to collect only tests <em>defined</em> in a file, not ones it merely imports</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Strict mode:</strong> the single option <code>strict = true</code> turns on <code>strict_config</code> (config problems are errors), <code>strict_markers</code> (unknown markers are errors), <code>strict_xfail</code> (an unexpected pass of an <code>xfail</code> test fails) and <code>strict_parametrization_ids</code> (duplicate parametrization IDs are an error) together. The docs advise enabling it only when you pin your pytest version, because future releases may add more strictness options to it. The individual flags work on older versions too (<code>--strict-markers</code>, <code>--strict-config</code>).</p>
+<p>Override any option from the command line with <code>-o name=value</code>, and put one-off flags in the <code>PYTEST_ADDOPTS</code> environment variable.</p>
+<h2 class="section-anchor" id="4-test-discovery-and-selection">4. Test Discovery and Selection</h2>
+<p>By default pytest collects:</p>
+<ul>
+<li>files named <code>test_*.py</code> or <code>*_test.py</code></li>
+<li>functions and methods whose names start with <code>test</code></li>
+<li>classes whose names start with <code>Test</code> <strong>and have no <code>__init__</code></strong> (otherwise pytest warns it can't collect them)</li>
+</ul>
+<p>A function named <code>check_total</code> is <strong>silently never run</strong>. That is the most common "my test isn't running" cause. <code>pytest --collect-only -q</code> prints exactly what was collected.</p>
+<h3 class="section-anchor" id="selecting-tests">Selecting tests</h3>
+<pre><code class="language-bash">pytest<span class="w"> </span>-k<span class="w"> </span><span class="s2">"cart and not slow"</span><span class="w">       </span><span class="c1"># by name (substring, case-insensitive) with and/or/not</span>
+pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"integration"</span><span class="w">             </span><span class="c1"># by marker</span>
+pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span><span class="w">                </span><span class="c1"># marker expressions</span>
+pytest<span class="w"> </span>--lf<span class="w">                         </span><span class="c1"># only the tests that failed last run</span>
+pytest<span class="w"> </span>--ff<span class="w">                         </span><span class="c1"># failed first, then the rest</span>
+pytest<span class="w"> </span>--nf<span class="w">                         </span><span class="c1"># new files/tests first</span>
+pytest<span class="w"> </span>--sw<span class="w">                         </span><span class="c1"># stepwise: stop at first failure, resume from there next time</span>
+pytest<span class="w"> </span>-x<span class="w">                           </span><span class="c1"># stop after the first failure</span>
+pytest<span class="w"> </span>--maxfail<span class="o">=</span><span class="m">3</span><span class="w">                  </span><span class="c1"># stop after 3 failures</span>
+pytest<span class="w"> </span>@args.txt<span class="w">                    </span><span class="c1"># read arguments from a file</span>
+</code></pre>
+<p><code>--lf</code>, <code>--ff</code>, <code>--nf</code> and <code>--sw</code> rely on the cache stored in <code>.pytest_cache/</code> (add it to <code>.gitignore</code>; clear it with <code>--cache-clear</code>).</p>
+<h3 class="section-anchor" id="class-based-tests">Class-based tests</h3>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">TestCart</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_new_cart_is_empty</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">Cart</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre>
+<p>pytest creates a <strong>new instance of the class for every test method</strong>, so instance attributes set in one test never leak into another. Don't write <code>__init__</code>; use fixtures for setup.</p>
+<h2 class="section-anchor" id="5-writing-assertions">5. Writing Assertions</h2>
+<p>pytest uses the plain <code>assert</code> statement. At import time it <strong>rewrites</strong> the assertion in test modules to capture the intermediate values, so a failure explains itself:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_discount</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">apply_discount</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">25</span><span class="p">)</span> <span class="o">==</span> <span class="mi">70</span>
+</code></pre>
+<p>A failure looks roughly like this (exact layout varies by version):</p>
+<pre><code>&gt;       assert apply_discount(100, 25) == 70
+E       assert 75.0 == 70
+E        +  where 75.0 = apply_discount(100, 25)
+</code></pre>
+<p>Lists, dicts, sets and long strings get a readable diff. In  the <code>assertion_text_diff_style</code> option can show string failures as separate <code>Left:</code> and <code>Right:</code> blocks instead of an <code>ndiff</code>. Use <code>-v</code> or <code>-vv</code> for more detail.</p>
+<h3 class="section-anchor" id="where-rewriting-applies">Where rewriting applies</h3>
+<p>Rewriting happens for <strong>test modules, <code>conftest.py</code> files, and plugins</strong> that pytest imports. A helper module that tests import (say <code>tests/helpers.py</code> with its own <code>assert</code>s) is <strong>not</strong> rewritten, so its assertion failures are bare. Fix that by registering it <em>before</em> it is imported:</p>
+<pre><code class="language-python"><span class="c1"># conftest.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="n">pytest</span><span class="o">.</span><span class="n">register_assert_rewrite</span><span class="p">(</span><span class="s2">"tests.helpers"</span><span class="p">)</span>
+</code></pre>
+<p>Disable rewriting with <code>--assert=plain</code> (or a <code>PYTEST_DONT_REWRITE</code> marker in a module docstring) if it ever causes trouble.</p>
+<h3 class="section-anchor" id="custom-failure-messages">Custom failure messages</h3>
+<pre><code class="language-python"><span class="k">assert</span> <span class="n">response</span><span class="o">.</span><span class="n">status_code</span> <span class="o">==</span> <span class="mi">200</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"unexpected body: </span><span class="si">{</span><span class="n">response</span><span class="o">.</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+</code></pre>
+<h3 class="section-anchor" id="classic-traps">Classic traps</h3>
+<pre><code class="language-python"><span class="k">assert</span> <span class="p">(</span><span class="n">x</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"x should be one"</span><span class="p">)</span>   <span class="c1"># always true! A non-empty tuple is truthy.</span>
+</code></pre>
+<p>Python emits a <code>SyntaxWarning</code> ("assertion is always true, perhaps remove parentheses?") for this. Write <code>assert x == 1, "message"</code>.</p>
+<h3 class="section-anchor" id="comparing-floats-pytestapprox">Comparing floats: <code>pytest.approx</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_float_sum</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">0.3</span><span class="p">)</span>             <span class="c1"># default tolerance: relative 1e-6, absolute 1e-12</span>
+    <span class="k">assert</span> <span class="mf">2.0</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mf">2.05</span><span class="p">,</span> <span class="nb">abs</span><span class="o">=</span><span class="mf">0.1</span><span class="p">)</span>         <span class="c1"># explicit absolute tolerance</span>
+    <span class="k">assert</span> <span class="p">[</span><span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">]</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">([</span><span class="mf">0.3</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">])</span>            <span class="c1"># sequences</span>
+    <span class="k">assert</span> <span class="p">{</span><span class="s2">"a"</span><span class="p">:</span> <span class="mf">0.1</span> <span class="o">+</span> <span class="mf">0.2</span><span class="p">}</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">({</span><span class="s2">"a"</span><span class="p">:</span> <span class="mf">0.3</span><span class="p">})</span>            <span class="c1"># dicts (values)</span>
+    <span class="k">assert</span> <span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="s2">"nan"</span><span class="p">),</span> <span class="n">nan_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre>
+<p><code>approx</code> only supports equality comparison. Since  it also compares <code>datetime</code> and <code>timedelta</code> values, but you must pass an explicit <code>abs</code> tolerance as a <code>timedelta</code>.</p>
+<h3 class="section-anchor" id="tests-should-return-none">Tests Should Return None</h3>
+<p>Since  a test that returns anything other than <code>None</code> <strong>fails</strong> (it used to warn), and a test function containing <code>yield</code> is an explicit error. Don't <code>return</code> a boolean from a test; assert it.</p>
+<h2 class="section-anchor" id="6-testing-exceptions-and-warnings">6. Testing Exceptions and Warnings</h2>
+<h3 class="section-anchor" id="pytestraises"><code>pytest.raises</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_discount_rejects_bad_percent</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"between 0 and 100"</span><span class="p">):</span>
+        <span class="n">apply_discount</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">150</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>match</code> is searched in <code>str(exception)</code> with <strong><code>re.search</code></strong>, so it's a regex: escape metacharacters (<code>re.escape(...)</code>) when you want a literal match. A <code>|</code> in a pattern means alternation.</li>
+<li>Keep the <code>with</code> block to <strong>one statement that should raise</strong>. If setup code inside the block can raise the same exception, the test passes for the wrong reason.</li>
+<li>Capture details with <code>as</code>:</li>
+</ul>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_error_details</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">KeyError</span><span class="p">)</span> <span class="k">as</span> <span class="n">excinfo</span><span class="p">:</span>
+        <span class="n">Cart</span><span class="p">()</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="s2">"missing"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">excinfo</span><span class="o">.</span><span class="n">type</span> <span class="ow">is</span> <span class="ne">KeyError</span>
+    <span class="k">assert</span> <span class="n">excinfo</span><span class="o">.</span><span class="n">value</span><span class="o">.</span><span class="n">args</span> <span class="o">==</span> <span class="p">(</span><span class="s2">"missing"</span><span class="p">,)</span>
+</code></pre>
+<p><code>excinfo</code> is an <code>ExceptionInfo</code>: <code>.type</code>, <code>.value</code>, <code>.traceback</code>, and <code>.match(regex)</code>.</p>
+<p>For exception groups, <code>pytest.RaisesGroup</code> is the counterpart of <code>except*</code>:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_group</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">RaisesGroup</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">TypeError</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">ExceptionGroup</span><span class="p">(</span><span class="s2">"boom"</span><span class="p">,</span> <span class="p">[</span><span class="ne">ValueError</span><span class="p">(</span><span class="s2">"a"</span><span class="p">),</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"b"</span><span class="p">)])</span>
+</code></pre>
+<h3 class="section-anchor" id="warnings">Warnings</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span><span class="o">,</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_old_api_warns</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">warns</span><span class="p">(</span><span class="ne">DeprecationWarning</span><span class="p">,</span> <span class="n">match</span><span class="o">=</span><span class="s2">"use new_api"</span><span class="p">):</span>
+        <span class="n">warnings</span><span class="o">.</span><span class="n">warn</span><span class="p">(</span><span class="s2">"use new_api instead"</span><span class="p">,</span> <span class="ne">DeprecationWarning</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_no_warning_emitted</span><span class="p">(</span><span class="n">recwarn</span><span class="p">):</span>
+    <span class="n">do_something</span><span class="p">()</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">recwarn</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span>          <span class="c1"># `recwarn` records all warnings in the test</span>
+</code></pre>
+<p><code>pytest.deprecated_call()</code> is shorthand for expecting a <code>DeprecationWarning</code> or <code>PendingDeprecationWarning</code>. To treat warnings as errors project-wide, use <code>filterwarnings = ["error"]</code> in config or run with <code>-W error</code>; to relax one test, use <code>@pytest.mark.filterwarnings("ignore:some text:UserWarning")</code>.</p>
+<h3 class="section-anchor" id="imperative-outcomes">Imperative outcomes</h3>
+<pre><code class="language-python"><span class="n">pytest</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="s2">"reason"</span><span class="p">)</span>                       <span class="c1"># skip from inside a test or fixture</span>
+<span class="n">pytest</span><span class="o">.</span><span class="n">xfail</span><span class="p">(</span><span class="s2">"known bug"</span><span class="p">)</span>                   <span class="c1"># mark as expected failure imperatively</span>
+<span class="n">pytest</span><span class="o">.</span><span class="n">fail</span><span class="p">(</span><span class="s2">"explicit failure message"</span><span class="p">)</span>
+<span class="n">np</span> <span class="o">=</span> <span class="n">pytest</span><span class="o">.</span><span class="n">importorskip</span><span class="p">(</span><span class="s2">"numpy"</span><span class="p">,</span> <span class="n">minversion</span><span class="o">=</span><span class="s2">"1.26"</span><span class="p">)</span>    <span class="c1"># skip if missing or too old</span>
+</code></pre>
+<p>At module level, <code>pytest.skip("reason", allow_module_level=True)</code> skips the whole file.</p>
+<h2 class="section-anchor" id="7-fixtures">7. Fixtures</h2>
+<p>A <strong>fixture</strong> is a function that provides a resource to a test. Instead of calling it, the test <strong>declares it as a parameter by name</strong> and pytest injects the result. This is dependency injection, and it replaces <code>setUp</code>/<code>tearDown</code> with something composable.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.cart</span><span class="w"> </span><span class="kn">import</span> <span class="n">Cart</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cart</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">Cart</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_empty_cart_total</span><span class="p">(</span><span class="n">cart</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">cart</span><span class="o">.</span><span class="n">total</span> <span class="o">==</span> <span class="mi">0</span>
+</code></pre>
+<h3 class="section-anchor" id="setup-and-teardown-with-yield">Setup and teardown with <code>yield</code></h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">db</span><span class="p">():</span>
+    <span class="n">conn</span> <span class="o">=</span> <span class="n">FakeDB</span><span class="p">()</span>          <span class="c1"># setup</span>
+    <span class="k">yield</span> <span class="n">conn</span>               <span class="c1"># the test runs here; this value is what the test receives</span>
+    <span class="n">conn</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>             <span class="c1"># teardown: runs even if the test failed</span>
+</code></pre>
+<p>Code after <code>yield</code> always runs. Wrap risky setup in <code>try</code>/<code>finally</code> if part of the setup can fail after something is already allocated.</p>
+<h3 class="section-anchor" id="ordering-rules">Ordering rules</h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">a</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"setup a"</span><span class="p">);</span> <span class="k">yield</span><span class="p">;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"teardown a"</span><span class="p">)</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">b</span><span class="p">(</span><span class="n">a</span><span class="p">):</span>                    <span class="c1"># b depends on a</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"setup b"</span><span class="p">);</span> <span class="k">yield</span><span class="p">;</span> <span class="nb">print</span><span class="p">(</span><span class="s2">"teardown b"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_order</span><span class="p">(</span><span class="n">b</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"test"</span><span class="p">)</span>
+<span class="c1"># setup a, setup b, test, teardown b, teardown a</span>
+</code></pre>
+<ul>
+<li>A fixture's dependencies are set up first, and <strong>teardown runs in reverse order of setup</strong>.</li>
+<li><strong>Higher-scoped fixtures are set up before lower-scoped ones</strong>, and <code>autouse</code> fixtures come before others within the same scope.</li>
+<li>A fixture is created at most once per its scope, no matter how many tests or other fixtures request it.</li>
+</ul>
+<h3 class="section-anchor" id="scopes">Scopes</h3>
+<table>
+<thead>
+<tr>
+<th>Scope</th>
+<th>The fixture is created...</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>function</code> (default)</td>
+<td>once per test</td>
+</tr>
+<tr>
+<td><code>class</code></td>
+<td>once per test class</td>
+</tr>
+<tr>
+<td><code>module</code></td>
+<td>once per test file</td>
+</tr>
+<tr>
+<td><code>package</code></td>
+<td>once per test package</td>
+</tr>
+<tr>
+<td><code>session</code></td>
+<td>once per run</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="s2">"session"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">expensive_client</span><span class="p">():</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">connect</span><span class="p">()</span>       <span class="c1"># slow, so share it</span>
+    <span class="k">yield</span> <span class="n">client</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+</code></pre>
+<p><strong>A fixture can only depend on fixtures of the same or a wider scope.</strong> A <code>session</code> fixture requesting a <code>function</code> fixture raises <code>ScopeMismatch</code>, because the narrower value would be torn down while the wider one still holds it.</p>
+<p><strong>Mutable shared state is the classic scope bug.</strong> If a <code>module</code>- or <code>session</code>-scoped fixture returns a list or dict and one test mutates it, later tests see the mutation, and tests pass alone but fail together. Return immutable data, a factory, or keep that fixture function-scoped.</p>
+<p><strong>Dynamic scope:</strong> pass a callable that receives <code>(fixture_name, config)</code>:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">determine_scope</span><span class="p">(</span><span class="n">fixture_name</span><span class="p">,</span> <span class="n">config</span><span class="p">):</span>
+    <span class="k">return</span> <span class="s2">"session"</span> <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s2">"--reuse-db"</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span> <span class="k">else</span> <span class="s2">"function"</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">scope</span><span class="o">=</span><span class="n">determine_scope</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">database</span><span class="p">():</span> <span class="o">...</span>
+</code></pre>
+<h3 class="section-anchor" id="fixtures-that-take-parameters">Fixtures that take parameters</h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">params</span><span class="o">=</span><span class="p">[</span><span class="s2">"sqlite"</span><span class="p">,</span> <span class="s2">"memory"</span><span class="p">],</span> <span class="n">ids</span><span class="o">=</span><span class="p">[</span><span class="s2">"sql"</span><span class="p">,</span> <span class="s2">"mem"</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">backend</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">make_backend</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">param</span><span class="p">)</span>       <span class="c1"># `request.param` holds the current value</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_roundtrip</span><span class="p">(</span><span class="n">backend</span><span class="p">):</span>                  <span class="c1"># runs twice: test_roundtrip[sql], test_roundtrip[mem]</span>
+    <span class="k">assert</span> <span class="n">backend</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">backend</span><span class="o">.</span><span class="n">put</span><span class="p">(</span><span class="s2">"x"</span><span class="p">))</span> <span class="o">==</span> <span class="s2">"x"</span>
+</code></pre>
+<p>Every test that uses <code>backend</code> runs once per param. This is the right tool when <strong>the dependency varies</strong> (which database, which client), and <code>@pytest.mark.parametrize</code> is right when <strong>the data varies</strong>.</p>
+<h3 class="section-anchor" id="the-request-object">The <code>request</code> object</h3>
+<p><code>request</code> is a built-in fixture describing the requesting context:</p>
+<table>
+<thead>
+<tr>
+<th>Attribute / method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>request.param</code></td>
+<td>Current value in a parametrized fixture</td>
+</tr>
+<tr>
+<td><code>request.node</code></td>
+<td>The test item (read markers with <code>request.node.get_closest_marker("name")</code>)</td>
+</tr>
+<tr>
+<td><code>request.config</code></td>
+<td>The pytest config (<code>request.config.getoption("--flag")</code>)</td>
+</tr>
+<tr>
+<td><code>request.addfinalizer(fn)</code></td>
+<td>Register teardown to run after the fixture (alternative to <code>yield</code>)</td>
+</tr>
+<tr>
+<td><code>request.getfixturevalue("name")</code></td>
+<td>Request another fixture <strong>dynamically</strong> at run time</td>
+</tr>
+<tr>
+<td><code>request.scope</code>, <code>request.module</code>, <code>request.cls</code>, <code>request.instance</code></td>
+<td>Information about where the fixture is being used</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">user</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="n">marker</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">get_closest_marker</span><span class="p">(</span><span class="s2">"admin"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">make_user</span><span class="p">(</span><span class="n">admin</span><span class="o">=</span><span class="n">marker</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">)</span>
+</code></pre>
+<p><code>getfixturevalue</code> is useful when the choice of fixture depends on a parameter. <strong>Don't call it during teardown</strong> to pull in a fixture that wasn't already requested: that's deprecated in  and becomes an error in pytest 10.</p>
+<h3 class="section-anchor" id="autouse-and-usefixtures">Autouse and <code>usefixtures</code></h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">autouse</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">clean_environment</span><span class="p">(</span><span class="n">monkeypatch</span><span class="p">):</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">delenv</span><span class="p">(</span><span class="s2">"APP_DEBUG"</span><span class="p">,</span> <span class="n">raising</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+</code></pre>
+<p>An <strong>autouse</strong> fixture runs for every test in its scope without being requested. It is powerful and invisible, so keep it to genuinely universal setup. To apply a fixture to specific tests without taking its value, use the marker:</p>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">usefixtures</span><span class="p">(</span><span class="s2">"clean_environment"</span><span class="p">)</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestSettings</span><span class="p">:</span> <span class="o">...</span>
+</code></pre>
+<h3 class="section-anchor" id="factory-fixtures">Factory fixtures</h3>
+<p>When a test needs several variants of an object, return a function:</p>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_cart</span><span class="p">():</span>
+    <span class="n">carts</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">_make</span><span class="p">(</span><span class="o">**</span><span class="n">items</span><span class="p">):</span>
+        <span class="n">cart</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
+        <span class="k">for</span> <span class="n">sku</span><span class="p">,</span> <span class="n">price</span> <span class="ow">in</span> <span class="n">items</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">cart</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">sku</span><span class="p">,</span> <span class="n">price</span><span class="p">)</span>
+        <span class="n">carts</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">cart</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">cart</span>
+    <span class="k">yield</span> <span class="n">_make</span>
+    <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">carts</span><span class="p">:</span>          <span class="c1"># teardown can clean up everything the factory made</span>
+        <span class="n">c</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_total_of_two_items</span><span class="p">(</span><span class="n">make_cart</span><span class="p">):</span>
+    <span class="n">cart</span> <span class="o">=</span> <span class="n">make_cart</span><span class="p">(</span><span class="n">apple</span><span class="o">=</span><span class="mf">1.5</span><span class="p">,</span> <span class="n">pear</span><span class="o">=</span><span class="mf">2.0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">cart</span><span class="o">.</span><span class="n">total</span> <span class="o">==</span> <span class="mf">3.5</span>
+</code></pre>
+<h3 class="section-anchor" id="conftestpy-and-fixture-visibility"><code>conftest.py</code> and fixture visibility</h3>
+<p>Fixtures defined in a <code>conftest.py</code> are available to every test in that directory <strong>and below</strong>, with <strong>no import</strong>. This is the standard way to share fixtures.</p>
+<ul>
+<li>Multiple <code>conftest.py</code> files can exist at different depths.</li>
+<li>A fixture with the same name defined <strong>closer to the test overrides</strong> the one further away (conftest → module → class), and the closer fixture can request the overridden one by its own name.</li>
+<li>Don't import fixtures from one test file into another. Move them to a <code>conftest.py</code>.</li>
+<li><code>pytest_plugins = [...]</code> is only allowed in the top-level (rootdir) <code>conftest.py</code>.</li>
+</ul>
+<pre><code class="language-python"><span class="c1"># tests/conftest.py</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">():</span>
+    <span class="k">return</span> <span class="n">Client</span><span class="p">(</span><span class="s2">"prod-like"</span><span class="p">)</span>
+
+<span class="c1"># tests/integration/conftest.py</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">(</span><span class="n">client</span><span class="p">):</span>                 <span class="c1"># overrides, but wraps the parent fixture</span>
+    <span class="n">client</span><span class="o">.</span><span class="n">enable_debug</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">client</span>
+</code></pre>
+<h3 class="section-anchor" id="class-scoped-fixtures">Class-Scoped Fixtures</h3>
+<p>A fixture with <code>scope="class"</code> defined as an <strong>instance method</strong> sets attributes on a different instance than the one the test methods get, which silently breaks it. Defining one without <code>@classmethod</code> is deprecated in . Use a <code>@classmethod</code>, or a normal class-scoped fixture function that returns a value.</p>
+<h3 class="section-anchor" id="naming-and-inspecting-fixtures">Naming and inspecting fixtures</h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"cart"</span><span class="p">)</span>         <span class="c1"># avoids shadowing warnings when the function is named differently</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">make_default_cart</span><span class="p">():</span> <span class="o">...</span>
+</code></pre>
+<pre><code class="language-bash">pytest<span class="w"> </span>--fixtures<span class="w">                  </span><span class="c1"># list available fixtures with docstrings</span>
+pytest<span class="w"> </span>--fixtures-per-test<span class="w">         </span><span class="c1"># which fixtures each test uses</span>
+pytest<span class="w"> </span>--setup-show<span class="w">                </span><span class="c1"># print fixture setup/teardown as it happens</span>
+</code></pre>
+<p>In <code>--setup-show</code>, the letter before a fixture name is its scope: <code>F</code> function, <code>C</code> class, <code>M</code> module, <code>P</code> package, <code>S</code> session.</p>
+<h2 class="section-anchor" id="8-parametrization">8. Parametrization</h2>
+<h3 class="section-anchor" id="basics">Basics</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.pricing</span><span class="w"> </span><span class="kn">import</span> <span class="n">apply_discount</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
+    <span class="s2">"price, percent, expected"</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mf">75.0</span><span class="p">),</span>
+        <span class="p">(</span><span class="mf">19.99</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mf">17.99</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">50</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+        <span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mf">0.0</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_apply_discount</span><span class="p">(</span><span class="n">price</span><span class="p">,</span> <span class="n">percent</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">apply_discount</span><span class="p">(</span><span class="n">price</span><span class="p">,</span> <span class="n">percent</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre>
+<p>Each row becomes its own test, with an ID built from the values (<code>test_apply_discount[100-25-75.0]</code>), so a failure points at the exact case.</p>
+<h3 class="section-anchor" id="test-ids">Test IDs</h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span>
+    <span class="s2">"text, expected"</span><span class="p">,</span>
+    <span class="p">[</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"a"</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"single-char"</span><span class="p">),</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">""</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"empty"</span><span class="p">),</span>
+        <span class="n">pytest</span><span class="o">.</span><span class="n">param</span><span class="p">(</span><span class="s2">"abc"</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="n">marks</span><span class="o">=</span><span class="n">pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xfail</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="s2">"off-by-one bug #12"</span><span class="p">),</span> <span class="nb">id</span><span class="o">=</span><span class="s2">"miscounted"</span><span class="p">),</span>
+    <span class="p">],</span>
+<span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_length</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">expected</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="nb">len</span><span class="p">(</span><span class="n">text</span><span class="p">)</span> <span class="o">==</span> <span class="n">expected</span>
+</code></pre>
+<ul>
+<li>Pass <code>ids=[...]</code> (a list) or <code>ids=some_function</code> to name cases, or set <code>id=</code> on each <code>pytest.param</code>.</li>
+<li><code>pytest.param(..., marks=...)</code> attaches <code>skip</code>/<code>xfail</code>/custom marks to one case.</li>
+<li><strong>Duplicate IDs:</strong> by default pytest makes clashing IDs unique by appending <code>0</code>, <code>1</code>, ... With <code>strict_parametrization_ids</code> a duplicate is a collection <strong>error</strong> instead. Note that <code>1</code> and <code>"1"</code> produce the same ID (<code>1-2</code>), so rows that differ only by type collide; give them explicit <code>id=</code>s.</li>
+</ul>
+<h3 class="section-anchor" id="stacking-decorators-multiplies-cases">Stacking decorators multiplies cases</h3>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">])</span>
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"y"</span><span class="p">,</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">])</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_grid</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span> <span class="o">...</span>             <span class="c1"># 4 tests: every combination</span>
+</code></pre>
+<h3 class="section-anchor" id="indirect-parametrization">Indirect parametrization</h3>
+<p>Route a parameter <em>through a fixture</em> so setup can use it:</p>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">user</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">make_user</span><span class="p">(</span><span class="n">role</span><span class="o">=</span><span class="n">request</span><span class="o">.</span><span class="n">param</span><span class="p">)</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"user"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"admin"</span><span class="p">,</span> <span class="s2">"guest"</span><span class="p">],</span> <span class="n">indirect</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_permissions</span><span class="p">(</span><span class="n">user</span><span class="p">):</span> <span class="o">...</span>
+</code></pre>
+<h3 class="section-anchor" id="generating-parameters-dynamically">Generating parameters dynamically</h3>
+<pre><code class="language-python"><span class="c1"># conftest.py</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_generate_tests</span><span class="p">(</span><span class="n">metafunc</span><span class="p">):</span>
+    <span class="k">if</span> <span class="s2">"backend_name"</span> <span class="ow">in</span> <span class="n">metafunc</span><span class="o">.</span><span class="n">fixturenames</span><span class="p">:</span>
+        <span class="n">metafunc</span><span class="o">.</span><span class="n">parametrize</span><span class="p">(</span><span class="s2">"backend_name"</span><span class="p">,</span> <span class="n">discover_backends</span><span class="p">())</span>
+</code></pre>
+<h3 class="section-anchor" id="parametrize-pitfalls">Parametrize pitfalls</h3>
+<ul>
+<li><strong>Pass a real collection</strong> (a list or tuple) as the argvalues, not a generator or iterator. An iterator is exhausted after the first collection pass, so a second collection (e.g. running <code>pytest.main()</code> twice, or a class-level decorator) gets no cases and tests go missing. This is deprecated in .</li>
+<li>A single argument name with a trailing comma (<code>"arg,"</code>) now behaves like the tuple form <code>("arg",)</code>, treating each value as a tuple to unpack (fixed in ).</li>
+<li>Don't compute expected values with the same logic as the code under test.</li>
+</ul>
+<h3 class="section-anchor" id="subtests">Subtests</h3>
+<p>Parametrization needs the cases at collection time. When you only learn them while the test runs, use the built-in <code>subtests</code> fixture: each failing subtest is reported on its own and the loop continues.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_all_files_have_docstring</span><span class="p">(</span><span class="n">subtests</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">find_python_files</span><span class="p">():</span>
+        <span class="k">with</span> <span class="n">subtests</span><span class="o">.</span><span class="n">test</span><span class="p">(</span><span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">path</span><span class="p">)):</span>
+            <span class="k">assert</span> <span class="n">has_docstring</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+</code></pre>
+<p>The reporting format of subtests may still change, but the usage is stable. It merges the former <code>pytest-subtests</code> plugin into core.</p>
+<h2 class="section-anchor" id="9-markers">9. Markers</h2>
+<h3 class="section-anchor" id="built-in-markers">Built-in markers</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span><span class="o">,</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="s2">"not implemented yet"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_future</span><span class="p">():</span> <span class="o">...</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">skipif</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">platform</span> <span class="o">==</span> <span class="s2">"win32"</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"POSIX only"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_posix_paths</span><span class="p">():</span> <span class="o">...</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">xfail</span><span class="p">(</span><span class="n">raises</span><span class="o">=</span><span class="ne">ZeroDivisionError</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">reason</span><span class="o">=</span><span class="s2">"bug #42"</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_known_bug</span><span class="p">():</span>
+    <span class="mi">1</span> <span class="o">/</span> <span class="mi">0</span>
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Marker</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>skip</code></td>
+<td>Never runs the test</td>
+</tr>
+<tr>
+<td><code>skipif(condition, reason=...)</code></td>
+<td>Skips when the condition is true. With a boolean condition <code>reason</code> is required</td>
+</tr>
+<tr>
+<td><code>xfail(condition, reason, raises, run, strict)</code></td>
+<td>Expected to fail: failure is reported as <strong>xfail</strong>; an unexpected pass is <strong>xpass</strong></td>
+</tr>
+<tr>
+<td><code>parametrize</code></td>
+<td>See section 8</td>
+</tr>
+<tr>
+<td><code>usefixtures</code></td>
+<td>Apply fixtures without taking their values</td>
+</tr>
+<tr>
+<td><code>filterwarnings</code></td>
+<td>Per-test warning filters</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>raises=</code></strong> limits the expectation to specific exception types, so an unrelated crash still fails the test.</li>
+<li><strong><code>strict=True</code></strong> (or <code>xfail_strict</code> / <code>strict_xfail</code> config) turns an unexpected pass into a failure, which stops stale <code>xfail</code> markers from hiding fixed bugs.</li>
+<li><strong><code>run=False</code></strong> doesn't execute the test at all (useful if it crashes the interpreter).</li>
+</ul>
+<h3 class="section-anchor" id="custom-markers">Custom markers</h3>
+<p>Register them, or pytest warns about unknown marks (and <code>--strict-markers</code> turns that into an error):</p>
+<pre><code class="language-toml"><span class="c1"># pyproject.toml</span>
+<span class="k">[tool.pytest.ini_options]</span>
+<span class="n">markers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"slow: takes more than a second"</span><span class="p">,</span><span class="w"> </span><span class="s2">"integration: needs external services"</span><span class="p">]</span>
+</code></pre>
+<pre><code class="language-python"><span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">slow</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_big_import</span><span class="p">():</span> <span class="o">...</span>
+</code></pre>
+<pre><code class="language-bash">pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"not slow"</span>
+pytest<span class="w"> </span>-m<span class="w"> </span><span class="s2">"integration and not slow"</span>
+pytest<span class="w"> </span>--markers<span class="w">                     </span><span class="c1"># list all registered markers</span>
+</code></pre>
+<h3 class="section-anchor" id="marking-classes-and-whole-modules">Marking classes and whole modules</h3>
+<pre><code class="language-python"><span class="n">pytestmark</span> <span class="o">=</span> <span class="n">pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">integration</span>          <span class="c1"># every test in this module</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">slow</span>                              <span class="c1"># every test in this class</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestBulkImport</span><span class="p">:</span> <span class="o">...</span>
+</code></pre>
+<p><code>pytestmark = [pytest.mark.a, pytest.mark.b]</code> takes a list.</p>
+<h2 class="section-anchor" id="10-built-in-fixtures">10. Built-in Fixtures</h2>
+<table>
+<thead>
+<tr>
+<th>Fixture</th>
+<th>Scope</th>
+<th>What it gives you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tmp_path</code></td>
+<td>function</td>
+<td>A unique <code>pathlib.Path</code> directory per test</td>
+</tr>
+<tr>
+<td><code>tmp_path_factory</code></td>
+<td>session</td>
+<td>Make shared temp dirs: <code>tmp_path_factory.mktemp("data")</code></td>
+</tr>
+<tr>
+<td><code>monkeypatch</code></td>
+<td>function</td>
+<td>Safely patch attributes, dict items, env vars, <code>cwd</code>, <code>sys.path</code></td>
+</tr>
+<tr>
+<td><code>capsys</code>, <code>capfd</code></td>
+<td>function</td>
+<td>Capture stdout/stderr (Python level / file-descriptor level)</td>
+</tr>
+<tr>
+<td><code>capsysbinary</code>, <code>capfdbinary</code></td>
+<td>function</td>
+<td>Same, but bytes</td>
+</tr>
+<tr>
+<td><code>capteesys</code></td>
+<td>function</td>
+<td>Like <code>capsys</code>, but output still reaches the terminal</td>
+</tr>
+<tr>
+<td><code>caplog</code></td>
+<td>function</td>
+<td>Captured log records</td>
+</tr>
+<tr>
+<td><code>recwarn</code></td>
+<td>function</td>
+<td>Records warnings</td>
+</tr>
+<tr>
+<td><code>request</code></td>
+<td>function</td>
+<td>Info about the requesting test (section 7)</td>
+</tr>
+<tr>
+<td><code>pytestconfig</code></td>
+<td>session</td>
+<td>The config object</td>
+</tr>
+<tr>
+<td><code>cache</code></td>
+<td>session</td>
+<td>Persist values across runs (<code>cache.get("k", None)</code>, <code>cache.set("k", v)</code>)</td>
+</tr>
+<tr>
+<td><code>subtests</code></td>
+<td>function</td>
+<td>Subtest support</td>
+</tr>
+<tr>
+<td><code>record_property</code></td>
+<td>function</td>
+<td>Add custom properties to the report/JUnit XML</td>
+</tr>
+</tbody>
+</table>
+<h3 class="section-anchor" id="tmp_path"><code>tmp_path</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.config</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_settings</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_load_settings</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">):</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"settings.json"</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"debug"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"shop"</span><span class="p">}))</span>
+    <span class="k">assert</span> <span class="n">load_settings</span><span class="p">(</span><span class="n">path</span><span class="p">)</span> <span class="o">==</span> <span class="p">{</span><span class="s2">"debug"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"shop"</span><span class="p">}</span>
+</code></pre>
+<p>Directories live under the system temp dir in <code>pytest-of-&lt;user&gt;/pytest-N</code>. pytest keeps the last <strong>3</strong> runs by default (<code>tmp_path_retention_count</code>) and, with the default <code>tmp_path_retention_policy = "all"</code>, keeps them regardless of outcome. Set the policy to <code>failed</code> to keep only directories from failing tests, or <code>none</code>. <code>--basetemp=DIR</code> uses a fixed location and <strong>deletes it first</strong>, so never point it at a directory with data you care about. The older <code>tmpdir</code> fixture returns a <code>py.path.local</code>; prefer <code>tmp_path</code>.</p>
+<h3 class="section-anchor" id="monkeypatch"><code>monkeypatch</code></h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_env_override</span><span class="p">(</span><span class="n">tmp_path</span><span class="p">,</span> <span class="n">monkeypatch</span><span class="p">):</span>
+    <span class="n">path</span> <span class="o">=</span> <span class="n">tmp_path</span> <span class="o">/</span> <span class="s2">"s.json"</span>
+    <span class="n">path</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s1">'{"debug": false}'</span><span class="p">)</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">setenv</span><span class="p">(</span><span class="s2">"APP_DEBUG"</span><span class="p">,</span> <span class="s2">"1"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">load_settings</span><span class="p">(</span><span class="n">path</span><span class="p">)[</span><span class="s2">"debug"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span>
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>setattr(obj, "name", value)</code> or <code>setattr("pkg.mod.name", value)</code></td>
+<td>Replace an attribute (raises if it doesn't exist, unless <code>raising=False</code>)</td>
+</tr>
+<tr>
+<td><code>delattr(obj, "name")</code></td>
+<td>Remove an attribute</td>
+</tr>
+<tr>
+<td><code>setitem(dict, key, value)</code>, <code>delitem</code></td>
+<td>Patch a dict</td>
+</tr>
+<tr>
+<td><code>setenv(name, value)</code>, <code>delenv(name, raising=True)</code></td>
+<td>Environment variables</td>
+</tr>
+<tr>
+<td><code>syspath_prepend(path)</code></td>
+<td>Add to <code>sys.path</code></td>
+</tr>
+<tr>
+<td><code>chdir(path)</code></td>
+<td>Change the working directory</td>
+</tr>
+<tr>
+<td><code>context()</code></td>
+<td>A scoped patcher, for use inside wider-scoped fixtures</td>
+</tr>
+</tbody>
+</table>
+<p>Everything is <strong>undone automatically</strong> when the test finishes. A function-scoped <code>monkeypatch</code> can't be used by a <code>module</code>/<code>session</code> fixture. Use <code>with pytest.MonkeyPatch.context() as mp:</code> there.</p>
+<h3 class="section-anchor" id="capsys-and-caplog"><code>capsys</code> and <code>caplog</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.cli</span><span class="w"> </span><span class="kn">import</span> <span class="n">main</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.orders</span><span class="w"> </span><span class="kn">import</span> <span class="n">process</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_cli_prints_greeting</span><span class="p">(</span><span class="n">capsys</span><span class="p">):</span>
+    <span class="n">main</span><span class="p">([</span><span class="s2">"Pune"</span><span class="p">])</span>
+    <span class="n">captured</span> <span class="o">=</span> <span class="n">capsys</span><span class="o">.</span><span class="n">readouterr</span><span class="p">()</span>                <span class="c1"># a (out, err) pair</span>
+    <span class="k">assert</span> <span class="n">captured</span><span class="o">.</span><span class="n">out</span> <span class="o">==</span> <span class="s2">"hello Pune</span><span class="se">\n</span><span class="s2">"</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_slow_order_is_logged</span><span class="p">(</span><span class="n">caplog</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">caplog</span><span class="o">.</span><span class="n">at_level</span><span class="p">(</span><span class="n">logging</span><span class="o">.</span><span class="n">WARNING</span><span class="p">):</span>
+        <span class="n">process</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="n">seconds</span><span class="o">=</span><span class="mf">6.0</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="s2">"slow order 7"</span> <span class="ow">in</span> <span class="n">caplog</span><span class="o">.</span><span class="n">text</span>
+    <span class="k">assert</span> <span class="n">caplog</span><span class="o">.</span><span class="n">records</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">levelname</span> <span class="o">==</span> <span class="s2">"WARNING"</span>
+</code></pre>
+<p><code>caplog</code> exposes <code>.text</code>, <code>.records</code>, <code>.record_tuples</code>, <code>.messages</code>, <code>.set_level(...)</code>, <code>.at_level(...)</code> and <code>.clear()</code>. From , logs from <strong>non-propagating loggers</strong> are captured too (previously only records reaching the root logger were).</p>
+<p>Output captured during a passing test is hidden; on failure pytest shows it under "Captured stdout/log call". Use <code>-s</code> (<code>--capture=no</code>) to stream it live, and <code>breakpoint()</code> still works under capture.</p>
+<h2 class="section-anchor" id="11-mocking-and-test-isolation">11. Mocking and Test Isolation</h2>
+<h3 class="section-anchor" id="the-code-under-test">The code under test</h3>
+<pre><code class="language-python"><span class="c1"># shop/weather.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">urllib.request</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_json</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+    <span class="k">with</span> <span class="n">urllib</span><span class="o">.</span><span class="n">request</span><span class="o">.</span><span class="n">urlopen</span><span class="p">(</span><span class="n">url</span><span class="p">,</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">5</span><span class="p">)</span> <span class="k">as</span> <span class="n">resp</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">resp</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">temperature</span><span class="p">(</span><span class="n">city</span><span class="p">):</span>
+    <span class="n">data</span> <span class="o">=</span> <span class="n">get_json</span><span class="p">(</span><span class="sa">f</span><span class="s2">"https://api.example.com/weather?city=</span><span class="si">{</span><span class="n">city</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">data</span><span class="p">[</span><span class="s2">"temp_c"</span><span class="p">]</span>
+</code></pre>
+<h3 class="section-anchor" id="prefer-isolation-by-design">Prefer isolation by design</h3>
+<p>The easiest code to test takes its collaborators as arguments:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">temperature</span><span class="p">(</span><span class="n">city</span><span class="p">,</span> <span class="n">fetch</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+    <span class="n">fetch</span> <span class="o">=</span> <span class="n">fetch</span> <span class="ow">or</span> <span class="n">get_json</span>                      <span class="c1"># looked up at CALL time, so patching still works</span>
+    <span class="k">return</span> <span class="n">fetch</span><span class="p">(</span><span class="sa">f</span><span class="s2">"https://api.example.com/weather?city=</span><span class="si">{</span><span class="n">city</span><span class="si">}</span><span class="s2">"</span><span class="p">)[</span><span class="s2">"temp_c"</span><span class="p">]</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_temperature_injected</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">temperature</span><span class="p">(</span><span class="s2">"Pune"</span><span class="p">,</span> <span class="n">fetch</span><span class="o">=</span><span class="k">lambda</span> <span class="n">url</span><span class="p">:</span> <span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">21</span><span class="p">})</span> <span class="o">==</span> <span class="mi">21</span>
+</code></pre>
+<p>No patching needed. Note the <code>fetch=None</code> idiom: writing <code>fetch=get_json</code> as the default would bind the <em>original</em> function when <code>def</code> runs, so later patching <code>get_json</code> would have no effect (default values are evaluated once, see <a href="03-Functions.html">Chapter 03 — Python Functions: From Fundamentals to Advanced Concepts</a>). Reach for patching when you can't change the signature.</p>
+<h3 class="section-anchor" id="monkeypatch-for-simple-replacements"><code>monkeypatch</code> for simple replacements</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_temperature_patched</span><span class="p">(</span><span class="n">monkeypatch</span><span class="p">):</span>
+    <span class="n">monkeypatch</span><span class="o">.</span><span class="n">setattr</span><span class="p">(</span><span class="s2">"shop.weather.get_json"</span><span class="p">,</span> <span class="k">lambda</span> <span class="n">url</span><span class="p">:</span> <span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">5</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">temperature</span><span class="p">(</span><span class="s2">"Pune"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">5</span>
+</code></pre>
+<h3 class="section-anchor" id="unittestmock-when-you-need-assertions-on-calls"><code>unittest.mock</code> when you need assertions on calls</h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">unittest.mock</span><span class="w"> </span><span class="kn">import</span> <span class="n">patch</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_temperature_calls_api</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"shop.weather.get_json"</span><span class="p">,</span> <span class="n">return_value</span><span class="o">=</span><span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">21</span><span class="p">})</span> <span class="k">as</span> <span class="n">fake</span><span class="p">:</span>
+        <span class="k">assert</span> <span class="n">temperature</span><span class="p">(</span><span class="s2">"Pune"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">21</span>
+    <span class="n">fake</span><span class="o">.</span><span class="n">assert_called_once_with</span><span class="p">(</span><span class="s2">"https://api.example.com/weather?city=Pune"</span><span class="p">)</span>
+</code></pre>
+<h3 class="section-anchor" id="the-pytest-mock-plugin">The <code>pytest-mock</code> plugin</h3>
+<p><code>pytest-mock</code> wraps the same API in a <code>mocker</code> fixture that <strong>undoes patches automatically</strong>, so you don't need <code>with</code> blocks or decorators:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">test_temperature_with_mocker</span><span class="p">(</span><span class="n">mocker</span><span class="p">):</span>
+    <span class="n">fake</span> <span class="o">=</span> <span class="n">mocker</span><span class="o">.</span><span class="n">patch</span><span class="p">(</span><span class="s2">"shop.weather.get_json"</span><span class="p">,</span> <span class="n">return_value</span><span class="o">=</span><span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">21</span><span class="p">})</span>
+    <span class="k">assert</span> <span class="n">temperature</span><span class="p">(</span><span class="s2">"Pune"</span><span class="p">)</span> <span class="o">==</span> <span class="mi">21</span>
+    <span class="n">fake</span><span class="o">.</span><span class="n">assert_called_once</span><span class="p">()</span>
+    <span class="n">spy</span> <span class="o">=</span> <span class="n">mocker</span><span class="o">.</span><span class="n">spy</span><span class="p">(</span><span class="n">shop</span><span class="o">.</span><span class="n">weather</span><span class="p">,</span> <span class="s2">"temperature"</span><span class="p">)</span>   <span class="c1"># wraps the real function and records calls</span>
+</code></pre>
+<h3 class="section-anchor" id="rule-1-patch-where-the-name-is-looked-up-not-where-its-defined">Rule 1: patch where the name is <em>looked up</em>, not where it's defined</h3>
+<pre><code class="language-python"><span class="c1"># shop/report.py</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.weather</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_json</span>        <span class="c1"># report.py now holds its OWN reference</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">status</span><span class="p">(</span><span class="n">url</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">get_json</span><span class="p">(</span><span class="n">url</span><span class="p">)</span>
+</code></pre>
+<p><code>patch("shop.weather.get_json")</code> replaces the attribute in <code>shop.weather</code>, but <code>shop.report.get_json</code> still points at the original function. Patch <strong><code>"shop.report.get_json"</code></strong> instead. If code uses <code>import shop.weather</code> and calls <code>shop.weather.get_json(...)</code>, patching <code>shop.weather.get_json</code> works.</p>
+<h3 class="section-anchor" id="rule-2-use-autospec-so-mocks-match-the-real-signature">Rule 2: use <code>autospec</code> so mocks match the real signature</h3>
+<pre><code class="language-python"><span class="k">with</span> <span class="n">patch</span><span class="p">(</span><span class="s2">"shop.weather.get_json"</span><span class="p">,</span> <span class="n">autospec</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="k">as</span> <span class="n">fake</span><span class="p">:</span>
+    <span class="n">fake</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">1</span><span class="p">}</span>
+    <span class="n">fake</span><span class="p">()</span>                                <span class="c1"># TypeError: the real function needs a `url` argument</span>
+</code></pre>
+<p>A plain <code>MagicMock</code> accepts any call, which hides bugs when the real signature changes.</p>
+<h3 class="section-anchor" id="controlling-behavior">Controlling behavior</h3>
+<pre><code class="language-python"><span class="n">fake</span><span class="o">.</span><span class="n">return_value</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">21</span><span class="p">}</span>
+<span class="n">fake</span><span class="o">.</span><span class="n">side_effect</span> <span class="o">=</span> <span class="ne">TimeoutError</span>                      <span class="c1"># raise on every call</span>
+<span class="n">fake</span><span class="o">.</span><span class="n">side_effect</span> <span class="o">=</span> <span class="p">[{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="mi">1</span><span class="p">},</span> <span class="ne">TimeoutError</span><span class="p">]</span>     <span class="c1"># first call returns, second raises</span>
+<span class="n">fake</span><span class="o">.</span><span class="n">side_effect</span> <span class="o">=</span> <span class="k">lambda</span> <span class="n">url</span><span class="p">:</span> <span class="p">{</span><span class="s2">"temp_c"</span><span class="p">:</span> <span class="nb">len</span><span class="p">(</span><span class="n">url</span><span class="p">)}</span>  <span class="c1"># compute from arguments</span>
+</code></pre>
+<p>Useful assertions: <code>assert_called_once_with(...)</code>, <code>assert_not_called()</code>, <code>call_count</code>, <code>call_args</code>, <code>call_args_list</code>. Use <code>AsyncMock</code> for coroutines and <code>mock_open</code> for file reads.</p>
+<h3 class="section-anchor" id="mocking-guidance">Mocking guidance</h3>
+<ul>
+<li>Mock at <strong>boundaries</strong> (network, clock, filesystem, third-party services), not your own pure logic.</li>
+<li>Prefer a <strong>fake</strong> (a small working in-memory implementation) over a mock when behavior matters; tests that assert exact call sequences break whenever you refactor.</li>
+<li>For HTTP, libraries such as <code>responses</code> (for <code>requests</code>) or <code>respx</code> (for <code>httpx</code>) are less brittle than hand-patching.</li>
+<li>For time, pass a clock in, or use a library like <code>time-machine</code> or <code>freezegun</code>.</li>
+<li>Seed randomness (<code>random.seed(...)</code>) or inject the generator.</li>
+</ul>
+<h2 class="section-anchor" id="12-async-tests">12. Async Tests</h2>
+<p>pytest has no built-in event loop. <strong>Since , an <code>async def</code> test fails</strong> (it used to warn and skip) if no suitable plugin is installed. The usual choice is <code>pytest-asyncio</code>:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest_asyncio</span>
+
+<span class="nd">@pytest_asyncio</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">client</span><span class="p">():</span>
+    <span class="n">c</span> <span class="o">=</span> <span class="k">await</span> <span class="n">make_client</span><span class="p">()</span>
+    <span class="k">yield</span> <span class="n">c</span>
+    <span class="k">await</span> <span class="n">c</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">asyncio</span>
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">test_fetch</span><span class="p">(</span><span class="n">client</span><span class="p">):</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">client</span><span class="o">.</span><span class="n">fetch</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">result</span> <span class="o">==</span> <span class="s2">"x"</span>
+</code></pre>
+<ul>
+<li>The default mode is <strong>strict</strong>: tests need <code>@pytest.mark.asyncio</code> and async fixtures need <code>@pytest_asyncio.fixture</code>.</li>
+<li><strong>Auto mode</strong> (<code>asyncio_mode = auto</code>, or <code>--asyncio-mode=auto</code>) handles every async test and fixture without markers; it's convenient but can conflict with other async plugins.</li>
+<li>Since pytest-asyncio 1.0 the old <code>event_loop</code> fixture is gone, and the marker takes <code>loop_scope=</code> (e.g. <code>@pytest.mark.asyncio(loop_scope="module")</code>) to share a loop across tests.</li>
+<li><code>anyio</code> ships its own pytest plugin if you use <code>anyio</code> or <code>trio</code>.</li>
+</ul>
+<hr/>
+<h2 class="section-anchor" id="13-plugins-youll-actually-use">13. Plugins You'll Actually Use</h2>
+<table>
+<thead>
+<tr>
+<th>Plugin</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest-cov</code></td>
+<td>Coverage: <code>pytest --cov=shop --cov-report=term-missing --cov-fail-under=90 --cov-branch</code></td>
+</tr>
+<tr>
+<td><code>pytest-xdist</code></td>
+<td>Parallel runs: <code>pytest -n auto</code></td>
+</tr>
+<tr>
+<td><code>pytest-mock</code></td>
+<td>The <code>mocker</code> fixture (section 11)</td>
+</tr>
+<tr>
+<td><code>pytest-asyncio</code></td>
+<td>Async tests (section 12)</td>
+</tr>
+<tr>
+<td><code>pytest-timeout</code></td>
+<td>Fail hung tests: <code>--timeout=30</code> or <code>@pytest.mark.timeout(5)</code></td>
+</tr>
+<tr>
+<td><code>pytest-randomly</code></td>
+<td>Shuffles test order and reseeds <code>random</code>, exposing hidden order dependence</td>
+</tr>
+<tr>
+<td><code>hypothesis</code></td>
+<td>Property-based testing</td>
+</tr>
+<tr>
+<td><code>pytest-django</code>, <code>pytest-flask</code></td>
+<td>Framework integration (e.g. <code>@pytest.mark.django_db</code>)</td>
+</tr>
+<tr>
+<td><code>pytest-benchmark</code></td>
+<td>A <code>benchmark</code> fixture for timing code</td>
+</tr>
+<tr>
+<td><code>pytest-rerunfailures</code></td>
+<td><code>--reruns N</code>. Use it to quarantine known-flaky tests, not as a cure</td>
+</tr>
+</tbody>
+</table>
+<h3 class="section-anchor" id="running-in-parallel-with-pytest-xdist">Running in parallel with <code>pytest-xdist</code></h3>
+<pre><code class="language-bash">pytest<span class="w"> </span>-n<span class="w"> </span>auto<span class="w">                      </span><span class="c1"># one worker per CPU</span>
+pytest<span class="w"> </span>-n<span class="w"> </span><span class="m">4</span><span class="w"> </span>--dist<span class="w"> </span>loadscope<span class="w">        </span><span class="c1"># keep tests of one module/class on the same worker</span>
+</code></pre>
+<p>Tests must not share mutable external state (the same file, port, or database row). A <code>session</code>-scoped fixture is created <strong>once per worker</strong>, not once overall. Unique resources per worker can use the <code>worker_id</code> fixture (<code>"gw0"</code>, <code>"gw1"</code>, ...; <code>"master"</code> when not running under xdist).</p>
+<h3 class="section-anchor" id="property-based-testing-with-hypothesis">Property-based testing with Hypothesis</h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">hypothesis</span><span class="w"> </span><span class="kn">import</span> <span class="n">given</span><span class="p">,</span> <span class="n">strategies</span> <span class="k">as</span> <span class="n">st</span>
+
+<span class="nd">@given</span><span class="p">(</span><span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">(),</span> <span class="n">st</span><span class="o">.</span><span class="n">integers</span><span class="p">())</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">test_addition_is_commutative</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">assert</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span> <span class="o">==</span> <span class="n">b</span> <span class="o">+</span> <span class="n">a</span>
+</code></pre>
+<p>Hypothesis generates many inputs, then shrinks a failing one to a minimal example, which is excellent for parsers, serializers, and anything with a round-trip property.</p>
+<h2 class="section-anchor" id="14-customizing-pytest-with-hooks-and-conftestpy">14. Customizing pytest with Hooks and <code>conftest.py</code></h2>
+<p>pytest is built on <strong>hooks</strong>: functions named <code>pytest_*</code> that it calls at defined points. Put them in <code>conftest.py</code> (or in a plugin).</p>
+<h3 class="section-anchor" id="adding-a-command-line-option-and-a-slow-test-switch">Adding a command-line option and a slow-test switch</h3>
+<pre><code class="language-python"><span class="c1"># conftest.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_addoption</span><span class="p">(</span><span class="n">parser</span><span class="p">):</span>
+    <span class="n">parser</span><span class="o">.</span><span class="n">addoption</span><span class="p">(</span><span class="s2">"--runslow"</span><span class="p">,</span> <span class="n">action</span><span class="o">=</span><span class="s2">"store_true"</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">help</span><span class="o">=</span><span class="s2">"run slow tests"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_configure</span><span class="p">(</span><span class="n">config</span><span class="p">):</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">addinivalue_line</span><span class="p">(</span><span class="s2">"markers"</span><span class="p">,</span> <span class="s2">"slow: mark test as slow to run"</span><span class="p">)</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_collection_modifyitems</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">config</span><span class="o">.</span><span class="n">getoption</span><span class="p">(</span><span class="s2">"--runslow"</span><span class="p">):</span>
+        <span class="k">return</span>
+    <span class="n">skip_slow</span> <span class="o">=</span> <span class="n">pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">skip</span><span class="p">(</span><span class="n">reason</span><span class="o">=</span><span class="s2">"need --runslow option to run"</span><span class="p">)</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">:</span>
+        <span class="k">if</span> <span class="s2">"slow"</span> <span class="ow">in</span> <span class="n">item</span><span class="o">.</span><span class="n">keywords</span><span class="p">:</span>
+            <span class="n">item</span><span class="o">.</span><span class="n">add_marker</span><span class="p">(</span><span class="n">skip_slow</span><span class="p">)</span>
+</code></pre>
+<p>Define <code>pytest_addoption</code> in the <strong>top-level</strong> <code>conftest.py</code> (the one at the rootdir, or next to the tests you pass on the command line). Conftest files are loaded after the built-in and third-party plugins have initialized, so their hooks can't take part in other plugins' <code>pytest_addoption</code> calls; only initial conftests can add command-line options.</p>
+<p>A fixture can read the option through <code>request.config.getoption("--runslow")</code> or the <code>pytestconfig</code> fixture.</p>
+<h3 class="section-anchor" id="reading-a-tests-outcome-from-a-fixture">Reading a test's outcome from a fixture</h3>
+<pre><code class="language-python"><span class="c1"># conftest.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="n">phase_report_key</span> <span class="o">=</span> <span class="n">pytest</span><span class="o">.</span><span class="n">StashKey</span><span class="p">[</span><span class="nb">dict</span><span class="p">]()</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">hookimpl</span><span class="p">(</span><span class="n">wrapper</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">tryfirst</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">pytest_runtest_makereport</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="n">call</span><span class="p">):</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="k">yield</span>                                   <span class="c1"># let the other hooks build the report</span>
+    <span class="n">item</span><span class="o">.</span><span class="n">stash</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">phase_report_key</span><span class="p">,</span> <span class="p">{})[</span><span class="n">report</span><span class="o">.</span><span class="n">when</span><span class="p">]</span> <span class="o">=</span> <span class="n">report</span>
+    <span class="k">return</span> <span class="n">report</span>                                    <span class="c1"># a wrapper must return the (possibly modified) result</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">fixture</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">screenshot_on_failure</span><span class="p">(</span><span class="n">request</span><span class="p">):</span>
+    <span class="k">yield</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">request</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">stash</span><span class="p">[</span><span class="n">phase_report_key</span><span class="p">]</span>
+    <span class="k">if</span> <span class="s2">"call"</span> <span class="ow">in</span> <span class="n">report</span> <span class="ow">and</span> <span class="n">report</span><span class="p">[</span><span class="s2">"call"</span><span class="p">]</span><span class="o">.</span><span class="n">failed</span><span class="p">:</span>
+        <span class="n">save_screenshot</span><span class="p">(</span><span class="n">request</span><span class="o">.</span><span class="n">node</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+</code></pre>
+<p>This uses the <strong>new-style hook wrapper</strong> (<code>wrapper=True</code>), which needs pluggy 1.2 or newer; recent pytest versions require that anyway. The older <code>hookwrapper=True</code> style, which uses <code>outcome = yield; outcome.get_result()</code>, still works.</p>
+<h3 class="section-anchor" id="other-useful-hooks">Other useful hooks</h3>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pytest_generate_tests(metafunc)</code></td>
+<td>Parametrize dynamically</td>
+</tr>
+<tr>
+<td><code>pytest_collection_modifyitems(config, items)</code></td>
+<td>Reorder, deselect, or mark collected tests</td>
+</tr>
+<tr>
+<td><code>pytest_report_header(config)</code></td>
+<td>Add lines to the run header</td>
+</tr>
+<tr>
+<td><code>pytest_assertrepr_compare(config, op, left, right)</code></td>
+<td>Customize assertion failure text for your own types</td>
+</tr>
+<tr>
+<td><code>pytest_sessionstart</code> / <code>pytest_sessionfinish</code></td>
+<td>Run code once at the beginning/end of a run</td>
+</tr>
+<tr>
+<td><code>pytest_runtest_setup</code> / <code>call</code> / <code>teardown</code></td>
+<td>Per-phase hooks</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hooks configured with markers</strong> (the old <code>@pytest.mark.tryfirst</code> style, deprecated since 7.2) are scheduled for removal in pytest 10. Use <code>@pytest.hookimpl(tryfirst=True)</code>.</p>
+<h3 class="section-anchor" id="writing-a-reusable-plugin">Writing a reusable plugin</h3>
+<p>Package a module of hooks and fixtures and expose it through an entry point:</p>
+<pre><code class="language-toml"><span class="c1"># pyproject.toml of the plugin package</span>
+<span class="k">[project.entry-points.pytest11]</span>
+<span class="n">myplugin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"mypackage.pytest_plugin"</span>
+</code></pre>
+<p>pytest loads every <code>pytest11</code> entry point automatically on startup. For declaring fixtures imperatively (rare, for plugin authors),  adds <code>pytest.register_fixture()</code>. The <code>pytester</code> fixture, enabled with <code>pytest_plugins = ["pytester"]</code> in your top-level <code>conftest.py</code>, runs pytest inside a test so you can test plugins end to end.</p>
+<h2 class="section-anchor" id="15-working-with-unittest-and-legacy-style">15. Working With <code>unittest</code> and Legacy Style</h2>
+<p>pytest runs <code>unittest.TestCase</code> classes unchanged, including <code>setUp</code>/<code>tearDown</code>, so you can adopt it incrementally.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">unittest</span><span class="o">,</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="nd">@pytest</span><span class="o">.</span><span class="n">mark</span><span class="o">.</span><span class="n">usefixtures</span><span class="p">(</span><span class="s2">"clean_environment"</span><span class="p">)</span>     <span class="c1"># fixtures can't be method arguments in a TestCase</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">TestLegacy</span><span class="p">(</span><span class="n">unittest</span><span class="o">.</span><span class="n">TestCase</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">test_something</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">assertEqual</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+</code></pre>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>unittest</code></th>
+<th>pytest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Assertions</td>
+<td><code>self.assertEqual(a, b)</code> and friends</td>
+<td>plain <code>assert</code> with rewriting</td>
+</tr>
+<tr>
+<td>Setup</td>
+<td><code>setUp</code> / <code>tearDown</code> methods</td>
+<td>fixtures (composable, scoped)</td>
+</tr>
+<tr>
+<td>Test classes</td>
+<td>must subclass <code>TestCase</code></td>
+<td>plain functions (classes optional)</td>
+</tr>
+<tr>
+<td>Parametrization</td>
+<td>loops or <code>subTest</code></td>
+<td><code>@pytest.mark.parametrize</code>, subtests</td>
+</tr>
+<tr>
+<td>Sharing setup</td>
+<td>inheritance</td>
+<td><code>conftest.py</code> and fixture overriding</td>
+</tr>
+<tr>
+<td>Extensions</td>
+<td>few</td>
+<td>a large plugin ecosystem</td>
+</tr>
+</tbody>
+</table>
+<p>xunit-style methods (<code>setup_method</code>, <code>teardown_method</code>, <code>setup_class</code>, <code>setup_module</code>) still work, but fixtures are more flexible. nose-style <code>setup()</code>/<code>teardown()</code> support was removed in pytest .</p>
+<h2 class="section-anchor" id="16-debugging-and-reading-output">16. Debugging and Reading Output</h2>
+<h3 class="section-anchor" id="controlling-output">Controlling output</h3>
+<table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>-v</code>, <code>-vv</code>, <code>-q</code></td>
+<td>More or less detail (<code>-vv</code> shows full diffs)</td>
+</tr>
+<tr>
+<td><code>-ra</code></td>
+<td>Show a short summary of <strong>all non-passing</strong> outcomes at the end</td>
+</tr>
+<tr>
+<td><code>-rA</code></td>
+<td>Summary of <strong>all</strong> outcomes, including passes</td>
+</tr>
+<tr>
+<td><code>-rfE</code></td>
+<td>Only failures and errors (letters: <code>f</code> failed, <code>E</code> error, <code>s</code> skipped, <code>x</code> xfailed, <code>X</code> xpassed, <code>p</code> passed)</td>
+</tr>
+<tr>
+<td><code>--tb=short</code> / <code>long</code> / <code>line</code> / <code>no</code> / <code>native</code></td>
+<td>Traceback style</td>
+</tr>
+<tr>
+<td><code>-l</code></td>
+<td>Show local variables in tracebacks</td>
+</tr>
+<tr>
+<td><code>-s</code></td>
+<td>Don't capture output</td>
+</tr>
+<tr>
+<td><code>--durations=10</code></td>
+<td>List the 10 slowest tests</td>
+</tr>
+<tr>
+<td><code>--log-cli-level=INFO</code></td>
+<td>Stream logs live</td>
+</tr>
+<tr>
+<td><code>--junitxml=report.xml</code></td>
+<td>CI-friendly XML report</td>
+</tr>
+<tr>
+<td><code>--max-warnings N</code></td>
+<td>Fail the run if more than N warnings occur</td>
+</tr>
+</tbody>
+</table>
+<p>A line like <code>FAILED tests/test_pricing.py::test_apply_discount[100-25-70] - assert 75.0 == 70</code> in the summary is a complete pointer: paste the node ID after <code>pytest</code> to rerun just that case.</p>
+<h3 class="section-anchor" id="interactive-debugging">Interactive debugging</h3>
+<pre><code class="language-bash">pytest<span class="w"> </span>--pdb<span class="w">                  </span><span class="c1"># drop into pdb at the first failure</span>
+pytest<span class="w"> </span>-x<span class="w"> </span>--pdb<span class="w">               </span><span class="c1"># stop at the first failure and debug it</span>
+pytest<span class="w"> </span>--trace<span class="w">                </span><span class="c1"># start pdb at the beginning of each test</span>
+pytest<span class="w"> </span>--lf<span class="w"> </span>-x<span class="w"> </span>--pdb<span class="w">          </span><span class="c1"># rerun only last time's failures, debugging the first</span>
+</code></pre>
+<p>A plain <code>breakpoint()</code> call inside a test also works.</p>
+<h3 class="section-anchor" id="finding-out-why-something-wasnt-collected-or-ran-oddly">Finding out why something wasn't collected or ran oddly</h3>
+<pre><code class="language-bash">pytest<span class="w"> </span>--collect-only<span class="w"> </span>-q<span class="w">      </span><span class="c1"># list collected node IDs</span>
+pytest<span class="w"> </span>--setup-show<span class="w">           </span><span class="c1"># see fixtures being created/destroyed</span>
+pytest<span class="w"> </span>-p<span class="w"> </span>no:cacheprovider<span class="w">    </span><span class="c1"># disable a plugin (-p no:NAME) to rule it out</span>
+pytest<span class="w"> </span>--version<span class="w"> </span>-v<span class="w">           </span><span class="c1"># shows loaded plugins</span>
+</code></pre>
+<p>Environment variables: <code>PYTEST_ADDOPTS</code> (extra flags), <code>PYTEST_PLUGINS</code> (extra plugin modules), <code>PYTEST_DISABLE_PLUGIN_AUTOLOAD=1</code> (don't load installed plugins; handy for isolating a plugin conflict), and <code>PYTEST_CURRENT_TEST</code> (set while a test runs, useful for hang diagnosis).</p>
+<h2 class="section-anchor" id="17-running-pytest-well-in-ci">17. Running pytest Well in CI</h2>
+<ul>
+<li><strong>Pin pytest and key plugins, but keep them moving.</strong> A new pytest minor release can change behavior and add deprecation warnings ( added several), yet old versions stop getting fixes: an advisory about pytest's temporary-directory handling was addressed in .3 (April 2026).</li>
+<li><strong>Fail on warnings</strong> (<code>filterwarnings = ["error"]</code>, or <code>--max-warnings</code>) so deprecations are fixed while they are cheap. Whitelist third-party noise specifically.</li>
+<li>Use <strong><code>--strict-markers --strict-config</code></strong> (or <code>strict = true</code> with a pinned version) so typos in markers and config fail loudly.</li>
+<li><strong>Check the exit code</strong>, and treat 5 (no tests collected) as a failure.</li>
+<li><strong>Collect coverage</strong> with <code>pytest-cov</code>; enforce a floor with <code>--cov-fail-under</code>.</li>
+<li><strong>Parallelize</strong> with <code>pytest-xdist</code> once the suite takes more than a minute, after making sure tests are isolated.</li>
+<li><strong>Keep the suite deterministic:</strong> no sleeping to wait for things, no dependence on test order, no real network. Run with <code>pytest-randomly</code> occasionally to catch order coupling.</li>
+<li><strong>Publish <code>--junitxml</code></strong> so CI can show per-test results and trends.</li>
+<li><strong>Slow tests:</strong> mark them (<code>@pytest.mark.slow</code>) and run the fast set on every commit and the full set on merge or nightly.</li>
+</ul>
+<h2 class="section-anchor" id="18-common-pitfalls">18. Common Pitfalls</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause and fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A test never runs</td>
+<td>Its name doesn't start with <code>test</code>, or the file doesn't match <code>test_*.py</code> / <code>*_test.py</code>. Check with <code>--collect-only</code></td>
+</tr>
+<tr>
+<td><code>fixture 'x' not found</code></td>
+<td>The fixture isn't in the test's module or a parent <code>conftest.py</code>, or the name is misspelled</td>
+</tr>
+<tr>
+<td><code>ScopeMismatch</code></td>
+<td>A wider-scoped fixture requests a narrower-scoped one. Widen the dependency's scope or narrow yours</td>
+</tr>
+<tr>
+<td>Tests pass alone, fail together</td>
+<td>Shared mutable state in a wide-scoped fixture, module-level globals, or test-order dependence</td>
+</tr>
+<tr>
+<td><code>import file mismatch</code></td>
+<td>Two test files with the same base name and no <code>__init__.py</code> (default <code>prepend</code> import mode)</td>
+</tr>
+<tr>
+<td>Patch has no effect</td>
+<td>You patched where the name is defined, not where it's imported (section 11, rule 1)</td>
+</tr>
+<tr>
+<td><code>assert (a, "msg")</code> always passes</td>
+<td>Parentheses made a non-empty tuple. Write <code>assert a, "msg"</code></td>
+</tr>
+<tr>
+<td><code>pytest.raises</code> passes unexpectedly</td>
+<td>The <code>with</code> block contains more than the failing call, so unrelated code raised</td>
+</tr>
+<tr>
+<td>Output missing from a passing test</td>
+<td>Output is captured; use <code>-s</code> or <code>-rP</code></td>
+</tr>
+<tr>
+<td>Test returns a value and fails</td>
+<td>Replace <code>return cond</code> with <code>assert cond</code></td>
+</tr>
+<tr>
+<td>Class tests lose state between methods</td>
+<td>A new instance is created per test method; use fixtures</td>
+</tr>
+<tr>
+<td>Parametrized tests vanish on a second run</td>
+<td>argvalues was a generator or iterator; use a list (deprecated in )</td>
+</tr>
+<tr>
+<td>Helper module asserts show no detail</td>
+<td>Not rewritten; <code>pytest.register_assert_rewrite("module")</code> before import</td>
+</tr>
+<tr>
+<td><code>autouse</code> fixture has surprising effects</td>
+<td>Autouse is invisible. Scope it narrowly or use <code>usefixtures</code></td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-anchor" id="19-interview-questions-and-answers">19. Interview Questions and Answers</h2>
+<p><strong>What is a fixture, and why use one instead of <code>setUp</code>?</strong>
+A function whose result is injected into tests by parameter name. Unlike <code>setUp</code>, fixtures are composable (they can request other fixtures), scoped (function through session), requested only by tests that need them, and cleaned up with <code>yield</code>.</p>
+<p><strong>How does pytest find tests?</strong>
+It collects <code>test_*.py</code> / <code>*_test.py</code> files, <code>test*</code> functions, and <code>Test*</code> classes without <code>__init__</code>, starting from <code>testpaths</code> or the arguments. Naming rules are configurable (<code>python_files</code>, <code>python_classes</code>, <code>python_functions</code>).</p>
+<p><strong>Explain fixture scopes and the ScopeMismatch error.</strong>
+Scopes are <code>function</code>, <code>class</code>, <code>module</code>, <code>package</code>, <code>session</code>. A fixture lives as long as its scope. A wide-scoped fixture can't depend on a narrow one because the dependency would be destroyed while it was still in use.</p>
+<p><strong><code>parametrize</code> vs a parametrized fixture?</strong>
+Use <code>parametrize</code> when the <em>data</em> varies for a single test. Use fixture <code>params</code> when a <em>dependency</em> varies and many tests should run against each variant.</p>
+<p><strong>How do you share fixtures across files?</strong>
+Put them in a <code>conftest.py</code>; it needs no import and applies to its directory and everything below. Closer definitions override farther ones.</p>
+<p><strong>How does assertion introspection work?</strong>
+pytest rewrites the assertion statements in test modules, conftests and plugins at import time (through an import hook), recording sub-expression values so a failure can show them. Plain helper modules aren't rewritten unless registered.</p>
+<p><strong><code>monkeypatch</code> vs <code>unittest.mock.patch</code>?</strong>
+<code>monkeypatch</code> is a fixture for simple replacement of attributes, env vars, and dict items, undone automatically. <code>mock.patch</code> (or <code>mocker</code>) additionally gives call recording and assertions, with <code>autospec</code> for signature checking. Either way, patch where the name is looked up.</p>
+<p><strong>How do you test that code raises an exception, and check the message?</strong>
+<code>with pytest.raises(ExcType, match="regex"):</code>, where <code>match</code> uses <code>re.search</code> on <code>str(exc)</code>. Use <code>as excinfo</code> for the type, value and traceback.</p>
+<p><strong><code>skip</code> vs <code>xfail</code>?</strong>
+<code>skip</code> doesn't run the test. <code>xfail</code> runs it and expects a failure: failure becomes <em>xfail</em> (not an error), and an unexpected pass becomes <em>xpass</em>, which fails the run if <code>strict=True</code>.</p>
+<p><strong>How do you run only some tests?</strong>
+By node ID (<code>file::Class::test[param]</code>), by name (<code>-k</code>), by marker (<code>-m</code>), by last result (<code>--lf</code>, <code>--ff</code>), or by config (<code>testpaths</code>).</p>
+<p><strong>How do you handle flaky tests?</strong>
+Find the cause (shared state, time, ordering, network); isolate with fixtures and fakes; reproduce with <code>pytest-randomly</code> and a fixed seed; as a stopgap, mark known-flaky tests and use <code>pytest-rerunfailures</code>, tracking them as debt.</p>
+<p><strong>How do you speed up a slow suite?</strong>
+Profile with <code>--durations</code>, widen the scope of expensive-but-safe fixtures, avoid real I/O, parallelize with <code>pytest-xdist</code>, and split slow tests behind a marker.</p>
+<h2 class="section-anchor" id="quick-reference">Quick Reference</h2>
+<p><strong>Most-used commands</strong></p>
+<pre><code class="language-bash">pytest<span class="w"> </span>-x<span class="w"> </span>--lf<span class="w"> </span>-vv<span class="w"> </span>-ra<span class="w"> </span>--tb<span class="o">=</span>short<span class="w">        </span><span class="c1"># re-run last failures, verbose, stop at first failure</span>
+pytest<span class="w"> </span>-k<span class="w"> </span><span class="s2">"cart and not slow"</span><span class="w"> </span>-m<span class="w"> </span><span class="s2">"not integration"</span>
+pytest<span class="w"> </span>--collect-only<span class="w"> </span>-q<span class="w">                  </span><span class="c1"># what would run?</span>
+pytest<span class="w"> </span>--setup-show<span class="w"> </span>--fixtures-per-test<span class="w">   </span><span class="c1"># understand fixtures</span>
+pytest<span class="w"> </span>-n<span class="w"> </span>auto<span class="w"> </span>--cov<span class="o">=</span>shop<span class="w"> </span>--cov-report<span class="o">=</span>term-missing
+</code></pre>
+<p><strong>Mental model</strong></p>
+<ul>
+<li>Collection builds items (parametrization happens here); each item then runs setup → call → teardown.</li>
+<li>Fixtures are injected by <strong>name</strong>, resolved from the test outward through class, module, <code>conftest.py</code> files, then plugins.</li>
+<li>Scope controls lifetime; teardown is the reverse of setup.</li>
+<li>Patch where a name is <strong>used</strong>; prefer injected dependencies and fakes.</li>
+<li>Register markers, enable strictness, pin versions, and check the exit code in CI.</li>
+</ul>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain fixture scope, parametrization, monkeypatching, and the difference between unit and integration tests.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Test a failure path and an external dependency without making a real network or database call.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="22-Python-Logger.html">22 — Logging in Python</a></div><div class="chapter-card next"><small>Next guide →</small><a href="24-CPython-Object-Model.html">24 — CPython Object Model &amp; Memory Internals</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

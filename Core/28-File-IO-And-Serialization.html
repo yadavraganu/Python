@@ -1,0 +1,1281 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="File I/O, Paths, And Serialization — Python Core technical guide." name="description"/><title>File I/O, Paths, And Serialization | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Collections, files, and standard library</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Collections, files, and standard library</div><h1>File I/O, Paths, And Serialization</h1><div class="hero-meta"><span class="pill">CHAPTER 28</span><span class="pill">COLLECTIONS, FILES, AND STANDARD LIBRARY</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-understand-filesystem-paths">1. Understand Filesystem Paths</a><a href="#2-open-files-and-understand-file-modes">2. Open Files And Understand File Modes</a><a href="#3-text-encoding-and-newline-handling">3. Text Encoding And Newline Handling</a><a href="#4-read-and-write-efficiently">4. Read And Write Efficiently</a><a href="#5-binary-io-and-the-buffer-protocol">5. Binary I/O And The Buffer Protocol</a><a href="#6-temporary-files-and-directories">6. Temporary Files And Directories</a><a href="#7-atomic-file-replacement">7. Atomic File Replacement</a><a href="#8-json-serialization">8. JSON Serialization</a><a href="#9-csv-serialization">9. CSV Serialization</a><a href="#10-pickle-serialization">10. Pickle Serialization</a><a href="#11-other-standard-library-data-formats">11. Other Standard-Library Data Formats</a><a href="#12-serialization-format-selection">12. Serialization Format Selection</a><a href="#13-file-metadata-permissions-and-filesystem-operations">13. File Metadata, Permissions, And Filesystem Operations</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><p>Reliable file handling is more than opening a file and reading its contents. Production-quality code must choose the right path API, understand text and binary modes, manage resources, handle large inputs without exhausting memory, validate serialized data, and define what should happen when an operation fails halfway through.</p>
+<h2 class="section-anchor" id="1-understand-filesystem-paths">1. Understand Filesystem Paths</h2>
+<p>A path identifies a location in a filesystem. It is not the file itself, and constructing a path does not guarantee that the target exists or that the current process can access it.</p>
+<h3 class="section-anchor" id="11-prefer-pathlibpath">1.1 Prefer <code>pathlib.Path</code></h3>
+<p><code>pathlib.Path</code> provides an object-oriented, cross-platform way to compose and inspect paths.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Prefer pathlib.Path.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">project_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"project"</span><span class="p">)</span>
+<span class="n">data_dir</span> <span class="o">=</span> <span class="n">project_dir</span> <span class="o">/</span> <span class="s2">"data"</span>
+<span class="n">data_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+<span class="n">file_path</span> <span class="o">=</span> <span class="n">data_dir</span> <span class="o">/</span> <span class="s2">"users.txt"</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>       <span class="c1"># users.txt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">stem</span><span class="p">)</span>       <span class="c1"># users</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">suffix</span><span class="p">)</span>     <span class="c1"># .txt</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">parent</span><span class="p">)</span>     <span class="c1"># project/data</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">file_path</span><span class="o">.</span><span class="n">exists</span><span class="p">())</span>   <span class="c1"># False until created</span>
+</code></pre>
+<p>The <code>/</code> operator joins path components. It does not perform string concatenation and handles platform-specific separators.</p>
+<p>Useful properties and methods:</p>
+<table>
+<thead>
+<tr>
+<th>API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Path.cwd()</code></td>
+<td>Current working directory</td>
+</tr>
+<tr>
+<td><code>Path.home()</code></td>
+<td>Current user's home directory</td>
+</tr>
+<tr>
+<td><code>Path.name</code></td>
+<td>Final path component</td>
+</tr>
+<tr>
+<td><code>Path.stem</code></td>
+<td>Filename without its final suffix</td>
+</tr>
+<tr>
+<td><code>Path.suffix</code></td>
+<td>Final suffix, including the dot</td>
+</tr>
+<tr>
+<td><code>Path.suffixes</code></td>
+<td>All suffixes, e.g. <code>[".tar", ".gz"]</code></td>
+</tr>
+<tr>
+<td><code>Path.parent</code></td>
+<td>Parent path</td>
+</tr>
+<tr>
+<td><code>Path.parts</code></td>
+<td>Components of the path</td>
+</tr>
+<tr>
+<td><code>Path.exists()</code></td>
+<td>Whether the path exists</td>
+</tr>
+<tr>
+<td><code>Path.is_file()</code> / <code>is_dir()</code></td>
+<td>Whether it refers to a file or directory</td>
+</tr>
+<tr>
+<td><code>Path.mkdir()</code></td>
+<td>Create a directory</td>
+</tr>
+<tr>
+<td><code>Path.iterdir()</code></td>
+<td>Iterate over immediate children</td>
+</tr>
+<tr>
+<td><code>Path.glob()</code> / <code>rglob()</code></td>
+<td>Match paths using patterns</td>
+</tr>
+<tr>
+<td><code>Path.read_text()</code> / <code>write_text()</code></td>
+<td>Convenient whole-file text operations</td>
+</tr>
+<tr>
+<td><code>Path.read_bytes()</code> / <code>write_bytes()</code></td>
+<td>Convenient whole-file binary operations</td>
+</tr>
+<tr>
+<td><code>Path.unlink()</code></td>
+<td>Remove a file or symbolic link</td>
+</tr>
+<tr>
+<td><code>Path.rename()</code> / <code>replace()</code></td>
+<td>Rename or replace a path</td>
+</tr>
+<tr>
+<td><code>Path.stat()</code></td>
+<td>Retrieve filesystem metadata</td>
+</tr>
+<tr>
+<td><code>Path.resolve()</code></td>
+<td>Resolve to an absolute path, including symlinks where possible</td>
+</tr>
+</tbody>
+</table>
+<p>Use <code>Path</code> for path composition and filesystem operations. Use <code>Path.open()</code> or built-in <code>open()</code> when you need streaming, explicit buffering, newline control, or fine-grained file handling.</p>
+<h3 class="section-anchor" id="12-relative-and-absolute-paths">1.2 Relative And Absolute Paths</h3>
+<p>A relative path is interpreted relative to the process's current working directory, not necessarily the directory containing the Python script.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Relative And Absolute Paths.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">relative</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data/input.csv"</span><span class="p">)</span>
+<span class="n">absolute</span> <span class="o">=</span> <span class="n">relative</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Working directory:"</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">cwd</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Resolved path:"</span><span class="p">,</span> <span class="n">absolute</span><span class="p">)</span>
+</code></pre>
+<p>This distinction matters when code is launched from an IDE, scheduler, service manager, notebook, or a different directory.</p>
+<p>For application resources, construct paths from a known project or module location rather than assuming the current working directory.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Relative And Absolute Paths.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">MODULE_DIR</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span>
+<span class="n">CONFIG_PATH</span> <span class="o">=</span> <span class="n">MODULE_DIR</span> <span class="o">/</span> <span class="s2">"config"</span> <span class="o">/</span> <span class="s2">"settings.json"</span>
+</code></pre>
+<p><code>__file__</code> is not defined in every execution environment, such as some interactive notebooks. Choose the base directory deliberately for the environment in which the code runs.</p>
+<h3 class="section-anchor" id="13-create-directories-safely">1.3 Create Directories Safely</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Create Directories Safely.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">output_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"output"</span><span class="p">)</span>
+<span class="n">output_dir</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>parents=True</code> creates missing parent directories.</li>
+<li><code>exist_ok=True</code> avoids an error when the directory already exists.</li>
+<li>Without <code>exist_ok=True</code>, an existing directory normally causes <code>FileExistsError</code>.</li>
+<li>If a regular file exists at the requested directory path, creation still fails.</li>
+</ul>
+<h3 class="section-anchor" id="14-inspect-and-enumerate-paths">1.4 Inspect And Enumerate Paths</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Inspect And Enumerate Paths.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">data_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">data_dir</span><span class="o">.</span><span class="n">iterdir</span><span class="p">():</span>
+    <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">)</span>
+</code></pre>
+<p>Pattern matching:</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Inspect And Enumerate Paths.</span>
+<span class="k">for</span> <span class="n">csv_path</span> <span class="ow">in</span> <span class="n">data_dir</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.csv"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">csv_path</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">python_file</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"."</span><span class="p">)</span><span class="o">.</span><span class="n">rglob</span><span class="p">(</span><span class="s2">"*.py"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">python_file</span><span class="p">)</span>
+</code></pre>
+<p>For very large directories, <code>os.scandir()</code> can be more efficient than repeatedly asking for file metadata because directory entries may expose cached metadata.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Inspect And Enumerate Paths.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">scandir</span><span class="p">(</span><span class="s2">"data"</span><span class="p">)</span> <span class="k">as</span> <span class="n">entries</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">entries</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">entry</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">entry</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span><span class="p">)</span>
+</code></pre>
+<p>Do not assume directory iteration order is stable. Sort results when deterministic processing is required.</p>
+<h3 class="section-anchor" id="15-paths-are-not-security-boundaries">1.5 Paths Are Not Security Boundaries</h3>
+<p>Joining an untrusted path fragment to a trusted directory does not automatically keep the result inside that directory.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Paths Are Not Security Boundaries.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/srv/uploads"</span><span class="p">)</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="n">base</span> <span class="o">/</span> <span class="n">user_supplied_name</span>
+</code></pre>
+<p>A value such as <code>../../etc/passwd</code> may escape the intended directory. Resolve and validate paths when accepting untrusted path components, and consider symlink and race-condition risks. A simple string-prefix check is not a safe containment check.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Paths Are Not Security Boundaries.</span>
+<span class="n">base</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/srv/uploads"</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+<span class="n">candidate</span> <span class="o">=</span> <span class="p">(</span><span class="n">base</span> <span class="o">/</span> <span class="n">user_supplied_name</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">candidate</span><span class="o">.</span><span class="n">relative_to</span><span class="p">(</span><span class="n">base</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Path escapes the upload directory"</span><span class="p">)</span>
+</code></pre>
+<p>This check is useful but does not eliminate time-of-check/time-of-use races if an attacker can modify directories or symlinks concurrently. High-security file handling may require directory-descriptor-based operations and operating-system-specific protections.</p>
+<h2 class="section-anchor" id="2-open-files-and-understand-file-modes">2. Open Files And Understand File Modes</h2>
+<p><code>open()</code> returns a file object. The object manages a stream and maintains state such as the current cursor position and buffering.</p>
+<h3 class="section-anchor" id="21-basic-file-handling">2.1 Basic File Handling</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Basic File Handling.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"notes.txt"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Python</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"file I/O</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">contents</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+</code></pre>
+<p>The <code>with</code> statement uses the file object's context-manager protocol. The file is closed when execution leaves the block, including when an exception is raised.</p>
+<p>Closing a file releases its associated operating-system resource and flushes Python's buffered output as appropriate. Do not rely on garbage collection to close files promptly.</p>
+<h3 class="section-anchor" id="22-file-modes">2.2 File Modes</h3>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code></td>
+<td>Read; file must exist</td>
+</tr>
+<tr>
+<td><code>w</code></td>
+<td>Write; create or truncate the file</td>
+</tr>
+<tr>
+<td><code>a</code></td>
+<td>Append; create if absent, writes go to the end</td>
+</tr>
+<tr>
+<td><code>x</code></td>
+<td>Exclusive creation; fail if the path already exists</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Binary mode modifier</td>
+</tr>
+<tr>
+<td><code>t</code></td>
+<td>Text mode modifier; default</td>
+</tr>
+<tr>
+<td><code>+</code></td>
+<td>Enable both reading and writing</td>
+</tr>
+</tbody>
+</table>
+<p>Common combinations:</p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>rb</code></td>
+<td>Read bytes</td>
+</tr>
+<tr>
+<td><code>wb</code></td>
+<td>Write bytes and truncate/create</td>
+</tr>
+<tr>
+<td><code>ab</code></td>
+<td>Append bytes</td>
+</tr>
+<tr>
+<td><code>xb</code></td>
+<td>Exclusively create a binary file</td>
+</tr>
+<tr>
+<td><code>r+</code></td>
+<td>Read and write without initially truncating</td>
+</tr>
+<tr>
+<td><code>w+</code></td>
+<td>Read and write, truncating first</td>
+</tr>
+<tr>
+<td><code>a+</code></td>
+<td>Read and append; writes go to the end</td>
+</tr>
+</tbody>
+</table>
+<p>Important distinctions:</p>
+<ul>
+<li><code>w</code> destroys the previous contents immediately when the file is opened successfully.</li>
+<li><code>x</code> is useful when overwriting an existing file must be prevented.</li>
+<li><code>a</code> is intended for append-style writes. The stream's write position is moved to the end for writes.</li>
+<li><code>r+</code> requires the file to exist.</li>
+<li><code>w+</code> truncates the file.</li>
+<li><code>b</code> and <code>t</code> are mutually exclusive.</li>
+<li><code>encoding</code> and <code>newline</code> are text-mode options; they must not be supplied for binary mode.</li>
+</ul>
+<h3 class="section-anchor" id="23-text-mode-versus-binary-mode">2.3 Text Mode Versus Binary Mode</h3>
+<p>Text mode converts between bytes on disk and Python <code>str</code> objects using an encoding and newline policy.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Text Mode Versus Binary Mode.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"message.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"Hello, नमस्ते"</span><span class="p">)</span>
+</code></pre>
+<p>Binary mode reads and writes <code>bytes</code> without text decoding or newline translation.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Text Mode Versus Binary Mode.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"image.bin"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">payload</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</code></pre>
+<p>Use text mode for textual formats such as JSON, CSV, and ordinary logs. Use binary mode for images, compressed files, executable files, network payloads, and any format whose bytes must be preserved exactly.</p>
+<h3 class="section-anchor" id="24-the-file-cursor">2.4 The File Cursor</h3>
+<p>A file object tracks a current position, often called the cursor or file pointer.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: The File Cursor.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"sample.txt"</span><span class="p">,</span> <span class="s2">"w+"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"abcdef"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>  <span class="c1"># Current position after writing</span>
+
+    <span class="n">file</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>  <span class="c1"># abc</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">tell</span><span class="p">())</span>   <span class="c1"># 3</span>
+</code></pre>
+<ul>
+<li><code>tell()</code> reports the current stream position.</li>
+<li><code>seek(offset, whence)</code> changes the position.</li>
+<li><code>whence=0</code> means relative to the beginning.</li>
+<li><code>whence=1</code> means relative to the current position.</li>
+<li><code>whence=2</code> means relative to the end.</li>
+</ul>
+<p>In binary files, seeking by byte offset is generally straightforward. In text files, the position returned by <code>tell()</code> is an opaque cookie intended to be passed back to <code>seek()</code>; it should not generally be treated as a byte offset because text decoding and newline translation complicate the mapping.</p>
+<h2 class="section-anchor" id="3-text-encoding-and-newline-handling">3. Text Encoding And Newline Handling</h2>
+<p>Encoding errors are a frequent source of production bugs, especially when files move between operating systems or systems with different locale settings.</p>
+<h3 class="section-anchor" id="31-use-explicit-encodings">3.1 Use Explicit Encodings</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Use Explicit Encodings.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"input.txt"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+</code></pre>
+<p>Specify the text encoding explicitly when opening text files (for example, encoding="utf-8") so behavior is predictable across environments.</p>
+<p>Common encodings include:</p>
+<ul>
+<li><code>utf-8</code>: common interoperable Unicode encoding.</li>
+<li><code>utf-8-sig</code>: UTF-8 with a byte-order mark handled specially when reading and written when encoding.</li>
+<li><code>utf-16</code>: Unicode encoding with byte-order handling.</li>
+<li><code>latin-1</code>: maps every byte value to a code point, but does not mean arbitrary bytes are correctly interpreted as the intended text.</li>
+</ul>
+<p>Do not choose an encoding merely because it suppresses an exception. Identify the source encoding whenever possible.</p>
+<h3 class="section-anchor" id="32-encoding-and-decoding-errors">3.2 Encoding And Decoding Errors</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Encoding And Decoding Errors.</span>
+<span class="n">raw</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\xff\xfe</span><span class="s2">"</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">raw</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">UnicodeDecodeError</span> <span class="k">as</span> <span class="n">error</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Invalid UTF-8:"</span><span class="p">,</span> <span class="n">error</span><span class="p">)</span>
+</code></pre>
+<p>The <code>errors</code> parameter controls how encoding/decoding errors are handled:</p>
+<ul>
+<li><code>strict</code> (default): raise an exception.</li>
+<li><code>ignore</code>: discard problematic data; this can cause silent data loss.</li>
+<li><code>replace</code>: substitute a replacement character.</li>
+<li><code>backslashreplace</code>: represent problematic characters using escape sequences during encoding.</li>
+<li><code>surrogateescape</code>: preserve undecodable bytes in a reversible way for certain low-level workflows.</li>
+</ul>
+<p>For business data, <code>strict</code> is usually preferable unless there is a documented recovery policy.</p>
+<h3 class="section-anchor" id="33-newline-translation">3.3 Newline Translation</h3>
+<p>Text mode can translate newline sequences. On reading, the default <code>newline=None</code> enables universal newline handling, recognizing <code>\n</code>, <code>\r\n</code>, and <code>\r</code> and translating them to <code>\n</code>.</p>
+<p>On writing with <code>newline=None</code>, Python translates <code>\n</code> to the platform's default line separator. Use <code>newline="\n"</code> when a format requires a specific line ending.</p>
+<p>CSV is a special case: open CSV files with <code>newline=""</code> so the <code>csv</code> module controls newline handling.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Newline Translation.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"report.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"first line</span><span class="se">\n</span><span class="s2">second line</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<h2 class="section-anchor" id="4-read-and-write-efficiently">4. Read And Write Efficiently</h2>
+<p>The right reading strategy depends on file size, access pattern, and whether the full content is required at once.</p>
+<h3 class="section-anchor" id="41-read-the-whole-file">4.1 Read The Whole File</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Read The Whole File.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">text</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"small.txt"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+</code></pre>
+<p>This is concise and appropriate for small files. It loads the entire file into memory, so it is not the default choice for very large inputs.</p>
+<h3 class="section-anchor" id="42-read-line-by-line">4.2 Read Line By Line</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Read Line By Line.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">count_non_empty_lines</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="n">count</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">file</span><span class="p">:</span>
+            <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+                <span class="n">count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">return</span> <span class="n">count</span>
+</code></pre>
+<p>Iteration over a text file is memory-efficient because it reads incrementally. The current line is held in memory rather than the entire file.</p>
+<p>Avoid <code>readlines()</code> for large files because it creates a list containing every line.</p>
+<h3 class="section-anchor" id="43-read-in-fixed-size-chunks">4.3 Read In Fixed-Size Chunks</h3>
+<p>Chunked reading is useful for large files, streaming transformations, and binary data.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Read In Fixed-Size Chunks.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_in_chunks</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">):</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">chunk</span> <span class="o">=</span> <span class="n">source</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">chunk</span><span class="p">:</span>
+            <span class="k">break</span>
+        <span class="n">destination</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+</code></pre>
+<p>The walrus-operator version requires modern Python:</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Read In Fixed-Size Chunks.</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">copy_in_chunks</span><span class="p">(</span><span class="n">source</span><span class="p">,</span> <span class="n">destination</span><span class="p">,</span> <span class="n">chunk_size</span><span class="o">=</span><span class="mi">1024</span> <span class="o">*</span> <span class="mi">1024</span><span class="p">):</span>
+    <span class="k">while</span> <span class="n">chunk</span> <span class="o">:=</span> <span class="n">source</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="n">chunk_size</span><span class="p">):</span>
+        <span class="n">destination</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">chunk</span><span class="p">)</span>
+</code></pre>
+<p>Choose chunk sizes through measurement. A larger chunk can reduce Python-level loop overhead but increases per-operation memory use. The best value depends on storage, workload, and buffering.</p>
+<h3 class="section-anchor" id="44-copy-files-with-shutil">4.4 Copy Files With <code>shutil</code></h3>
+<p>For ordinary file copying, use the standard library instead of writing a custom copy loop.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Copy Files With shutil.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+
+<span class="n">shutil</span><span class="o">.</span><span class="n">copyfile</span><span class="p">(</span><span class="s2">"source.bin"</span><span class="p">,</span> <span class="s2">"destination.bin"</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">copy</span><span class="p">(</span><span class="s2">"source.bin"</span><span class="p">,</span> <span class="s2">"backup/source.bin"</span><span class="p">)</span>
+<span class="n">shutil</span><span class="o">.</span><span class="n">copy2</span><span class="p">(</span><span class="s2">"source.bin"</span><span class="p">,</span> <span class="s2">"backup/source.bin"</span><span class="p">)</span>
+</code></pre>
+<ul>
+<li><code>copyfile()</code> copies file contents.</li>
+<li><code>copy()</code> copies contents and permission mode.</li>
+<li><code>copy2()</code> attempts to preserve additional metadata such as timestamps.</li>
+</ul>
+<p>For directories, use <code>shutil.copytree()</code>. For moving paths, use <code>shutil.move()</code>. Metadata preservation varies by platform and filesystem.</p>
+<h3 class="section-anchor" id="45-buffered-io">4.5 Buffered I/O</h3>
+<p>Python file objects are generally buffered by default. Buffering reduces the number of lower-level I/O operations by collecting reads or writes.</p>
+<p>The <code>buffering</code> argument to <code>open()</code> controls buffering:</p>
+<ul>
+<li><code>-1</code>: default buffering.</li>
+<li><code>0</code>: unbuffered binary I/O only.</li>
+<li><code>1</code>: line buffering in text mode.</li>
+<li>A positive integer: use a buffer of approximately that size.</li>
+</ul>
+<p>Most application code should use the defaults. Disable or tune buffering only when the access pattern and measurements justify it.</p>
+<h3 class="section-anchor" id="46-flush-versus-close">4.6 Flush Versus Close</h3>
+<ul>
+<li><code>flush()</code> pushes Python's buffered data to the underlying stream.</li>
+<li><code>close()</code> flushes and closes the stream.</li>
+<li><code>os.fsync()</code> requests that the operating system flush file data to stable storage, subject to filesystem and hardware guarantees.</li>
+</ul>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Flush Versus Close.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"output.txt"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"important data"</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+    <span class="n">os</span><span class="o">.</span><span class="n">fsync</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span>
+</code></pre>
+<p><code>flush()</code> alone does not guarantee that data has reached durable storage. <code>fsync()</code> is more demanding but still does not provide an absolute guarantee against every hardware or filesystem failure.</p>
+<h2 class="section-anchor" id="5-binary-io-and-the-buffer-protocol">5. Binary I/O And The Buffer Protocol</h2>
+<p>Binary I/O is used whenever data should be treated as bytes rather than decoded text.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Binary I/O And The Buffer Protocol.</span>
+<span class="n">payload</span> <span class="o">=</span> <span class="sa">b</span><span class="s2">"</span><span class="se">\x00\x01\x02</span><span class="s2">"</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"payload.bin"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"payload.bin"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">restored</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">()</span>
+
+<span class="k">assert</span> <span class="n">restored</span> <span class="o">==</span> <span class="n">payload</span>
+</code></pre>
+<h3 class="section-anchor" id="51-bytes-bytearray-and-memoryview">5.1 <code>bytes</code>, <code>bytearray</code>, And <code>memoryview</code></h3>
+<ul>
+<li><code>bytes</code> is immutable.</li>
+<li><code>bytearray</code> is mutable.</li>
+<li><code>memoryview</code> exposes a view over an object's buffer without copying the underlying data for each slice.</li>
+</ul>
+<pre><code class="language-python"><span class="c1"># Demonstrate: bytes, bytearray, And memoryview.</span>
+<span class="n">data</span> <span class="o">=</span> <span class="nb">bytearray</span><span class="p">(</span><span class="sa">b</span><span class="s2">"abcdef"</span><span class="p">)</span>
+<span class="n">view</span> <span class="o">=</span> <span class="nb">memoryview</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">view</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">4</span><span class="p">]</span><span class="o">.</span><span class="n">tobytes</span><span class="p">())</span>  <span class="c1"># b'bcd'</span>
+<span class="n">view</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="nb">ord</span><span class="p">(</span><span class="s2">"X"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>                 <span class="c1"># bytearray(b'Xbcdef')</span>
+</code></pre>
+<p>A <code>memoryview</code> can be useful for performance-sensitive binary parsing. Be aware that a view may keep the underlying buffer alive, and writable views can mutate the original object.</p>
+<h3 class="section-anchor" id="52-memory-mapped-files">5.2 Memory-Mapped Files</h3>
+<p><code>mmap</code> maps a file into a process's address space. It can be useful for random access to large files without explicitly reading the entire file into a Python bytes object.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Memory-Mapped Files.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">mmap</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"large.bin"</span><span class="p">,</span> <span class="s2">"r+b"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">with</span> <span class="n">mmap</span><span class="o">.</span><span class="n">mmap</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">fileno</span><span class="p">(),</span> <span class="n">length</span><span class="o">=</span><span class="mi">0</span><span class="p">)</span> <span class="k">as</span> <span class="n">mapped</span><span class="p">:</span>
+        <span class="n">first_bytes</span> <span class="o">=</span> <span class="n">mapped</span><span class="p">[:</span><span class="mi">16</span><span class="p">]</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">first_bytes</span><span class="p">)</span>
+</code></pre>
+<p>Memory mapping is not automatically faster. Performance depends on access patterns, operating-system paging, file size, and storage. It also introduces considerations around file lifetime, concurrent modification, and platform-specific behavior.</p>
+<h2 class="section-anchor" id="6-temporary-files-and-directories">6. Temporary Files And Directories</h2>
+<p>Use <code>tempfile</code> rather than constructing a temporary filename yourself. Guessable names can introduce collisions and security vulnerabilities.</p>
+<h3 class="section-anchor" id="61-temporary-directory">6.1 Temporary Directory</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Temporary Directory.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryDirectory</span>
+
+<span class="k">with</span> <span class="n">TemporaryDirectory</span><span class="p">()</span> <span class="k">as</span> <span class="n">temp_dir</span><span class="p">:</span>
+    <span class="n">work_dir</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">temp_dir</span><span class="p">)</span>
+    <span class="n">output</span> <span class="o">=</span> <span class="n">work_dir</span> <span class="o">/</span> <span class="s2">"result.txt"</span>
+    <span class="n">output</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="s2">"temporary"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">output</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">))</span>
+
+<span class="c1"># The Temporary Directory And Its Contents Are Cleaned Up Here.</span>
+</code></pre>
+<h3 class="section-anchor" id="62-temporary-file">6.2 Temporary File</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Temporary File.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">tempfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">TemporaryFile</span>
+
+<span class="k">with</span> <span class="n">TemporaryFile</span><span class="p">(</span><span class="n">mode</span><span class="o">=</span><span class="s2">"w+t"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"temporary content"</span><span class="p">)</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</code></pre>
+<p>Other useful APIs include:</p>
+<ul>
+<li><code>NamedTemporaryFile()</code>: creates a temporary file with a visible filesystem name.</li>
+<li><code>TemporaryDirectory()</code>: creates a temporary directory and cleans it up.</li>
+<li><code>mkstemp()</code>: low-level creation that returns an open file descriptor and a path.</li>
+<li><code>mkdtemp()</code>: low-level temporary-directory creation.</li>
+</ul>
+<p>On some platforms, reopening a <code>NamedTemporaryFile</code> by name while it remains open has different behavior. Account for platform semantics when sharing the temporary path with another process or library.</p>
+<h2 class="section-anchor" id="7-atomic-file-replacement">7. Atomic File Replacement</h2>
+<p>Writing directly to a destination can leave a partially written file if a process crashes or an exception occurs. A common safer pattern is:</p>
+<ol>
+<li>Create a temporary file in the destination directory.</li>
+<li>Write the complete new content.</li>
+<li>Flush and, when required, sync the temporary file.</li>
+<li>Close it.</li>
+<li>Replace the destination using <code>os.replace()</code>.</li>
+</ol>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Atomic File Replacement.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tempfile</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">atomic_write_text</span><span class="p">(</span><span class="n">destination</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">content</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">destination</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">destination</span><span class="p">)</span>
+    <span class="n">destination</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="n">fd</span><span class="p">,</span> <span class="n">temporary_name</span> <span class="o">=</span> <span class="n">tempfile</span><span class="o">.</span><span class="n">mkstemp</span><span class="p">(</span>
+        <span class="nb">dir</span><span class="o">=</span><span class="n">destination</span><span class="o">.</span><span class="n">parent</span><span class="p">,</span>
+        <span class="n">prefix</span><span class="o">=</span><span class="sa">f</span><span class="s2">".</span><span class="si">{</span><span class="n">destination</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">."</span><span class="p">,</span>
+        <span class="n">suffix</span><span class="o">=</span><span class="s2">".tmp"</span><span class="p">,</span>
+    <span class="p">)</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">with</span> <span class="n">os</span><span class="o">.</span><span class="n">fdopen</span><span class="p">(</span><span class="n">fd</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+            <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">content</span><span class="p">)</span>
+            <span class="n">file</span><span class="o">.</span><span class="n">flush</span><span class="p">()</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">fsync</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">fileno</span><span class="p">())</span>
+
+        <span class="n">os</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">,</span> <span class="n">destination</span><span class="p">)</span>
+
+    <span class="k">except</span> <span class="ne">BaseException</span><span class="p">:</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">os</span><span class="o">.</span><span class="n">unlink</span><span class="p">(</span><span class="n">temporary_name</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">FileNotFoundError</span><span class="p">:</span>
+            <span class="k">pass</span>
+        <span class="k">raise</span>
+</code></pre>
+<p>Why create the temporary file in the same directory?</p>
+<ul>
+<li>Replacement is generally atomic only when source and destination are on the same filesystem and the platform supports the operation.</li>
+<li>A temporary file in a system-wide temporary directory may be on another filesystem.</li>
+<li><code>os.replace()</code> replaces an existing destination where permitted; it is not the same as exclusive creation.</li>
+</ul>
+<p>Atomic replacement provides atomic visibility to readers: they should see the old file or the new file, rather than a partially written intermediate file. It is not a complete durability protocol for every filesystem or power-loss scenario. Some applications also need to sync the containing directory after replacement and define ownership and permissions.</p>
+<p>Do not catch <code>BaseException</code> in ordinary application error handling. The example uses it only to attempt temporary-file cleanup before re-raising every interruption or failure.</p>
+<h2 class="section-anchor" id="8-json-serialization">8. JSON Serialization</h2>
+<p>JSON is a text-based, language-independent format widely used for APIs, configuration, and data exchange.</p>
+<h3 class="section-anchor" id="81-supported-json-values">8.1 Supported JSON Values</h3>
+<p>JSON directly represents:</p>
+<ul>
+<li>Object: Python <code>dict</code> with supported key types.</li>
+<li>Array: Python <code>list</code>.</li>
+<li>String: Python <code>str</code>.</li>
+<li>Number: Python <code>int</code> and <code>float</code>.</li>
+<li>Boolean: Python <code>True</code> and <code>False</code>.</li>
+<li>Null: Python <code>None</code>.</li>
+</ul>
+<p>Python-specific types such as <code>datetime</code>, <code>Decimal</code>, <code>set</code>, <code>bytes</code>, and custom class instances need an explicit conversion policy.</p>
+<h3 class="section-anchor" id="82-serialize-and-deserialize">8.2 Serialize And Deserialize</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Serialize And Deserialize.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"id"</span><span class="p">:</span> <span class="mi">7</span><span class="p">,</span>
+    <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ana"</span><span class="p">,</span>
+    <span class="s2">"active"</span><span class="p">:</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="s2">"tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"python"</span><span class="p">,</span> <span class="s2">"data"</span><span class="p">],</span>
+<span class="p">}</span>
+
+<span class="n">encoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">ensure_ascii</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+<span class="n">decoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">decoded</span> <span class="o">==</span> <span class="n">record</span>
+</code></pre>
+<ul>
+<li><code>json.dumps()</code> converts a Python object to a JSON string.</li>
+<li><code>json.loads()</code> parses a JSON string into Python objects.</li>
+<li><code>json.dump()</code> writes JSON to a file-like object.</li>
+<li><code>json.load()</code> reads JSON from a file-like object.</li>
+</ul>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Serialize And Deserialize.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"retries"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"timeout_seconds"</span><span class="p">:</span> <span class="mi">5</span><span class="p">}</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">loaded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+</code></pre>
+<h3 class="section-anchor" id="83-important-json-options">8.3 Important JSON Options</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ensure_ascii=False</code></td>
+<td>Write non-ASCII characters directly instead of escaping them</td>
+</tr>
+<tr>
+<td><code>indent=2</code></td>
+<td>Pretty-print with indentation</td>
+</tr>
+<tr>
+<td><code>sort_keys=True</code></td>
+<td>Sort object keys for more stable output</td>
+</tr>
+<tr>
+<td><code>allow_nan=False</code></td>
+<td>Reject <code>NaN</code> and infinity values that are outside strict JSON</td>
+</tr>
+<tr>
+<td><code>default=</code></td>
+<td>Convert otherwise unsupported Python objects</td>
+</tr>
+<tr>
+<td><code>object_hook=</code></td>
+<td>Transform decoded dictionaries</td>
+</tr>
+<tr>
+<td><code>parse_float=</code></td>
+<td>Customize parsing of JSON floating-point values</td>
+</tr>
+<tr>
+<td><code>parse_int=</code></td>
+<td>Customize parsing of JSON integers</td>
+</tr>
+<tr>
+<td><code>parse_constant=</code></td>
+<td>Customize handling of non-standard constants</td>
+</tr>
+</tbody>
+</table>
+<h3 class="section-anchor" id="84-serialize-custom-python-types">8.4 Serialize Custom Python Types</h3>
+<p>A <code>default</code> function can convert unsupported values into JSON-compatible values.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Serialize Custom Python Types.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span><span class="p">,</span> <span class="n">timezone</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">json_default</span><span class="p">(</span><span class="n">value</span><span class="p">):</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">datetime</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">value</span><span class="o">.</span><span class="n">isoformat</span><span class="p">()</span>
+    <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Unsupported type: </span><span class="si">{</span><span class="nb">type</span><span class="p">(</span><span class="n">value</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="n">record</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"created_at"</span><span class="p">:</span> <span class="n">datetime</span><span class="o">.</span><span class="n">now</span><span class="p">(</span><span class="n">timezone</span><span class="o">.</span><span class="n">utc</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">encoded</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="n">json_default</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">encoded</span><span class="p">)</span>
+</code></pre>
+<p>A conversion function should have a documented policy. For example, converting a <code>Decimal</code> to <code>float</code> may lose precision. Converting a <code>set</code> to a list may lose ordering. A decoder also needs a deliberate strategy if the original Python type must be reconstructed.</p>
+<h3 class="section-anchor" id="85-json-lines-ndjson">8.5 JSON Lines (NDJSON)</h3>
+<p>A JSON document normally contains one JSON value. JSON Lines stores one independent JSON value per line and is useful for logs and streaming data pipelines.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: JSON Lines (NDJSON).</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="n">records</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">:</span> <span class="s2">"created"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"event"</span><span class="p">:</span> <span class="s2">"updated"</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"events.jsonl"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"events.jsonl"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+            <span class="n">record</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+            <span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+</code></pre>
+<p>JSON Lines supports incremental processing because each record can be parsed independently. A malformed line can be isolated, but the application must define whether to stop, skip, quarantine, or report it.</p>
+<h3 class="section-anchor" id="86-validate-decoded-json">8.6 Validate Decoded JSON</h3>
+<p>Successful JSON parsing only proves that the input is syntactically valid JSON. It does not prove that the decoded value has the expected structure or valid business values.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Validate Decoded JSON.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"config.json"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">config</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Configuration must be a JSON object"</span><span class="p">)</span>
+
+<span class="n">retries</span> <span class="o">=</span> <span class="n">config</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"retries"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">retries</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">retries</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'retries' must be a non-negative integer"</span><span class="p">)</span>
+</code></pre>
+<p>For untrusted input, also consider maximum input size, nesting depth, allowed fields, numeric ranges, and resource consumption.</p>
+<h3 class="section-anchor" id="87-json-limitations">8.7 JSON Limitations</h3>
+<ul>
+<li>JSON does not preserve arbitrary Python types.</li>
+<li>Standard JSON has no native date, decimal, binary, or set type.</li>
+<li>JSON object keys are strings in the format; Python's encoder accepts certain non-string key types and converts them, which can create key collisions.</li>
+<li>JSON is not a framed protocol. Repeatedly calling <code>json.dump()</code> on the same stream does not create one valid JSON document containing multiple values. Use an array or JSON Lines.</li>
+<li>JSON parsing loads a complete JSON value into memory with the standard <code>json</code> API. For very large data, use a streaming format or process line-delimited records.</li>
+</ul>
+<h2 class="section-anchor" id="9-csv-serialization">9. CSV Serialization</h2>
+<p>CSV is a text format for tabular data. Use the <code>csv</code> module rather than splitting lines on commas because fields can contain delimiters, quotes, and embedded newlines.</p>
+<h3 class="section-anchor" id="91-write-and-read-dictionaries">9.1 Write And Read Dictionaries</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Write And Read Dictionaries.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+<span class="n">rows</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ana, Marie"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Raj"</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"users.csv"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">writer</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictWriter</span><span class="p">(</span><span class="n">file</span><span class="p">,</span> <span class="n">fieldnames</span><span class="o">=</span><span class="p">[</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">])</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writeheader</span><span class="p">()</span>
+    <span class="n">writer</span><span class="o">.</span><span class="n">writerows</span><span class="p">(</span><span class="n">rows</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"users.csv"</span><span class="p">,</span> <span class="s2">"r"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">reader</span> <span class="o">=</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+    <span class="n">loaded</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">reader</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">loaded</span><span class="p">)</span>
+<span class="c1"># [{'Id': '1', 'Name': 'Ana, Marie'}, {'Id': '2', 'Name': 'Raj'}]</span>
+</code></pre>
+<h3 class="section-anchor" id="92-reader-and-dictreader">9.2 <code>reader</code> And <code>DictReader</code></h3>
+<ul>
+<li><code>csv.reader()</code> returns each row as a list of strings.</li>
+<li><code>csv.DictReader()</code> maps each row to a dictionary using the header.</li>
+<li><code>csv.writer()</code> writes rows from sequences.</li>
+<li><code>csv.DictWriter()</code> writes rows from dictionaries.</li>
+</ul>
+<p>CSV does not inherently preserve Python data types. Values are read as strings and must be converted explicitly.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: reader And DictReader.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"users.csv"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">):</span>
+        <span class="n">user_id</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"id"</span><span class="p">])</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">row</span><span class="p">[</span><span class="s2">"name"</span><span class="p">]</span>
+</code></pre>
+<p>Validate missing values, malformed numbers, duplicate headers, unexpected columns, and inconsistent row lengths according to the application contract.</p>
+<h3 class="section-anchor" id="93-dialects-and-formatting">9.3 Dialects And Formatting</h3>
+<p>Important options include:</p>
+<ul>
+<li><code>delimiter</code>: field separator, commonly <code>,</code> or <code>\t</code>.</li>
+<li><code>quotechar</code>: character used to quote fields.</li>
+<li><code>quoting</code>: controls when fields are quoted.</li>
+<li><code>escapechar</code>: escape character.</li>
+<li><code>doublequote</code>: whether quotes inside quoted fields are doubled.</li>
+<li><code>lineterminator</code>: line ending used by the writer.</li>
+<li><code>skipinitialspace</code>: whether spaces immediately after delimiters are skipped by the reader.</li>
+</ul>
+<p>Use <code>csv.Sniffer</code> only as a heuristic. Automatic dialect detection can be wrong, especially with short or irregular samples. Prefer a known format contract when possible.</p>
+<h3 class="section-anchor" id="94-csv-formula-injection">9.4 CSV Formula Injection</h3>
+<p>When CSV is opened in spreadsheet software, values beginning with characters such as <code>=</code>, <code>+</code>, <code>-</code>, or <code>@</code> may be interpreted as formulas. If exporting untrusted text for spreadsheet users, define and apply a formula-injection mitigation policy. The correct mitigation depends on the target spreadsheet application and downstream use; quoting a field alone is not a universal defense.</p>
+<h3 class="section-anchor" id="95-csv-versus-json">9.5 CSV Versus JSON</h3>
+<table>
+<thead>
+<tr>
+<th>CSV</th>
+<th>JSON</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Best suited to rows and columns</td>
+<td>Best suited to nested objects and arrays</td>
+</tr>
+<tr>
+<td>Values are text</td>
+<td>Has strings, numbers, booleans, arrays, objects, and null</td>
+</tr>
+<tr>
+<td>Compact and widely supported by spreadsheet tools</td>
+<td>Common in APIs and configuration</td>
+</tr>
+<tr>
+<td>Schema is usually external or implied by headers</td>
+<td>Structure is represented in the document</td>
+</tr>
+<tr>
+<td>Nested data is awkward</td>
+<td>Nested data is natural</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-anchor" id="10-pickle-serialization">10. Pickle Serialization</h2>
+<p><code>pickle</code> serializes Python objects into a Python-specific binary representation. It can preserve many Python-specific object structures and is useful for trusted internal workflows.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Pickle Serialization.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="n">record</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"count"</span><span class="p">:</span> <span class="mi">3</span><span class="p">,</span> <span class="s2">"items"</span><span class="p">:</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">]}</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+<span class="n">restored</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+
+<span class="k">assert</span> <span class="n">restored</span> <span class="o">==</span> <span class="n">record</span>
+</code></pre>
+<p>File-based usage:</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Pickle Serialization.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">pickle</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"state.pkl"</span><span class="p">,</span> <span class="s2">"wb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">pickle</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">record</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"state.pkl"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">restored</span> <span class="o">=</span> <span class="n">pickle</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+</code></pre>
+<h3 class="section-anchor" id="101-pickle-security">10.1 Pickle Security</h3>
+<p><strong>Never unpickle data from an untrusted or unauthenticated source.</strong> Unpickling can execute arbitrary code.</p>
+<p>Do not unpickle:</p>
+<ul>
+<li>User-uploaded files.</li>
+<li>Files downloaded from the internet.</li>
+<li>Data from an untrusted cache or shared directory.</li>
+<li>Artifacts whose origin and integrity cannot be established.</li>
+</ul>
+<p>A checksum detects accidental corruption, not malicious tampering. A cryptographic signature or message authentication code can establish authenticity only when key management, verification, and trust boundaries are correctly designed. Even then, use pickle only when the source is genuinely trusted.</p>
+<h3 class="section-anchor" id="102-pickle-compatibility-and-limitations">10.2 Pickle Compatibility And Limitations</h3>
+<ul>
+<li>Pickle is Python-specific and is not a general cross-language interchange format.</li>
+<li>Pickled instances can depend on importable module paths and compatible class definitions.</li>
+<li>Refactoring or moving classes can make old pickles difficult to load.</li>
+<li>Protocol versions affect compatibility with Python versions.</li>
+<li>Not every object can be pickled, especially objects tied to active operating-system resources or runtime state.</li>
+</ul>
+<p>Specify a protocol deliberately when compatibility requirements matter. The highest available protocol is not necessarily appropriate if older Python versions must read the data.</p>
+<p>Use JSON, CSV, or a documented schema-based format for long-lived or cross-language data exchange.</p>
+<h2 class="section-anchor" id="11-other-standard-library-data-formats">11. Other Standard-Library Data Formats</h2>
+<p>Choose a format based on the shape of the data, interoperability requirements, size, and compatibility needs.</p>
+<h3 class="section-anchor" id="111-configparser-for-ini-style-configuration">11.1 <code>configparser</code> For INI-Style Configuration</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: configparser For INI-Style Configuration.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">configparser</span>
+
+<span class="n">config</span> <span class="o">=</span> <span class="n">configparser</span><span class="o">.</span><span class="n">ConfigParser</span><span class="p">()</span>
+<span class="n">config</span><span class="p">[</span><span class="s2">"database"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"host"</span><span class="p">:</span> <span class="s2">"localhost"</span><span class="p">,</span>
+    <span class="s2">"port"</span><span class="p">:</span> <span class="s2">"5432"</span><span class="p">,</span>
+<span class="p">}</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"settings.ini"</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">config</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+
+<span class="n">loaded</span> <span class="o">=</span> <span class="n">configparser</span><span class="o">.</span><span class="n">ConfigParser</span><span class="p">()</span>
+<span class="n">loaded</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="s2">"settings.ini"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+
+<span class="n">host</span> <span class="o">=</span> <span class="n">loaded</span><span class="p">[</span><span class="s2">"database"</span><span class="p">][</span><span class="s2">"host"</span><span class="p">]</span>
+<span class="n">port</span> <span class="o">=</span> <span class="n">loaded</span><span class="o">.</span><span class="n">getint</span><span class="p">(</span><span class="s2">"database"</span><span class="p">,</span> <span class="s2">"port"</span><span class="p">)</span>
+</code></pre>
+<p><code>ConfigParser</code> is useful for section-based configuration. Values are read as strings unless typed getter methods such as <code>getint()</code>, <code>getfloat()</code>, or <code>getboolean()</code> are used. Define how missing sections, missing keys, interpolation, and defaults should behave.</p>
+<h3 class="section-anchor" id="112-tomllib-for-toml-reading">11.2 <code>tomllib</code> For TOML Reading</h3>
+<p>modern Python includes <code>tomllib</code> for reading TOML. It does not provide a standard-library TOML writer.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: tomllib For TOML Reading.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">tomllib</span>
+
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"pyproject.toml"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">config</span> <span class="o">=</span> <span class="n">tomllib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+</code></pre>
+<p>TOML is commonly used for human-edited configuration. <code>tomllib.load()</code> expects a binary file object.</p>
+<h3 class="section-anchor" id="113-xmletreeelementtree-for-xml">11.3 <code>xml.etree.ElementTree</code> For XML</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: xml.etree.ElementTree For XML.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">xml.etree.ElementTree</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">ET</span>
+
+<span class="n">root</span> <span class="o">=</span> <span class="n">ET</span><span class="o">.</span><span class="n">fromstring</span><span class="p">(</span><span class="s2">"&lt;users&gt;&lt;user id='1'&gt;Ana&lt;/user&gt;&lt;/users&gt;"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">user</span> <span class="ow">in</span> <span class="n">root</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="s2">"user"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"id"</span><span class="p">),</span> <span class="n">user</span><span class="o">.</span><span class="n">text</span><span class="p">)</span>
+</code></pre>
+<p>XML supports hierarchical, tagged data and namespaces. For untrusted XML, understand the security properties of the parser and the Python version in use; do not assume every XML-processing library has identical protections. For very large XML documents, incremental parsing with <code>iterparse()</code> can reduce memory usage.</p>
+<h3 class="section-anchor" id="114-shelve-and-dbm">11.4 <code>shelve</code> And <code>dbm</code></h3>
+<p><code>shelve</code> provides a dictionary-like interface backed by <code>dbm</code> databases.</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: shelve And dbm.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shelve</span>
+
+<span class="k">with</span> <span class="n">shelve</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"application_state"</span><span class="p">)</span> <span class="k">as</span> <span class="n">db</span><span class="p">:</span>
+    <span class="n">db</span><span class="p">[</span><span class="s2">"user:1"</span><span class="p">]</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="s2">"Ana"</span><span class="p">}</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">db</span><span class="p">[</span><span class="s2">"user:1"</span><span class="p">])</span>
+</code></pre>
+<p>Important considerations:</p>
+<ul>
+<li><code>shelve</code> uses pickle internally, so never open an untrusted shelf.</li>
+<li>Concurrent read/write access and portability depend on the underlying <code>dbm</code> implementation.</li>
+<li>It is not a replacement for a transactional database.</li>
+<li>Changes to mutable objects retrieved from a shelf may need to be assigned back, or <code>writeback=True</code> must be used with its memory/performance trade-offs.</li>
+</ul>
+<h3 class="section-anchor" id="115-compression-formats">11.5 Compression Formats</h3>
+<p>The standard library includes modules such as:</p>
+<ul>
+<li><code>gzip</code>: gzip-compressed files.</li>
+<li><code>bz2</code>: bzip2 compression.</li>
+<li><code>lzma</code>: LZMA/XZ compression.</li>
+<li><code>zipfile</code>: ZIP archives.</li>
+<li><code>tarfile</code>: tar archives, optionally compressed.</li>
+</ul>
+<p>Example with gzip:</p>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Compression Formats.</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
+
+<span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"events.txt.gz"</span><span class="p">,</span> <span class="s2">"wt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">file</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"event one</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="k">with</span> <span class="n">gzip</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"events.txt.gz"</span><span class="p">,</span> <span class="s2">"rt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
+</code></pre>
+<p>When extracting archives from untrusted sources, validate member paths and extraction targets. Archive entries can contain path traversal attempts. Also consider decompression bombs, unexpected file counts, and excessive extracted sizes.</p>
+<h2 class="section-anchor" id="12-serialization-format-selection">12. Serialization Format Selection</h2>
+<p>Serialization converts in-memory data into a representation that can be stored or transmitted. Deserialization reconstructs data from that representation.</p>
+<p>Before choosing a format, evaluate:</p>
+<ol>
+<li><strong>Interoperability:</strong> Must another language or system read it?</li>
+<li><strong>Schema:</strong> Is the structure simple, nested, or strongly typed?</li>
+<li><strong>Compatibility:</strong> Must older application versions read newer or older data?</li>
+<li><strong>Size and speed:</strong> Are encoding and decoding costs important?</li>
+<li><strong>Streaming:</strong> Can records be processed independently?</li>
+<li><strong>Security:</strong> Can the input be untrusted?</li>
+<li><strong>Human readability:</strong> Must people inspect or edit the data?</li>
+<li><strong>Evolution:</strong> How will fields be added, removed, or reinterpreted?</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Good fit</th>
+<th>Main trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON</td>
+<td>APIs, configuration, nested interoperable data</td>
+<td>Verbose; custom types need conversion</td>
+</tr>
+<tr>
+<td>JSON Lines</td>
+<td>Logs and record-oriented streaming</td>
+<td>Each line must be handled as a separate record</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>Flat tabular data and spreadsheet exchange</td>
+<td>Weak type and nested-data support</td>
+</tr>
+<tr>
+<td>Pickle</td>
+<td>Trusted Python-only object persistence</td>
+<td>Unsafe for untrusted input; Python-specific</td>
+</tr>
+<tr>
+<td>TOML</td>
+<td>Human-edited configuration</td>
+<td>Standard library reads but does not write TOML</td>
+</tr>
+<tr>
+<td>INI</td>
+<td>Simple section-based configuration</td>
+<td>Limited data model</td>
+</tr>
+<tr>
+<td>XML</td>
+<td>Structured document interchange</td>
+<td>Verbose; parser/security considerations</td>
+</tr>
+<tr>
+<td><code>shelve</code></td>
+<td>Small Python-local key/value persistence</td>
+<td>Pickle security and database implementation limitations</td>
+</tr>
+<tr>
+<td>Protocol Buffers / Avro</td>
+<td>Schema-based, cross-language systems</td>
+<td>Requires external libraries and schema/tooling</td>
+</tr>
+</tbody>
+</table>
+<p>For production data pipelines, the file extension alone is not a schema. Define field names, types, nullability, encoding, compression, versioning, and error-handling rules.</p>
+<h2 class="section-anchor" id="13-file-metadata-permissions-and-filesystem-operations">13. File Metadata, Permissions, And Filesystem Operations</h2>
+<h3 class="section-anchor" id="131-inspect-metadata">13.1 Inspect Metadata</h3>
+<pre><code class="language-python"><span class="c1"># Demonstrate: Inspect Metadata.</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"report.csv"</span><span class="p">)</span>
+<span class="n">info</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">st_size</span><span class="p">)</span>   <span class="c1"># Size in bytes</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">st_mtime</span><span class="p">)</span>  <span class="c1"># Modification time (Unix timestamp)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">st_mode</span><span class="p">)</span>   <span class="c1"># Mode bits</span>
+</code></pre>
+<p><code>stat()</code> can fail if the path does not exist or cannot be accessed. <code>Path.stat()</code> follows symbolic links by default; use <code>Path.lstat()</code> when link metadata itself is needed.</p>
+<h3 class="section-anchor" id="132-use-os-for-lower-level-operations">13.2 Use <code>os</code> For Lower-Level Operations</h3>
+<p><code>pathlib</code> is convenient for common path work. The <code>os</code> module exposes lower-level operating-system operations, including:</p>
+<ul>
+<li><code>os.getcwd()</code> and <code>os.chdir()</code></li>
+<li><code>os.mkdir()</code> and <code>os.makedirs()</code></li>
+<li><code>os.listdir()</code> and <code>os.scandir()</code></li>
+<li><code>os.remove()</code> and <code>os.unlink()</code></li>
+<li><code>os.rename()</code> and <code>os.replace()</code></li>
+<li><code>os.stat()</code> and <code>os.chmod()</code></li>
+<li><code>os.fsync()</code> and <code>os.ftruncate()</code></li>
+</ul>
+<p>Avoid changing the process-wide current working directory inside reusable library code. It affects every code path in the process and can create concurrency bugs.</p>
+<h3 class="section-anchor" id="133-symbolic-links-and-hard-links">13.3 Symbolic Links And Hard Links</h3>
+<p>A symbolic link points to another path. A hard link is another directory entry for the same underlying file object on filesystems that support it.</p>
+<ul>
+<li><code>Path.is_symlink()</code> checks whether the path itself is a symbolic link.</li>
+<li><code>Path.resolve()</code> resolves symlinks where possible.</li>
+<li><code>Path.lstat()</code> inspects the link rather than following it.</li>
+<li><code>Path.hardlink_to()</code> creates a hard link where supported.</li>
+</ul>
+<p>Do not assume links behave identically across operating systems or filesystems. Security-sensitive code must account for link traversal and replacement races.</p>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain text versus binary I/O, streaming, serialization risks, and why resources should be managed with with.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Read a large input incrementally and write the result through a temporary file before replacing the destination.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="27-Strings-Unicode-And-Regex.html">27 — Strings, Unicode, Formatting, and Regular Expressions</a></div><div class="chapter-card next"><small>Next guide →</small><a href="29-Typing-And-Static-Analysis.html">29 — Type Hints and Static Analysis</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

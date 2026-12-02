@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Python Architecture and Design for Senior Interviews — Python Core technical guide." name="description"/><title>Practical Python Data Processing Project | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="../Core/01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="../Core/02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="../Core/07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="../Core/16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="../Core/18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="../Core/19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="../Core/25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="../Core/32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="../Core/34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link active" href="End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Practice Lab</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Practical Engineering Lab</div><h1>Build a Practical Python Data Processing Application</h1><div class="hero-meta"><span class="pill">HANDS-ON PROJECT</span><span class="pill">STANDARD LIBRARY AT RUNTIME</span><span class="pill">TESTED EXAMPLE</span><span class="pill">OFFLINE</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#project-goal">Project Goal</a><a href="#requirements">Requirements and Design</a><a href="#project-structure">Project Structure</a><a href="#run-the-project">Run the Project</a><a href="#walkthrough">How the Application Works</a><a href="#code-review-drill">Code Review and Debugging Drill</a><a href="#review-framework">Practical Review Checklist</a><a href="#interview-scenarios">Interview Scenarios</a><a href="#extensions">Stretch Exercises</a></div></nav><article class="markdown-body">
+<p>This project connects the most useful Python concepts into one small application. It reads order records from CSV and JSON Lines files, validates and normalizes them, rejects invalid or duplicate records, writes a clean output file, and produces a summary for downstream use.</p>
+<div class="project-callout"><p><strong>What this is for:</strong> practice writing maintainable Python, not memorizing syntax. The implementation uses the standard library at runtime and pytest for tests. The complete runnable project is included in the extracted guide folder under <code>Practice-Project/</code>.</p><p><a href="../Practice-Project/README.txt"><strong>Open the project run instructions →</strong></a></p></div>
+<h2 class="section-anchor" id="project-goal">Project Goal</h2>
+<p>Build a dependable ingestion pipeline that can accept more than one input format and keep good records separate from bad ones. The application should stream input instead of loading every record into memory, normalize values consistently, and leave an audit trail for rejected records.</p>
+<ul><li>Read CSV and JSONL/NDJSON input.</li><li>Validate required fields, dates, currency codes, email shape, and decimal amounts.</li><li>Normalize email addresses and currency codes.</li><li>Reject duplicate order IDs across all input files.</li><li>Write normalized orders, a summary JSON file, and a rejected-records JSONL file.</li><li>Log meaningful operational events and test normal and failure paths.</li></ul>
+<h2 class="section-anchor" id="requirements">Requirements and Design</h2>
+<table><thead><tr><th>Concern</th><th>Design decision</th><th>Why it matters</th></tr></thead><tbody>
+<tr><td>Data model</td><td>Use a small immutable <code>Order</code> dataclass and <code>Decimal</code> for amounts.</td><td>Make the validated representation explicit and avoid binary floating-point surprises for money-like values.</td></tr>
+<tr><td>Input boundary</td><td>Keep CSV/JSONL parsing in a reader module.</td><td>Parsing is an I/O concern and should not be mixed with business validation.</td></tr>
+<tr><td>Validation</td><td>Convert untrusted dictionaries into validated objects in one place.</td><td>Downstream code can assume a consistent shape.</td></tr>
+<tr><td>Processing</td><td>Stream records and keep only the IDs needed for de-duplication plus currency aggregates.</td><td>Do not accumulate every order in a list unless later processing truly needs it.</td></tr>
+<tr><td>Outputs</td><td>Write temporary files and replace completed outputs.</td><td>Reduce the chance of leaving a partially written result file.</td></tr>
+<tr><td>Testing</td><td>Test validation as pure logic and the pipeline as an integration boundary.</td><td>Fast tests locate errors; one integration test checks the pieces together.</td></tr>
+</tbody></table>
+<h2 class="section-anchor" id="project-structure">Project Structure</h2>
+<pre><code>Practice-Project/
+├── pyproject.toml
+├── input/
+│   ├── orders.csv
+│   └── orders.jsonl
+├── src/
+│   └── order_pipeline/
+│       ├── __init__.py
+│       ├── models.py
+│       ├── readers.py
+│       ├── validation.py
+│       ├── pipeline.py
+│       └── cli.py
+└── tests/
+    ├── test_validation.py
+    └── test_pipeline.py</code></pre>
+<p>Each module has one clear responsibility: models define the validated record, readers handle file formats, validation applies domain rules, pipeline coordinates processing and output, and the CLI handles command-line arguments.</p>
+<h2 class="section-anchor" id="run-the-project">Run the Project</h2>
+<ol class="practice-project-steps"><li><strong>Create a virtual environment (recommended).</strong><pre><code>python -m venv .venv
+# Activate .venv using the command for your operating system.</code></pre></li><li><strong>Run the application directly; package installation is optional.</strong><pre><code>python run_pipeline.py input/orders.csv input/orders.jsonl --output-dir output --verbose</code></pre></li><li><strong>Run the automated tests.</strong><pre><code>python -m pytest</code></pre></li><li><strong>Inspect the output files.</strong> The output directory contains <code>orders_clean.csv</code>, <code>summary.json</code>, and <code>rejected.jsonl</code>. Invalid record data is written to the rejection file; malformed JSONL or an unsupported file format fails fast.</li></ol>
+<h2 class="section-anchor" id="walkthrough">How the Application Works</h2>
+<h3>1. Read one record at a time</h3>
+<p>The reader chooses the parser from the file extension and yields a line number with each dictionary. The calling code can process the next record without loading the entire input file.</p>
+<pre><code>for line_number, raw_record in read_records(path):
+    order = parse_order(raw_record)
+    process(order)</code></pre>
+<h3>2. Validate and normalize at the boundary</h3>
+<p><code>parse_order()</code> rejects missing fields, malformed dates, invalid numeric values, negative amounts, and malformed currency codes. It normalizes the email and currency once, so later stages do not have to repeat those rules.</p>
+<pre><code>order = Order(
+    order_id=order_id,
+    customer_email=email.strip().lower(),
+    order_date=order_date,
+    amount=amount,
+    currency=currency.strip().upper(),
+)</code></pre>
+<h3>3. Make de-duplication explicit</h3>
+<p>The sample keeps a set of IDs already accepted. This makes the duplicate rule visible and testable. The set grows with the number of unique IDs, so a very large or distributed pipeline should move this state to a database or persistent idempotency store.</p>
+<h3>4. Keep output and observability separate</h3>
+<p>Accepted records go to a clean CSV. Rejections retain their source file, line number, reason, and original record. Logs explain what happened operationally; output files remain the data products. Avoid logging credentials or unnecessary personal data.</p>
+<h3>5. Test behavior at two levels</h3>
+<p>Unit tests cover parsing and validation rules. The integration test sends a small input through the pipeline and checks accepted, rejected, duplicate, and output behavior. Add tests for unsupported formats, unreadable inputs, malformed JSON lines, empty input files, and output failures as you extend the application.</p>
+<h2 class="section-anchor" id="code-review-drill">Code Review and Debugging Drill</h2>
+<p>Review this intentionally flawed function before opening the explanation. Treat it like a pull request from a teammate.</p>
+<pre><code>def load_orders(path, seen={}):
+    rows = []
+    file = open(path)
+    for line in file:
+        try:
+            row = eval(line)
+            if row["id"] not in seen:
+                seen[row["id"]] = True
+                rows.append(row)
+        except:
+            pass
+    return rows</code></pre>
+<ul><li>Identify the correctness, safety, resource-management, and observability problems.</li><li>Explain which problems can cause data loss or cross-request state leakage.</li><li>Propose a fix that streams records, parses data safely, validates the record shape, and reports rejected input with context.</li></ul>
+<div class="code-review-panel"><details><summary>Open the review notes</summary><ol><li><strong>Mutable default:</strong> <code>seen</code> is shared across calls. Use an explicit argument or create state inside the function.</li><li><strong>Unsafe parsing:</strong> <code>eval</code> executes arbitrary Python expressions. Use a data parser such as <code>json.loads</code>.</li><li><strong>Resource leak:</strong> the file is not closed deterministically. Use <code>with path.open(...)</code>.</li><li><strong>Broad exception suppression:</strong> <code>except:</code> hides malformed data and programming errors. Catch expected exceptions and record the reason.</li><li><strong>No validation:</strong> missing keys, wrong types, invalid dates, and invalid amounts are not handled deliberately.</li><li><strong>Unclear input contract:</strong> file encoding and record format are implicit.</li><li><strong>Memory growth:</strong> both the result list and the seen set grow with input size. Stream output and choose a fit-for-purpose de-duplication store.</li><li><strong>No observability:</strong> callers cannot tell how many records were rejected or why.</li></ol></details></div>
+<h2 class="section-anchor" id="review-framework">Practical Review Checklist</h2>
+<ul><li><strong>Correctness:</strong> Are inputs validated before business logic uses them? Are edge cases explicit?</li><li><strong>Clarity:</strong> Does each function have one responsibility and an obvious contract?</li><li><strong>Failure behavior:</strong> Are errors classified, logged with context, and propagated when appropriate?</li><li><strong>Resources:</strong> Are files, sockets, and other resources cleaned up deterministically?</li><li><strong>Scalability:</strong> Does the code stream large inputs and bound concurrency or memory where needed?</li><li><strong>Security:</strong> Are parsers safe, paths controlled, secrets protected, and logs free of sensitive values?</li><li><strong>Testability:</strong> Can core logic run without a real file system, database, or network service?</li><li><strong>Operations:</strong> Can an operator understand what was processed, rejected, and produced?</li></ul>
+<h2 class="section-anchor" id="interview-scenarios">Interview Scenarios</h2>
+<ol><li><strong>Why use Decimal?</strong> Explain decimal representation and why float rounding can be unsuitable for currency-like amounts.</li><li><strong>How would you scale this to hundreds of millions of records?</strong> Discuss persistent de-duplication state, partitioning, streaming, bounded batches, retries, and data contracts.</li><li><strong>How would you make retries safe?</strong> Define an idempotency key, durable processing state, deterministic output behavior, and recovery semantics.</li><li><strong>How would you test a remote storage adapter?</strong> Keep transformation logic pure, inject the storage boundary, use fakes for unit tests, and add integration tests against a compatible service.</li><li><strong>What if one output replacement fails?</strong> Explain that replacing several files is not a multi-file transaction; use a manifest/versioned output directory or storage transaction when all outputs must move together.</li></ol>
+<h2 class="section-anchor" id="extensions">Stretch Exercises</h2>
+<ul><li>Support a configurable schema and optional columns.</li><li>Add a quarantine policy for malformed JSON lines instead of failing the whole file.</li><li>Allow a date range and currency filter through the CLI.</li><li>Add a storage Protocol and a database-backed de-duplication adapter.</li><li>Add retry with bounded attempts for transient remote writes, while making the operation idempotent.</li><li>Add a benchmark and profile before attempting optimization.</li><li>Introduce a bounded producer/consumer design only if I/O or transformation throughput justifies it.</li></ul>
+</article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Back to guide library</small><a href="../index.html">Python Core Overview and Learning Paths</a></div></nav>
+<footer class="footer"><span>Python Core · Practice Lab</span><span>Build, test, debug, and explain a working application</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

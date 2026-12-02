@@ -1,0 +1,7 @@
+order_id,customer_email,order_date,amount,currency
+ORD-1001,ALICE@example.com,2026-11-20,125.50,usd
+ORD-1002,bob@example.com,2026-11-20,75.00,USD
+ORD-1002,bob@example.com,2026-11-20,75.00,USD
+ORD-1003,not-an-email,2026-11-21,42.00,INR
+ORD-1004,charlie@example.com,2026-11-22,-9.00,INR
+ORD-1005,dana@example.com,not-a-date,30.00,EUR

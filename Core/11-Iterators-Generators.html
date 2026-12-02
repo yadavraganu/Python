@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Iterators, Iterables, and Generators — Python Core technical guide." name="description"/><title>Iterators, Iterables, and Generators | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link active" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Modules and functional programming</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Modules and functional programming</div><h1>Iterators, Iterables, and Generators</h1><div class="hero-meta"><span class="pill">CHAPTER 11</span><span class="pill">MODULES AND FUNCTIONAL PROGRAMMING</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-iterables-vs-iterators">1. Iterables vs. Iterators</a><a href="#2-generators--functions-that-yield">2. Generators — Functions That Yield</a><a href="#3-two-way-communication-send-throw-close">3. Two-Way Communication: `send()`, `throw()`, `close()`</a><a href="#4-yield-from--delegating-to-a-sub-generator">4. `yield from` — Delegating to a Sub-Generator</a><a href="#5-the-itertools-module--iterator-building-blocks">5. The `itertools` Module — Iterator Building Blocks</a><a href="#6-common-pitfalls--gotchas">6. Common Pitfalls &amp; Gotchas</a><a href="#7-generators-in-data-engineering">7. Generators in Data Engineering</a><a href="#8-async-generators--a-separate-iteration-protocol">8. Async Generators — A Separate Iteration Protocol</a><a href="#9-senior-data-engineer-interview-questions">9. Senior Data Engineer Interview Questions</a><a href="#10-quick-revision--notes--gotchas">10. Quick Revision — Notes &amp; Gotchas</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><h2 class="section-anchor" id="1-iterables-vs-iterators">1. Iterables vs. Iterators</h2>
+<p>These terms are often used interchangeably in casual conversation, but they describe different protocols. This is a common opening interview question.</p>
+<ul>
+<li><strong>Iterable:</strong> an object from which an iterator can be obtained by calling <code>iter(obj)</code>. Most iterables implement <code>__iter__</code>. Examples include <code>list</code>, <code>tuple</code>, <code>str</code>, <code>dict</code>, <code>set</code>, and <code>range</code>.</li>
+<li><strong>Iterator:</strong> an object that produces values one at a time and maintains iteration state. It implements both <code>__iter__</code> (returning itself) and <code>__next__</code> (returning the next value or raising <code>StopIteration</code>).</li>
+<li><strong>Generator:</strong> a convenient kind of iterator created by a generator function or generator expression. Generators are covered in Section 2.</li>
+</ul>
+<pre><code class="language-python"><span class="n">nums</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>          <span class="c1"># nums is iterable</span>
+<span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">nums</span><span class="p">)</span>           <span class="c1"># it is an iterator</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>           <span class="c1"># 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>           <span class="c1"># 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>           <span class="c1"># 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">it</span><span class="p">))</span>           <span class="c1"># raises StopIteration</span>
+</code></pre>
+<p><strong>Key interview statement:</strong> every iterator is iterable, but not every iterable is an iterator. A list is iterable but does not implement <code>__next__</code>, so <code>next(nums)</code> raises <code>TypeError</code>. Calling <code>iter(nums)</code> creates an iterator; calling <code>iter(it)</code> on an iterator returns that same iterator.</p>
+<p>This distinction explains why a list can be traversed repeatedly while an exhausted iterator cannot be restarted.</p>
+<h3 class="section-anchor" id="the-iterator-protocol">The iterator protocol</h3>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Countdown</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""A one-shot iterator that counts down to zero."""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">=</span> <span class="n">start</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__next__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">StopIteration</span>
+
+        <span class="n">value</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">current</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">current</span> <span class="o">-=</span> <span class="mi">1</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+<span class="k">for</span> <span class="n">number</span> <span class="ow">in</span> <span class="n">Countdown</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">number</span><span class="p">)</span>         <span class="c1"># 3, 2, 1</span>
+</code></pre>
+<p>A <code>for</code> loop obtains an iterator once, then repeatedly requests the next item until <code>StopIteration</code> is raised. <code>list()</code>, <code>sum()</code>, unpacking, and many other iteration constructs use the iteration protocol too. <code>StopIteration</code> is the normal completion signal, not an application error in this context.</p>
+<h3 class="section-anchor" id="iter-with-a-sentinel--the-two-argument-form"><code>iter()</code> with a sentinel — the two-argument form</h3>
+<p><code>iter(callable, sentinel)</code> creates an iterator that calls the function with no arguments until the returned value compares equal to the sentinel. The sentinel value itself is not yielded.</p>
+<pre><code class="language-python"><span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"file.txt"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">readline</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="n">end</span><span class="o">=</span><span class="s2">""</span><span class="p">)</span>
+
+<span class="c1"># Read a binary file in fixed-size blocks.</span>
+<span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="s2">"data.bin"</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+    <span class="n">sizes</span> <span class="o">=</span> <span class="p">[</span><span class="nb">len</span><span class="p">(</span><span class="n">block</span><span class="p">)</span> <span class="k">for</span> <span class="n">block</span> <span class="ow">in</span> <span class="nb">iter</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">(</span><span class="mi">4096</span><span class="p">),</span> <span class="sa">b</span><span class="s2">""</span><span class="p">)]</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sizes</span><span class="p">)</span>  <span class="c1"># e.g. [4096, 4096, 1808] for a 10,000-byte file</span>
+</code></pre>
+<p>This is useful when an API exposes a callable that returns a sentinel at end-of-input.</p>
+<h3 class="section-anchor" id="which-objects-are-iterable-vs-iterator">Which objects are iterable vs. iterator?</h3>
+<table>
+<thead>
+<tr>
+<th>Iterator (has <code>__next__</code>; stateful, normally one-pass)</th>
+<th>Iterable but not an iterator (can usually create fresh iterators)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Generator objects and generator expressions</td>
+<td><code>list</code>, <code>tuple</code>, <code>str</code>, <code>dict</code>, <code>set</code></td>
+</tr>
+<tr>
+<td>File objects (<code>iter(file_obj) is file_obj</code>)</td>
+<td><code>range</code> (<code>next(range(3))</code> raises <code>TypeError</code>)</td>
+</tr>
+<tr>
+<td><code>map</code>, <code>filter</code>, <code>zip</code>, <code>enumerate</code></td>
+<td><code>dict.keys()</code>, <code>.values()</code>, <code>.items()</code> views</td>
+</tr>
+<tr>
+<td>Many <code>itertools</code> objects</td>
+<td>Many user-defined container classes</td>
+</tr>
+</tbody>
+</table>
+<p>“Can usually create fresh iterators” is deliberate: an iterable can wrap a one-shot source, so repeatability depends on its implementation and underlying data.</p>
+<h3 class="section-anchor" id="making-your-own-re-iterable-class">Making your own re-iterable class</h3>
+<p>A convenient way to make a container re-iterable is to implement <code>__iter__</code> as a generator method. Each call to <code>iter(container)</code> creates a fresh generator.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Bag</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">items</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">items</span> <span class="o">=</span> <span class="n">items</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__iter__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">items</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">item</span>
+
+<span class="n">bag</span> <span class="o">=</span> <span class="n">Bag</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">bag</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">bag</span><span class="p">))</span>  <span class="c1"># [1, 2] [1, 2]</span>
+</code></pre>
+<p>This is repeatable here because <code>self.items</code> is a list. If <code>self.items</code> were itself an already-created iterator, the second traversal would still be exhausted.</p>
+<p>Contrast <code>Bag</code> with <code>Countdown</code>, whose <code>__iter__</code> returns <code>self</code>: <code>Countdown</code> is an iterator and is one-shot. Python also supports the <strong>old sequence protocol</strong> as a fallback: an object with <code>__getitem__</code> accepting indices <code>0, 1, 2, ...</code> and raising <code>IndexError</code> at the end can be iterated even if it does not define <code>__iter__</code>.</p>
+<h2 class="section-anchor" id="2-generators--functions-that-yield">2. Generators — Functions That Yield</h2>
+<p>A <strong>generator function</strong> is a function whose body contains <code>yield</code>. Calling it returns a generator object; the function body does not start running until the generator is advanced. A generator object is an iterator that runs lazily, suspends at each <code>yield</code>, and resumes from that point on the next request.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">count_up_to</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="mi">1</span>
+    <span class="k">while</span> <span class="n">i</span> <span class="o">&lt;=</span> <span class="n">n</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">i</span>
+        <span class="n">i</span> <span class="o">+=</span> <span class="mi">1</span>
+
+<span class="n">gen</span> <span class="o">=</span> <span class="n">count_up_to</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># &lt;class 'generator'&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># 1</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># 2</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># 3</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>           <span class="c1"># raises StopIteration</span>
+</code></pre>
+<h3 class="section-anchor" id="yield-vs-return"><code>yield</code> vs. <code>return</code></h3>
+<ul>
+<li><code>return</code> exits a function. In a generator, <code>return</code> ends iteration; <code>return value</code> places that value on the terminating <code>StopIteration</code> exception (and can be captured by <code>yield from</code>).</li>
+<li><code>yield</code> suspends a generator, preserving its local variables and execution position so it can resume later.</li>
+</ul>
+<p>A generator's suspended execution state is represented by its runtime frame/state. The exact internal implementation is interpreter-specific; the important language-level behavior is that local state is preserved across a suspension.</p>
+<h3 class="section-anchor" id="inspecting-a-generators-state">Inspecting a generator's state</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">inspect</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">one_value</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="mi">1</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">one_value</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getgeneratorstate</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>  <span class="c1"># GEN_CREATED</span>
+
+<span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getgeneratorstate</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>  <span class="c1"># GEN_SUSPENDED</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">StopIteration</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">inspect</span><span class="o">.</span><span class="n">getgeneratorstate</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>  <span class="c1"># GEN_CLOSED</span>
+</code></pre>
+<p>The standard states are <code>GEN_CREATED</code>, <code>GEN_RUNNING</code>, <code>GEN_SUSPENDED</code>, and <code>GEN_CLOSED</code>.</p>
+<h3 class="section-anchor" id="why-generators-matter-lazy-evaluation-and-memory">Why generators matter: lazy evaluation and memory</h3>
+<p>A generator produces values on demand rather than building the entire output collection up front.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">squares_list</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">i</span> <span class="o">*</span> <span class="n">i</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">)]</span>  <span class="c1"># creates the complete list</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">squares_gen</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="k">yield</span> <span class="n">i</span> <span class="o">*</span> <span class="n">i</span>                   <span class="c1"># creates each value on demand</span>
+
+<span class="c1"># The sum consumes values incrementally; it does not retain the full output list.</span>
+<span class="n">total</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="n">squares_gen</span><span class="p">(</span><span class="mi">10_000_000</span><span class="p">))</span>
+</code></pre>
+<p>For this particular <code>squares_gen</code> implementation, additional memory is effectively constant with respect to <code>n</code>, excluding the input range object, the current value, and the consumer's own state. Do <strong>not</strong> conclude that every generator uses constant memory:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">generator_with_cache</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+    <span class="n">cache</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">n</span><span class="p">):</span>
+        <span class="n">cache</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">i</span><span class="p">)</span>   <span class="c1"># retained state grows with n</span>
+        <span class="k">yield</span> <span class="n">i</span>
+</code></pre>
+<p>A more accurate interview explanation is:</p>
+<blockquote>
+<p>Generators avoid eagerly materializing the complete output. Their memory use depends on the state they retain, the source iterator, buffering in upstream stages, and what the consumer stores.</p>
+</blockquote>
+<p>A generator object is often small, but its referenced objects can be large. Exact object sizes also vary by Python implementation and version, so avoid memorizing a fixed byte count as a general rule.</p>
+<p>Generators can represent unbounded sequences because they need not store every future value. The consumer must still stop an infinite iterator deliberately.</p>
+<h3 class="section-anchor" id="generator-expressions-vs-list-comprehensions">Generator expressions vs. list comprehensions</h3>
+<p>Both use a compact comprehension syntax, but their evaluation strategies differ.</p>
+<pre><code class="language-python"><span class="n">list_comp</span> <span class="o">=</span> <span class="p">[</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">)]</span>  <span class="c1"># eager: creates a list now</span>
+<span class="n">gen_expr</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="o">*</span> <span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>  <span class="c1"># lazy: creates a generator now</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">list_comp</span><span class="p">)</span>       <span class="c1"># [0, 1, 4, 9, 16]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gen_expr</span><span class="p">)</span>        <span class="c1"># &lt;generator object ...&gt;</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">gen_expr</span><span class="p">))</span>  <span class="c1"># [0, 1, 4, 9, 16]</span>
+</code></pre>
+<p><strong>When to choose which:</strong></p>
+<ul>
+<li>Use a <strong>generator expression</strong> when you want incremental, usually one-pass consumption and do not need indexing, repeated traversal, or the complete length.</li>
+<li>Use a <strong>list comprehension</strong> when you need the results more than once, random access, <code>len()</code>, or a materialized snapshot—and the memory cost is acceptable.</li>
+</ul>
+<p>Generator expressions work particularly well with consumers such as <code>sum()</code>, <code>any()</code>, and <code>all()</code>. These can consume incrementally; <code>any()</code> and <code>all()</code> can also stop as soon as the result is known. By contrast, <code>str.join()</code> must construct the complete output string, so it should not be presented as a way to avoid materializing the final result.</p>
+<h3 class="section-anchor" id="generator-expressions-the-outermost-iterable-is-evaluated-immediately">Generator expressions: the outermost iterable is evaluated immediately</h3>
+<p>The expression for the leftmost <code>for</code> clause's iterable is evaluated when the generator expression is created. The rest of the work (filters, later clauses, and element expressions) happens as values are requested.</p>
+<pre><code class="language-python"><span class="k">try</span><span class="p">:</span>
+    <span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">undefined_name</span><span class="p">)</span>
+<span class="k">except</span> <span class="ne">NameError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"outermost iterable evaluated at creation"</span><span class="p">)</span>
+
+<span class="n">y</span> <span class="o">=</span> <span class="mi">0</span>
+<span class="n">g</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="k">if</span> <span class="n">y</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span>
+<span class="n">y</span> <span class="o">=</span> <span class="mi">1</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">g</span><span class="p">))</span>  <span class="c1"># []: the condition sees y when values are requested</span>
+</code></pre>
+<h3 class="section-anchor" id="generator-pipelines">Generator pipelines</h3>
+<p>Chaining generators lets each stage pull one item from the previous stage as needed.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">read_lines</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">file</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">line</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">non_empty</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">line</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">if</span> <span class="n">line</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">shout</span><span class="p">(</span><span class="n">lines</span><span class="p">):</span>
+    <span class="k">return</span> <span class="p">(</span><span class="n">line</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">shout</span><span class="p">(</span><span class="n">non_empty</span><span class="p">(</span><span class="n">read_lines</span><span class="p">(</span><span class="s2">"file.txt"</span><span class="p">))):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+</code></pre>
+<p>Nothing is read until the final loop requests an item. The pipeline is lazy, but it is still synchronous and runs in one process; generators do not automatically provide parallelism, retries, checkpointing, persistence, or distributed execution.</p>
+<h2 class="section-anchor" id="3-two-way-communication-send-throw-close">3. Two-Way Communication: <code>send()</code>, <code>throw()</code>, <code>close()</code></h2>
+<p>Generators are not only value producers. A caller can send a value into a suspended generator, inject an exception at its suspension point, or close it early.</p>
+<h3 class="section-anchor" id="send--pass-a-value-into-the-generator"><code>send()</code> — pass a value into the generator</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">echo</span><span class="p">():</span>
+    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+        <span class="n">received</span> <span class="o">=</span> <span class="k">yield</span>
+        <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Received: </span><span class="si">{</span><span class="n">received</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="n">gen</span> <span class="o">=</span> <span class="n">echo</span><span class="p">()</span>
+<span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">)</span>             <span class="c1"># prime: advance to the first yield</span>
+
+<span class="n">gen</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>    <span class="c1"># Received: hello</span>
+<span class="n">gen</span><span class="o">.</span><span class="n">send</span><span class="p">(</span><span class="s2">"world"</span><span class="p">)</span>    <span class="c1"># Received: world</span>
+</code></pre>
+<p>When <code>yield</code> is used as an expression (<code>received = yield</code>), the expression evaluates to the value passed by <code>.send(value)</code>. A newly created generator must first be advanced with <code>next(gen)</code> or <code>gen.send(None)</code>; sending a non-<code>None</code> value before the first suspension raises <code>TypeError</code>.</p>
+<h3 class="section-anchor" id="throw--raise-an-exception-inside-the-generator"><code>throw()</code> — raise an exception inside the generator</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">resilient_gen</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="s2">"running"</span>
+    <span class="k">except</span> <span class="ne">ValueError</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="s2">"caught the ValueError, recovering"</span>
+
+<span class="n">gen</span> <span class="o">=</span> <span class="n">resilient_gen</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">next</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>                 <span class="c1"># running</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">gen</span><span class="o">.</span><span class="n">throw</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">))</span>     <span class="c1"># caught the ValueError, recovering</span>
+</code></pre>
+<p><code>throw()</code> raises the supplied exception at the generator's current suspension point. The generator may handle it, yield another value, or let it propagate to the caller.</p>
+<h3 class="section-anchor" id="close--terminate-a-generator-early"><code>close()</code> — terminate a generator early</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">cleanup_gen</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="mi">1</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"cleanup ran"</span><span class="p">)</span>
+
+<span class="n">g</span> <span class="o">=</span> <span class="n">cleanup_gen</span><span class="p">()</span>
+<span class="nb">next</span><span class="p">(</span><span class="n">g</span><span class="p">)</span>
+<span class="n">g</span><span class="o">.</span><span class="n">close</span><span class="p">()</span>                       <span class="c1"># prints: cleanup ran</span>
+</code></pre>
+<p><code>close()</code> injects <code>GeneratorExit</code> at the suspension point. A <code>finally</code> block can release resources. The generator should not yield another value while handling <code>GeneratorExit</code>; doing so raises <code>RuntimeError: generator ignored GeneratorExit</code>. It should allow <code>GeneratorExit</code> to propagate or return.</p>
+<p>When a generator is finalized, Python attempts to close it, but the timing of finalization is not a portable resource-management strategy. Use explicit cleanup or a context manager when deterministic cleanup matters; see Section 7.</p>
+<h2 class="section-anchor" id="4-yield-from--delegating-to-a-sub-generator">4. <code>yield from</code> — Delegating to a Sub-Generator</h2>
+<p><code>yield from</code> delegates iteration to another iterable. With a generator delegate, it also forwards generator operations such as <code>send()</code> and <code>throw()</code>, and handles close propagation. It is more complete than simply writing a <code>for</code> loop around the delegate.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="mi">1</span>
+    <span class="k">yield</span> <span class="mi">2</span>
+    <span class="k">return</span> <span class="s2">"inner done"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">outer</span><span class="p">():</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="k">yield from</span> <span class="n">inner</span><span class="p">()</span>  <span class="c1"># yields 1 and 2; receives the subgenerator's return value</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"inner returned: </span><span class="si">{</span><span class="n">result</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">yield</span> <span class="mi">3</span>
+
+<span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">outer</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">value</span><span class="p">)</span>
+<span class="c1"># 1</span>
+<span class="c1"># 2</span>
+<span class="c1"># inner returned: inner done</span>
+<span class="c1"># 3</span>
+</code></pre>
+<p>The subgenerator's <code>return</code> value becomes the value of the <code>yield from</code> expression. This is useful when composing generators.</p>
+<h3 class="section-anchor" id="flattening-nested-lists">Flattening nested lists</h3>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">flatten</span><span class="p">(</span><span class="n">nested</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">nested</span><span class="p">:</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">item</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+            <span class="k">yield from</span> <span class="n">flatten</span><span class="p">(</span><span class="n">item</span><span class="p">)</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">item</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">flatten</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="p">[</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="p">[</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">]],</span> <span class="mi">6</span><span class="p">])))</span>
+<span class="c1"># [1, 2, 3, 4, 5, 6]</span>
+</code></pre>
+<p>This example intentionally treats only <code>list</code> objects as nested containers. A production implementation should define which container types count as nested and how it should treat strings, mappings, and cyclic structures.</p>
+<h2 class="section-anchor" id="5-the-itertools-module--iterator-building-blocks">5. The <code>itertools</code> Module — Iterator Building Blocks</h2>
+<p><code>itertools</code> provides efficient tools for constructing and combining iterators without requiring a complete output list. Many functions return iterators, but their memory behavior is not identical.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="c1"># Infinite or repeatable iterators</span>
+<span class="n">itertools</span><span class="o">.</span><span class="n">count</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>                    <span class="c1"># 10, 11, 12, ...</span>
+<span class="n">itertools</span><span class="o">.</span><span class="n">cycle</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>              <span class="c1"># 1, 2, 3, 1, 2, 3, ...</span>
+<span class="n">itertools</span><span class="o">.</span><span class="n">repeat</span><span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="n">times</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>         <span class="c1"># x, x, x</span>
+
+<span class="c1"># Combinatoric iterators (list() materializes the results here)</span>
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">combinations</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># [(1, 2), (1, 3), (2, 3)]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">permutations</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="mi">2</span><span class="p">))</span>
+<span class="c1"># [(1, 2), (2, 1)]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">product</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">],</span> <span class="n">repeat</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+<span class="c1"># [(0, 0), (0, 1), (1, 0), (1, 1)]</span>
+
+<span class="c1"># Everyday tools</span>
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">]))</span>
+<span class="c1"># [1, 2, 3, 4]</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">islice</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">count</span><span class="p">(),</span> <span class="mi">5</span><span class="p">))</span>
+<span class="c1"># [0, 1, 2, 3, 4]</span>
+</code></pre>
+<p><strong>Important memory nuance:</strong></p>
+<ul>
+<li><code>itertools.count()</code> generates values incrementally and does not cache all previous values.</li>
+<li><code>itertools.cycle(iterable)</code> saves the elements it has seen so it can replay them. Its cache grows with the size of the input. Cycling an unbounded source can therefore consume unbounded memory.</li>
+<li><code>itertools.repeat(value)</code> repeats a reference to the value; it does not create a new copy of the object on each iteration.</li>
+<li>Wrapping an iterator in <code>list()</code> eagerly materializes its output and can remove the memory benefit of lazy iteration.</li>
+</ul>
+<h3 class="section-anchor" id="more-useful-tools">More useful tools</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">pairwise</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>       <span class="c1"># [(1, 2), (2, 3)]</span>
+<span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">batched</span><span class="p">(</span><span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>      <span class="c1"># [(0, 1), (2, 3), (4,)]</span>
+
+<span class="n">left</span><span class="p">,</span> <span class="n">right</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">tee</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">])</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">left</span><span class="p">),</span> <span class="nb">list</span><span class="p">(</span><span class="n">right</span><span class="p">))</span>            <span class="c1"># [1, 2, 3] [1, 2, 3]</span>
+</code></pre>
+<p><code>tee()</code> creates independent iterators from one input iterator. It buffers values when one branch gets ahead of another. The buffer can become large if the branches advance at very different speeds. After splitting, do not also consume the original source elsewhere. <code>tee()</code> iterators are not intended for concurrent use by multiple threads.</p>
+<p><code>chain.from_iterable()</code> is particularly useful when flattening one level of batches:</p>
+<pre><code class="language-python"><span class="n">batches</span> <span class="o">=</span> <span class="p">[[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">],</span> <span class="p">[</span><span class="mi">3</span><span class="p">,</span> <span class="mi">4</span><span class="p">],</span> <span class="p">[</span><span class="mi">5</span><span class="p">]]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">itertools</span><span class="o">.</span><span class="n">chain</span><span class="o">.</span><span class="n">from_iterable</span><span class="p">(</span><span class="n">batches</span><span class="p">)))</span>  <span class="c1"># [1, 2, 3, 4, 5]</span>
+</code></pre>
+<h2 class="section-anchor" id="6-common-pitfalls--gotchas">6. Common Pitfalls &amp; Gotchas</h2>
+<h3 class="section-anchor" id="iterators-and-generators-are-exhausted-after-one-full-pass">Iterators and generators are exhausted after one full pass</h3>
+<pre><code class="language-python"><span class="n">gen</span> <span class="o">=</span> <span class="p">(</span><span class="n">x</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>  <span class="c1"># [0, 1, 2]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">gen</span><span class="p">))</span>  <span class="c1"># [] — already exhausted</span>
+</code></pre>
+<p>An iterator is not restarted by calling <code>iter()</code> on it. Keep a re-iterable source (such as a list) or call the generator function again to obtain a fresh generator.</p>
+<h3 class="section-anchor" id="stopiteration-inside-a-generator--pep-479"><code>StopIteration</code> inside a generator — PEP 479</h3>
+<p>An unhandled StopIteration escaping from a generator body is converted into RuntimeError. This prevents an internal StopIteration from looking like normal generator completion. Use return to finish a generator; do not raise StopIteration manually from its body.</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">broken_gen</span><span class="p">():</span>
+    <span class="k">yield</span> <span class="mi">1</span>
+    <span class="k">raise</span> <span class="ne">StopIteration</span>  <span class="c1"># becomes RuntimeError when it escapes the generator body</span>
+</code></pre>
+<p>Use <code>return</code> to end a generator. Do not manually raise <code>StopIteration</code> to signal its completion from inside the generator body.</p>
+<h3 class="section-anchor" id="forgetting-to-prime-before-send">Forgetting to prime before <code>.send()</code></h3>
+<p>Calling <code>gen.send("value")</code> before the generator reaches its first <code>yield</code> raises <code>TypeError</code>. Advance it with <code>next(gen)</code> or <code>gen.send(None)</code> first.</p>
+<h3 class="section-anchor" id="checking-whether-an-object-is-an-iterator">Checking whether an object is an iterator</h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+
+<span class="n">values</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">))</span>  <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">values</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">))</span>  <span class="c1"># False</span>
+
+<span class="n">it</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">it</span><span class="p">,</span> <span class="n">Iterator</span><span class="p">))</span>      <span class="c1"># True</span>
+</code></pre>
+<p><code>collections.abc</code> checks are generally preferable to manually checking for <code>__iter__</code> and <code>__next__</code> with <code>hasattr()</code>. For custom classes, note that structural behavior and ABC registration can differ; the most reliable practical test is whether <code>iter(obj)</code> and <code>next(iterator)</code> behave as expected.</p>
+<h3 class="section-anchor" id="accidentally-consuming-an-iterator">Accidentally consuming an iterator</h3>
+<p>Functions such as <code>sum()</code>, <code>max()</code>, <code>any()</code>, <code>all()</code>, <code>list()</code>, and <code>tuple()</code> consume iterators. If the same iterator is passed to one of these and then reused, it may already be exhausted.</p>
+<pre><code class="language-python"><span class="n">numbers</span> <span class="o">=</span> <span class="p">(</span><span class="n">n</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">sum</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>   <span class="c1"># 10; consumes the generator</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">list</span><span class="p">(</span><span class="n">numbers</span><span class="p">))</span>  <span class="c1"># []</span>
+</code></pre>
+<h3 class="section-anchor" id="assuming-a-generator-makes-the-whole-pipeline-memory-efficient">Assuming a generator makes the whole pipeline memory efficient</h3>
+<p>A generator only controls how its own values are produced. An upstream API may buffer all records, a downstream consumer may append everything to a list, or a stage may retain a cache. Check every stage, not only the stage that contains <code>yield</code>.</p>
+<h2 class="section-anchor" id="7-generators-in-data-engineering">7. Generators in Data Engineering</h2>
+<p>Generators are useful in application-side data processing when records can be read, validated, transformed, and written incrementally. They are not a replacement for distributed processing frameworks or durable streaming systems.</p>
+<h3 class="section-anchor" id="a-stream-a-large-csv-file">A. Stream a large CSV file</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">csv</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">read_csv_rows</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""Yield one parsed row at a time; the generator owns the file handle."""</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="k">yield from</span> <span class="n">csv</span><span class="o">.</span><span class="n">DictReader</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+
+
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">read_csv_rows</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">):</span>
+    <span class="n">process</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre>
+<p>The file is opened when iteration starts, not when <code>read_csv_rows()</code> is called. It closes when the generator finishes normally or is explicitly closed. If a consumer stops early while keeping the generator alive, the file may remain open. Use deterministic cleanup when early termination is possible:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">closing</span>
+
+<span class="k">with</span> <span class="n">closing</span><span class="p">(</span><span class="n">read_csv_rows</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">))</span> <span class="k">as</span> <span class="n">rows</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">rows</span><span class="p">:</span>
+        <span class="n">process</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">should_stop</span><span class="p">(</span><span class="n">row</span><span class="p">):</span>
+            <span class="k">break</span>
+<span class="c1"># closing() calls rows.close(), which exits the generator's with block.</span>
+</code></pre>
+<p>An alternative ownership model is to open the file in the caller and pass the file object into a parsing function. The caller then controls the file's lifetime directly.</p>
+<h3 class="section-anchor" id="b-build-a-lazy-etl-pipeline">B. Build a lazy ETL pipeline</h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">extract</span><span class="p">(</span><span class="n">records</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="n">record</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="n">records</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"order_id"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">record</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"amount"</span><span class="p">)</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">yield</span> <span class="n">record</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">transform</span><span class="p">(</span><span class="n">records</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="k">yield</span> <span class="p">{</span>
+            <span class="s2">"order_id"</span><span class="p">:</span> <span class="n">record</span><span class="p">[</span><span class="s2">"order_id"</span><span class="p">],</span>
+            <span class="s2">"amount"</span><span class="p">:</span> <span class="n">Decimal</span><span class="p">(</span><span class="n">record</span><span class="p">[</span><span class="s2">"amount"</span><span class="p">]),</span>
+        <span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="n">records</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">records</span><span class="p">:</span>
+        <span class="n">write_record</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>  <span class="c1"># replace with a real sink / database operation</span>
+
+
+<span class="n">source</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="s2">"A-1"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="s2">"100.50"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="kc">None</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="s2">"25.00"</span><span class="p">},</span>
+    <span class="p">{</span><span class="s2">"order_id"</span><span class="p">:</span> <span class="s2">"A-3"</span><span class="p">,</span> <span class="s2">"amount"</span><span class="p">:</span> <span class="s2">"75.25"</span><span class="p">},</span>
+<span class="p">]</span>
+
+<span class="n">pipeline</span> <span class="o">=</span> <span class="n">transform</span><span class="p">(</span><span class="n">validate</span><span class="p">(</span><span class="n">extract</span><span class="p">(</span><span class="n">source</span><span class="p">)))</span>
+<span class="n">load</span><span class="p">(</span><span class="n">pipeline</span><span class="p">)</span>
+</code></pre>
+<p>Each stage processes an item only when the next stage asks for it. This pattern limits intermediate materialization, but the example's <code>source</code> is already a list. A real large-file pipeline should feed the pipeline from a streaming source such as <code>read_csv_rows()</code>.</p>
+<p>In production, also define what happens to malformed records: fail the task, send records to a quarantine/dead-letter destination, or record a structured validation error. Avoid silently dropping bad data unless that is an explicit business rule.</p>
+<h3 class="section-anchor" id="c-process-records-in-batches">C. Process records in batches</h3>
+<p>A generator can produce records incrementally while a sink writes batches. Batching limits per-call overhead and can match database or API bulk-write interfaces.</p>
+<p><strong>modern Python:</strong></p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">batched</span>
+
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batched</span><span class="p">(</span><span class="n">read_csv_rows</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">),</span> <span class="mi">1_000</span><span class="p">):</span>
+    <span class="n">write_batch</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+</code></pre>
+<p><strong>Compatible alternative for earlier Python versions:</strong></p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">itertools</span><span class="w"> </span><span class="kn">import</span> <span class="n">islice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">batches</span><span class="p">(</span><span class="n">iterable</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">batch_size</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"batch_size must be greater than zero"</span><span class="p">)</span>
+
+    <span class="n">iterator</span> <span class="o">=</span> <span class="nb">iter</span><span class="p">(</span><span class="n">iterable</span><span class="p">)</span>
+    <span class="k">while</span> <span class="n">batch</span> <span class="o">:=</span> <span class="nb">list</span><span class="p">(</span><span class="n">islice</span><span class="p">(</span><span class="n">iterator</span><span class="p">,</span> <span class="n">batch_size</span><span class="p">)):</span>
+        <span class="k">yield</span> <span class="n">batch</span>
+
+
+<span class="k">for</span> <span class="n">batch</span> <span class="ow">in</span> <span class="n">batches</span><span class="p">(</span><span class="n">read_csv_rows</span><span class="p">(</span><span class="s2">"orders.csv"</span><span class="p">),</span> <span class="mi">1_000</span><span class="p">):</span>
+    <span class="n">write_batch</span><span class="p">(</span><span class="n">batch</span><span class="p">)</span>
+</code></pre>
+<p>The batch itself is materialized as a list, so memory is proportional to the batch size plus the state of the source and processing stages. Choose the batch size based on record size, sink limits, latency, and available memory.</p>
+<h3 class="section-anchor" id="d-iterate-over-database-results">D. Iterate over database results</h3>
+<p>Many database drivers expose cursor iteration. Some drivers or cursor configurations buffer results client-side, while others support server-side or streaming cursors. Do not assume that wrapping a query in a generator guarantees that the database driver is fetching incrementally.</p>
+<p>A <code>fetchmany()</code> wrapper makes the application-side batching explicit:</p>
+<pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">iter_cursor_rows</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1_000</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">batch_size</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"batch_size must be greater than zero"</span><span class="p">)</span>
+
+    <span class="k">while</span> <span class="n">rows</span> <span class="o">:=</span> <span class="n">cursor</span><span class="o">.</span><span class="n">fetchmany</span><span class="p">(</span><span class="n">batch_size</span><span class="p">):</span>
+        <span class="k">yield from</span> <span class="n">rows</span>
+
+
+<span class="c1"># Connection, transaction, cursor type, and cursor lifetime are driver-specific.</span>
+<span class="c1"># Keep the cursor/connection open for the full duration of iteration.</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">iter_cursor_rows</span><span class="p">(</span><span class="n">cursor</span><span class="p">,</span> <span class="n">batch_size</span><span class="o">=</span><span class="mi">1_000</span><span class="p">):</span>
+    <span class="n">process</span><span class="p">(</span><span class="n">row</span><span class="p">)</span>
+</code></pre>
+<p>In an actual application, use the database driver's documented cursor and connection context managers, and confirm whether server-side cursors, streaming results, or fetch-size settings are required.</p>
+<h3 class="section-anchor" id="e-what-generators-do-not-provide-automatically">E. What generators do not provide automatically</h3>
+<p>Generators are a language-level mechanism for incremental iteration. They do <strong>not</strong> automatically provide:</p>
+<ul>
+<li>Parallelism or distributed execution.</li>
+<li>Durable storage, offsets, checkpoints, or exactly-once processing.</li>
+<li>Retries, dead-letter handling, or transactional writes.</li>
+<li>Backpressure across arbitrary APIs or queues.</li>
+<li>A guarantee that the upstream library or database driver does not buffer data.</li>
+</ul>
+<p>For a Senior Data Engineer interview, distinguish <strong>in-process lazy iteration</strong> from <strong>distributed data processing</strong> and <strong>event-streaming platforms</strong>. Explain which layer is responsible for buffering, concurrency, recovery, delivery guarantees, and state management.</p>
+<h2 class="section-anchor" id="8-async-generators--a-separate-iteration-protocol">8. Async Generators — A Separate Iteration Protocol</h2>
+<p>An <strong>asynchronous generator function</strong> is an <code>async def</code> function that contains <code>yield</code>. It produces an asynchronous iterator, consumed with <code>async for</code> rather than a normal <code>for</code> loop.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">asyncio</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">fetch_records</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">record_id</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">3</span><span class="p">):</span>
+        <span class="k">await</span> <span class="n">asyncio</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>  <span class="c1"># represents an asynchronous operation</span>
+        <span class="k">yield</span> <span class="p">{</span><span class="s2">"id"</span><span class="p">:</span> <span class="n">record_id</span><span class="p">}</span>
+
+
+<span class="k">async</span> <span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="k">async</span> <span class="k">for</span> <span class="n">record</span> <span class="ow">in</span> <span class="n">fetch_records</span><span class="p">():</span>
+        <span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="p">)</span>
+
+
+<span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
+</code></pre>
+<p>Key differences:</p>
+<table>
+<thead>
+<tr>
+<th>Synchronous generator</th>
+<th>Asynchronous generator</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>def</code> containing <code>yield</code></td>
+<td><code>async def</code> containing <code>yield</code></td>
+</tr>
+<tr>
+<td>Implements the synchronous iterator protocol</td>
+<td>Implements the asynchronous iterator protocol</td>
+</tr>
+<tr>
+<td>Consumed with <code>for</code></td>
+<td>Consumed with <code>async for</code></td>
+</tr>
+<tr>
+<td>Advanced with <code>next()</code></td>
+<td>Advanced with <code>anext()</code> / asynchronous iteration</td>
+</tr>
+<tr>
+<td>Useful for synchronous incremental processing</td>
+<td>Useful when producing values around <code>await</code>-based I/O</td>
+</tr>
+</tbody>
+</table>
+<p>An async generator is not simply a faster generator. It supports cooperative asynchronous execution when used with an event loop and async-aware operations. It does not make CPU-bound work parallel by itself.</p>
+<p>For early termination, asynchronous generators also support asynchronous cleanup through <code>aclose()</code>; use the async context-management patterns documented by the libraries involved when deterministic cleanup is required.</p>
+<h2 class="section-anchor" id="9-senior-data-engineer-interview-questions">9. Senior Data Engineer Interview Questions</h2>
+<p>Use these as practice prompts. For each answer, explain the concept, show a short example, and describe a real trade-off.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Question</th>
+<th>What a strong answer should cover</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Iterable vs. iterator vs. generator?</td>
+<td>Protocols, <code>__iter__</code>, <code>__next__</code>, generator as a specialized iterator</td>
+</tr>
+<tr>
+<td>2</td>
+<td>What happens when a <code>for</code> loop runs?</td>
+<td><code>iter()</code>, repeated <code>next()</code>, <code>StopIteration</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>How does <code>yield</code> differ from <code>return</code>?</td>
+<td>Suspension, preserved local state, generator termination</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Why can generators reduce memory usage?</td>
+<td>Lazy production and the importance of retained state and buffering</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Can a generator be reused?</td>
+<td>Exhaustion and creating a new generator object</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Generator expression vs. list comprehension?</td>
+<td>Lazy vs. eager evaluation, access patterns, memory trade-offs</td>
+</tr>
+<tr>
+<td>7</td>
+<td>What is PEP 479?</td>
+<td>Conversion of escaping <code>StopIteration</code> into <code>RuntimeError</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Explain <code>send()</code>, <code>throw()</code>, and <code>close()</code>.</td>
+<td>Two-way communication, exception injection, cleanup</td>
+</tr>
+<tr>
+<td>9</td>
+<td>What does <code>yield from</code> do?</td>
+<td>Delegation, forwarding, subgenerator return value</td>
+</tr>
+<tr>
+<td>10</td>
+<td>How would you process a 10 GB CSV file?</td>
+<td>Streaming reads, incremental transforms, bounded batches, cleanup, malformed-row policy</td>
+</tr>
+<tr>
+<td>11</td>
+<td>How would you build a lazy ETL pipeline?</td>
+<td>Composable stages, source/sink boundaries, observability, error handling</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Do generators guarantee low memory use with a database cursor?</td>
+<td>Driver buffering, cursor configuration, fetch size, connection lifetime</td>
+</tr>
+<tr>
+<td>13</td>
+<td>How would you add batch writes?</td>
+<td>Bounded batches, batch-size trade-offs, retries and idempotency at the sink</td>
+</tr>
+<tr>
+<td>14</td>
+<td>What happens if a consumer stops early?</td>
+<td>Generator lifetime, <code>close()</code>, <code>finally</code>, context managers</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Generator vs. async generator?</td>
+<td>Sync vs. async protocol, event-loop I/O, <code>for</code> vs. <code>async for</code></td>
+</tr>
+<tr>
+<td>16</td>
+<td>Are generators a replacement for Spark, Kafka, or distributed processing?</td>
+<td>Scope limits: process-local iteration vs. distributed execution or durable streaming</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-anchor" id="10-quick-revision--notes--gotchas">10. Quick Revision — Notes &amp; Gotchas</h2>
+<ul>
+<li><strong>Every iterator is iterable, but not every iterable is an iterator.</strong> Be able to demonstrate this with a list and <code>iter(list)</code>.</li>
+<li><strong><code>StopIteration</code> is the normal end-of-iteration signal.</strong> A <code>for</code> loop handles it for you.</li>
+<li><strong>Generators defer production; they do not guarantee constant memory.</strong> Retained state, caches, source buffering, and consumer behavior all matter.</li>
+<li><strong>Generators and iterators are normally one-pass.</strong> Create a new generator by calling the generator function again when another pass is needed.</li>
+<li><strong>A generator function call returns a generator object without executing the body.</strong> The body starts when the generator is advanced.</li>
+<li><strong><code>yield</code> suspends and preserves execution state; <code>return</code> ends the generator.</strong> Use <code>return</code>, not <code>raise StopIteration</code>, to finish a generator.</li>
+<li><strong>PEP 479 converts an escaping <code>StopIteration</code> from a generator body into <code>RuntimeError</code>.</strong></li>
+<li><strong><code>yield from</code> delegates iteration and generator operations.</strong> It also captures a subgenerator's return value.</li>
+<li><strong><code>send()</code> requires priming before sending a non-<code>None</code> value.</strong></li>
+<li><strong><code>close()</code> injects <code>GeneratorExit</code>.</strong> Use <code>finally</code> for cleanup and do not yield while handling <code>GeneratorExit</code>.</li>
+<li><strong><code>iter(callable, sentinel)</code> stops before yielding the sentinel.</strong></li>
+<li><strong>A generator expression evaluates its outermost iterable immediately; the remaining work is lazy.</strong></li>
+<li><strong><code>itertools.cycle()</code> caches its input.</strong> Do not assume all infinite iterators have constant memory use.</li>
+<li><strong><code>itertools.tee()</code> buffers for lagging branches.</strong> Large divergence can mean large memory usage.</li>
+<li><strong>A generator-based <code>__iter__</code> can make a container re-iterable only if its underlying source is itself re-iterable.</strong></li>
+<li><strong>Resource lifetime matters.</strong> Close generators or use context managers when iteration may stop before exhaustion.</li>
+<li><strong>Generators do not add distributed execution, retries, checkpoints, or delivery guarantees.</strong> Those are separate system-design concerns.</li>
+<li><strong><code>async def</code> containing <code>yield</code> defines an async generator.</strong> Consume it using <code>async for</code> and use async cleanup where required.</li>
+</ul>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain the iterable/iterator distinction and when lazy iteration is useful.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Process a large line-oriented file with a generator pipeline without loading the entire file into memory.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="10-Decorators.html">10 — Python Decorators: Fundamentals to Advanced Patterns</a></div><div class="chapter-card next"><small>Next guide →</small><a href="12-Object-Oriented-Program.html">12 — Object-Oriented Programming in Python</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Object-Oriented Programming in Python — Python Core technical guide." name="description"/><title>Object-Oriented Programming in Python | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Object model and design</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Object model and design</div><h1>Object-Oriented Programming in Python</h1><div class="hero-meta"><span class="pill">CHAPTER 12</span><span class="pill">OBJECT MODEL AND DESIGN</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#part-i--foundations">Part I — Foundations</a><a href="#part-ii--inheritance-and-polymorphism">Part II — Inheritance and Polymorphism</a><a href="#part-iii--abstraction-and-composition">Part III — Abstraction and Composition</a><a href="#part-iv--making-classes-behave-like-native-python-objects">Part IV — Making Classes Behave Like Native Python Objects</a><a href="#part-v--design-and-error-handling">Part V — Design and Error Handling</a><a href="#part-vi--pythons-object-model">Part VI — Python's Object Model</a><a href="#appendices">Appendices</a><a href="#1-what-oop-is-and-when-to-use-it">1. What OOP Is and When to Use It</a><a href="#2-classes-and-objects">2. Classes and Objects</a><a href="#3-instance-creation-self-and-__init__">3. Instance Creation, `self`, and `__init__`</a><a href="#4-instance-attributes-vs-class-attributes">4. Instance Attributes vs Class Attributes</a><a href="#5-instance-class-and-static-methods">5. Instance, Class, and Static Methods</a><a href="#6-encapsulation-naming-conventions-and-properties">6. Encapsulation, Naming Conventions, and Properties</a><a href="#7-inheritance-and-method-overriding">7. Inheritance and Method Overriding</a><a href="#8-super-and-cooperative-inheritance">8. `super()` and Cooperative Inheritance</a><a href="#9-multiple-inheritance-and-mro">9. Multiple Inheritance and MRO</a><a href="#10-polymorphism-and-duck-typing">10. Polymorphism and Duck Typing</a><a href="#11-structural-typing-with-protocol">11. Structural Typing with `Protocol`</a><a href="#12-abstract-base-classes-abc">12. Abstract Base Classes (`abc`)</a><a href="#13-composition-dependency-injection-and-delegation">13. Composition, Dependency Injection, and Delegation</a><a href="#14-aggregation-vs-composition">14. Aggregation vs Composition</a><a href="#15-mixins">15. Mixins</a><a href="#16-dunder-methods-and-object-representations">16. Dunder Methods and Object Representations</a><a href="#17-operator-overloading-and-notimplemented">17. Operator Overloading and `NotImplemented`</a><a href="#18-equality-ordering-and-hashing">18. Equality, Ordering, and Hashing</a><a href="#19-iteration-and-container-protocols">19. Iteration and Container Protocols</a><a href="#20-context-managers">20. Context Managers</a><a href="#21-dataclasses">21. Dataclasses</a><a href="#22-__slots__">22. `__slots__`</a><a href="#23-custom-exceptions">23. Custom Exceptions</a><a href="#24-solid-principles">24. SOLID Principles</a><a href="#25-choosing-inheritance-composition-abcs-and-protocols">25. Choosing Inheritance, Composition, ABCs, and Protocols</a><a href="#26-__new__-vs-__init__">26. `__new__` vs `__init__`</a><a href="#27-attribute-lookup">27. Attribute Lookup</a><a href="#28-descriptors">28. Descriptors</a><a href="#29-__init_subclass__">29. `__init_subclass__`</a><a href="#30-metaclasses">30. Metaclasses</a><a href="#common-built-ins-and-standard-library-tools">Common Built-ins and Standard-Library Tools</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><h1 class="section-anchor" id="part-i--foundations">Part I — Foundations</h1>
+<h2 class="section-anchor" id="1-what-oop-is-and-when-to-use-it">1. What OOP Is and When to Use It</h2>
+<p>Object-oriented programming (OOP) is a way to organize code around <strong>objects</strong>. An object combines:</p>
+<ul>
+<li><strong>State:</strong> the data the object currently holds, such as an account balance.</li>
+<li><strong>Behavior:</strong> the operations the object can perform, such as deposit or withdraw.</li>
+</ul>
+<p>A <strong>class</strong> defines how objects of a particular kind are created and what data and behavior they provide. An <strong>instance</strong> is one concrete object created from that class.</p>
+<h3 class="section-anchor" id="a-simple-comparison">A simple comparison</h3>
+<p>A procedural design might keep data and functions separately:</p>
+<pre><code class="language-python"><span class="n">balance</span> <span class="o">=</span> <span class="mi">100</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="n">current_balance</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">current_balance</span> <span class="o">+</span> <span class="n">amount</span>
+
+
+<span class="n">balance</span> <span class="o">=</span> <span class="n">deposit</span><span class="p">(</span><span class="n">balance</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">balance</span><span class="p">)</span>  <span class="c1"># 150</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>balance = 100</code> creates a variable holding the current balance.</li>
+<li><code>deposit(...)</code> is a function that receives the current balance and the amount to add.</li>
+<li>The function returns a new balance; the caller stores that result.</li>
+</ol>
+<p>An object-oriented version keeps the balance and the operations that work on it together:</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">=</span> <span class="n">balance</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">balance</span> <span class="o">+=</span> <span class="n">amount</span>
+
+
+<span class="n">account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">balance</span><span class="p">)</span>  <span class="c1"># 150</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>class Account:</code> defines a new class named <code>Account</code>.</li>
+<li><code>def __init__(self, balance):</code> defines initialization logic that runs when an instance is constructed.</li>
+<li><code>self.balance = balance</code> stores the starting balance on this particular account object.</li>
+<li><code>def deposit(self, amount):</code> defines an operation that acts on an account instance.</li>
+<li><code>self.balance += amount</code> updates that instance's state.</li>
+<li><code>Account(100)</code> creates an account with an initial balance of 100.</li>
+<li><code>account.deposit(50)</code> calls the method on that account.</li>
+<li><code>print(account.balance)</code> reads the updated state.</li>
+</ol>
+<p>OOP is useful when the program has entities with state, behavior, and relationships. It is not automatically better for every problem. A short calculation or data transformation may be clearer as a normal function.</p>
+<h2 class="section-anchor" id="2-classes-and-objects">2. Classes and Objects</h2>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Represent a dog. This class currently has no custom behavior."""</span>
+    <span class="k">pass</span>
+
+
+<span class="n">first_dog</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">()</span>
+<span class="n">second_dog</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">type</span><span class="p">(</span><span class="n">first_dog</span><span class="p">)</span><span class="o">.</span><span class="vm">__name__</span><span class="p">)</span>  <span class="c1"># Dog</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">first_dog</span> <span class="ow">is</span> <span class="n">second_dog</span><span class="p">)</span>   <span class="c1"># False</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>class Dog:</code> begins a class definition.</li>
+<li>The string on the next line is the class docstring. It documents the class.</li>
+<li><code>pass</code> is a placeholder statement; it lets the class body be syntactically valid without adding behavior.</li>
+<li><code>Dog()</code> creates a new instance.</li>
+<li>Calling <code>Dog()</code> a second time creates another, distinct instance.</li>
+<li><code>type(first_dog)</code> returns the object's class; <code>.__name__</code> reads the class name.</li>
+<li><code>is</code> checks object identity, not value equality. The two instances are different objects.</li>
+</ol>
+<p>Important distinctions:</p>
+<ul>
+<li><code>Dog</code> refers to the class.</li>
+<li><code>Dog()</code> creates an instance.</li>
+<li><code>first_dog</code> is a variable referring to that instance.</li>
+<li><code>type(first_dog) is Dog</code> checks whether the instance's exact type is <code>Dog</code>.</li>
+<li><code>isinstance(first_dog, Dog)</code> also returns <code>True</code> for instances of subclasses of <code>Dog</code>.</li>
+</ul>
+<h2 class="section-anchor" id="3-instance-creation-self-and-__init__">3. Instance Creation, <code>self</code>, and <code>__init__</code></h2>
+<p><code>self</code> is the conventional name for the first parameter of an instance method. It refers to the instance on which the method is called. Python supplies it automatically when the method is accessed through an instance.</p>
+<p><code>__init__</code> is an <strong>initializer</strong>, not technically the method that creates the object. It initializes an instance after it has been created. Object creation is handled by <code>__new__</code>; that distinction is explained in Part VI.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">breed</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">breed</span> <span class="o">=</span> <span class="n">breed</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> is a </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">breed</span><span class="si">}</span><span class="s2">."</span>
+
+
+<span class="n">rex</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Rex"</span><span class="p">,</span> <span class="s2">"Labrador"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>  <span class="c1"># Rex is a Labrador.</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>class Dog:</code> defines the class.</li>
+<li><code>def __init__(self, name, breed):</code> declares the initialization parameters. <code>self</code> is the newly created instance; the caller supplies <code>name</code> and <code>breed</code>.</li>
+<li><code>self.name = name</code> creates or assigns an instance attribute named <code>name</code>.</li>
+<li><code>self.breed = breed</code> stores a second instance attribute.</li>
+<li><code>def describe(self):</code> defines an instance method.</li>
+<li>The f-string reads attributes from the same instance.</li>
+<li><code>Dog("Rex", "Labrador")</code> constructs an object and invokes its initializer.</li>
+<li><code>rex.describe()</code> is effectively bound to <code>rex</code>; Python passes <code>rex</code> as <code>self</code> automatically.</li>
+</ol>
+<p>The following two calls are equivalent in effect:</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">describe</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Dog: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span>
+
+
+<span class="n">rex</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Rex"</span><span class="p">)</span>
+
+<span class="c1"># These are equivalent ways to call the bound method:</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">describe</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Dog</span><span class="o">.</span><span class="n">describe</span><span class="p">(</span><span class="n">rex</span><span class="p">))</span>
+</code></pre>
+<p>The second form is rarely used in normal application code, but it makes the automatic <code>self</code> argument visible.</p>
+<h2 class="section-anchor" id="4-instance-attributes-vs-class-attributes">4. Instance Attributes vs Class Attributes</h2>
+<p>An <strong>instance attribute</strong> is stored separately on each instance. A <strong>class attribute</strong> is defined on the class and is available to instances unless an instance attribute with the same name shadows it.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+    <span class="n">species</span> <span class="o">=</span> <span class="s2">"Canis familiaris"</span>  <span class="c1"># class attribute</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>           <span class="c1"># instance attribute</span>
+
+
+<span class="n">rex</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Rex"</span><span class="p">)</span>
+<span class="n">milo</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Milo"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>       <span class="c1"># Rex</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">milo</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>      <span class="c1"># Milo</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>    <span class="c1"># Canis familiaris</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Dog</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>    <span class="c1"># Canis familiaris</span>
+
+<span class="n">rex</span><span class="o">.</span><span class="n">species</span> <span class="o">=</span> <span class="s2">"Wolf"</span>  <span class="c1"># creates an instance attribute; it does not edit Dog.species</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>     <span class="c1"># Wolf</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">milo</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>    <span class="c1"># Canis familiaris</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Dog</span><span class="o">.</span><span class="n">species</span><span class="p">)</span>     <span class="c1"># Canis familiaris</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>species</code> is defined in the class body, so it belongs to the class.</li>
+<li><code>self.name</code> is assigned during initialization, so each instance receives its own <code>name</code>.</li>
+<li><code>rex</code> and <code>milo</code> are separate instances and therefore have separate <code>name</code> attributes.</li>
+<li><code>rex.species</code> is found on the class because <code>rex</code> has no instance attribute named <code>species</code> yet.</li>
+<li><code>Dog.species</code> reads the class attribute directly.</li>
+<li>Assigning <code>rex.species</code> creates an attribute in <code>rex</code>'s instance namespace. It shadows the class attribute for that instance only.</li>
+</ol>
+<h3 class="section-anchor" id="a-mutable-class-attribute-trap">A mutable class-attribute trap</h3>
+<p>Mutable class attributes such as lists and dictionaries are shared. This can be intentional for class-wide state, but it is often a bug when you meant each instance to have its own collection.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Team</span><span class="p">:</span>
+    <span class="n">members</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># shared by every Team instance — usually not what you want</span>
+
+
+<span class="n">team_a</span> <span class="o">=</span> <span class="n">Team</span><span class="p">()</span>
+<span class="n">team_b</span> <span class="o">=</span> <span class="n">Team</span><span class="p">()</span>
+<span class="n">team_a</span><span class="o">.</span><span class="n">members</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Asha"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">team_b</span><span class="o">.</span><span class="n">members</span><span class="p">)</span>  <span class="c1"># ['Asha'] — both instances see the same list</span>
+</code></pre>
+<p>Use an instance attribute for per-object state:</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Team</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">members</span> <span class="o">=</span> <span class="p">[]</span>  <span class="c1"># a new list is created for each instance</span>
+
+
+<span class="n">team_a</span> <span class="o">=</span> <span class="n">Team</span><span class="p">()</span>
+<span class="n">team_b</span> <span class="o">=</span> <span class="n">Team</span><span class="p">()</span>
+<span class="n">team_a</span><span class="o">.</span><span class="n">members</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"Asha"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">team_a</span><span class="o">.</span><span class="n">members</span><span class="p">)</span>  <span class="c1"># ['Asha']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">team_b</span><span class="o">.</span><span class="n">members</span><span class="p">)</span>  <span class="c1"># []</span>
+</code></pre>
+<h2 class="section-anchor" id="5-instance-class-and-static-methods">5. Instance, Class, and Static Methods</h2>
+<p>Python has three common method forms.</p>
+<table>
+<thead>
+<tr>
+<th>Method kind</th>
+<th>Decorator</th>
+<th>First parameter</th>
+<th>Typical purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Instance method</td>
+<td>None</td>
+<td><code>self</code></td>
+<td>Read or change one instance's state.</td>
+</tr>
+<tr>
+<td>Class method</td>
+<td><code>@classmethod</code></td>
+<td><code>cls</code></td>
+<td>Work with the class; often used for alternative constructors.</td>
+</tr>
+<tr>
+<td>Static method</td>
+<td><code>@staticmethod</code></td>
+<td>None automatically</td>
+<td>A utility related conceptually to the class but needing neither instance nor class state.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">:</span>
+    <span class="n">created_count</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">breed</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">breed</span> <span class="o">=</span> <span class="n">breed</span>
+        <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span><span class="o">.</span><span class="n">created_count</span> <span class="o">+=</span> <span class="mi">1</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">bark</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> says woof!"</span>
+
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_record</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">record</span><span class="p">):</span>
+        <span class="n">name</span><span class="p">,</span> <span class="n">breed</span> <span class="o">=</span> <span class="n">record</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">(),</span> <span class="n">breed</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_valid_name</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="nb">bool</span><span class="p">(</span><span class="n">name</span><span class="o">.</span><span class="n">strip</span><span class="p">())</span>
+
+
+<span class="n">rex</span> <span class="o">=</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Rex"</span><span class="p">)</span>
+<span class="n">other</span> <span class="o">=</span> <span class="n">Dog</span><span class="o">.</span><span class="n">from_record</span><span class="p">(</span><span class="s2">"Milo, Poodle"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rex</span><span class="o">.</span><span class="n">bark</span><span class="p">())</span>                    <span class="c1"># Rex says woof!</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">other</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">other</span><span class="o">.</span><span class="n">breed</span><span class="p">)</span>       <span class="c1"># Milo Poodle</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Dog</span><span class="o">.</span><span class="n">is_valid_name</span><span class="p">(</span><span class="s2">"Fido"</span><span class="p">))</span>     <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Dog</span><span class="o">.</span><span class="n">created_count</span><span class="p">)</span>             <span class="c1"># 2</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>created_count</code> is class-level state.</li>
+<li><code>__init__</code> stores the instance name and increments the counter.</li>
+<li><code>type(self)</code> refers to the actual runtime class of the instance. This is useful when subclasses are involved; using <code>Dog.created_count</code> would always update <code>Dog</code> directly.</li>
+<li><code>bark</code> is an instance method because it reads <code>self.name</code>.</li>
+<li><code>@classmethod</code> changes method binding: Python passes the class as <code>cls</code>.</li>
+<li><code>from_record</code> parses a simple comma-separated string and calls <code>cls(...)</code> to construct an object of the class through which it was called. This supports subclasses better than hard-coding <code>Dog(...)</code>.</li>
+<li>The <code>from_record</code> method calls <code>cls(...)</code>, so the same constructor and validation path is used for regular construction and alternate construction.</li>
+<li><code>@staticmethod</code> means Python does not automatically pass <code>self</code> or <code>cls</code>.</li>
+<li><code>is_valid_name</code> checks that the input is a non-empty string after trimming whitespace.</li>
+<li>The final statements demonstrate each method type.</li>
+</ol>
+<p><strong>Rule of thumb:</strong> use an instance method by default. Use a class method when the class itself is needed. Use a static method only when grouping a helper in the class improves organization; a module-level function may be just as clear.</p>
+<h2 class="section-anchor" id="6-encapsulation-naming-conventions-and-properties">6. Encapsulation, Naming Conventions, and Properties</h2>
+<p>Encapsulation means keeping an object's internal state and the operations that maintain its validity together. Python relies more on conventions than on enforced access modifiers.</p>
+<table>
+<thead>
+<tr>
+<th>Form</th>
+<th>Meaning in Python</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>name</code></td>
+<td>Public attribute; intended for normal use.</td>
+</tr>
+<tr>
+<td><code>_name</code></td>
+<td>Non-public implementation detail by convention. It is still accessible.</td>
+</tr>
+<tr>
+<td><code>__name</code></td>
+<td>Name-mangled to reduce accidental name clashes in subclasses. It is not a secure private field.</td>
+</tr>
+</tbody>
+</table>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">opening_balance</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">opening_balance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Opening balance cannot be negative"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">=</span> <span class="n">opening_balance</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">deposit</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"Deposit amount must be positive"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span> <span class="o">+=</span> <span class="n">amount</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_balance</span>
+
+
+<span class="n">account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="n">account</span><span class="o">.</span><span class="n">deposit</span><span class="p">(</span><span class="mi">50</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">get_balance</span><span class="p">())</span>  <span class="c1"># 150</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Account</code> groups balance data with operations that change it.</li>
+<li>The initializer validates the opening balance before storing it.</li>
+<li><code>_balance</code> is marked non-public by convention. Callers should normally use the methods/properties provided by the class.</li>
+<li><code>deposit</code> validates the amount before changing state.</li>
+<li><code>get_balance</code> provides a controlled read operation.</li>
+<li>The final lines create an account, deposit money, and read the result.</li>
+</ol>
+<h3 class="section-anchor" id="why-a-leading-double-underscore-is-not-true-privacy">Why a leading double underscore is not true privacy</h3>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Account</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">balance</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span> <span class="o">=</span> <span class="n">balance</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">get_balance</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">__balance</span>
+
+
+<span class="n">account</span> <span class="o">=</span> <span class="n">Account</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">get_balance</span><span class="p">())</span>             <span class="c1"># 100</span>
+<span class="c1"># print(account.__balance)               # AttributeError</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">account</span><span class="o">.</span><span class="n">_Account__balance</span><span class="p">)</span>         <span class="c1"># 100 — name-mangled, not inaccessible</span>
+</code></pre>
+<p><code>__balance</code> is transformed to <code>_Account__balance</code> by name mangling. This mainly prevents accidental attribute-name collisions in subclasses. Do not use it to protect secrets or enforce security.</p>
+<h3 class="section-anchor" id="properties-attribute-syntax-with-validation">Properties: attribute syntax with validation</h3>
+<p>A property lets a class expose method logic using attribute syntax. It is useful when a value needs validation, computation, or controlled access.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Circle</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>  <span class="c1"># assignment calls the property setter</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span>
+
+    <span class="nd">@radius</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">radius</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="p">(</span><span class="nb">int</span><span class="p">,</span> <span class="nb">float</span><span class="p">))</span> <span class="ow">or</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="nb">bool</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"radius must be a number"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">value</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"radius cannot be negative"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span> <span class="o">=</span> <span class="n">value</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">3.141592653589793</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">_radius</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="n">circle</span> <span class="o">=</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>
+<span class="n">circle</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="mi">10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">radius</span><span class="p">)</span>  <span class="c1"># 10</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">circle</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>    <span class="c1"># 314.1592653589793</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li>The initializer assigns through <code>self.radius</code>, so the same validation is applied during construction and later updates.</li>
+<li><code>@property</code> makes <code>radius</code> readable as <code>circle.radius</code>.</li>
+<li>The getter returns the internal <code>_radius</code> value.</li>
+<li><code>@radius.setter</code> defines what happens when a caller writes <code>circle.radius = value</code>.</li>
+<li>The type check rejects strings and booleans. In Python, <code>bool</code> is a subclass of <code>int</code>, which is why it is checked explicitly.</li>
+<li>The range check rejects negative radii.</li>
+<li>Only after validation does the setter update the internal value.</li>
+<li><code>area</code> is a read-only computed property: callers use <code>circle.area</code>, not <code>circle.area()</code>.</li>
+</ol>
+<p>A property should normally be quick and unsurprising. Avoid hiding expensive I/O or major side effects behind simple attribute access.</p>
+<hr/>
+<h1 class="section-anchor" id="part-ii--inheritance-and-polymorphism">Part II — Inheritance and Polymorphism</h1>
+<h2 class="section-anchor" id="7-inheritance-and-method-overriding">7. Inheritance and Method Overriding</h2>
+<p>Inheritance lets a subclass reuse or specialize behavior from a base class. Use it when the relationship is genuinely an <strong>is-a</strong> relationship and the subclass can honor the base class's contract.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Animal</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Some generic animal sound"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Cat</span><span class="p">(</span><span class="n">Animal</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> says meow"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Dog</span><span class="p">(</span><span class="n">Animal</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">speak</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> says woof"</span>
+
+
+<span class="n">animals</span> <span class="o">=</span> <span class="p">[</span><span class="n">Cat</span><span class="p">(</span><span class="s2">"Whiskers"</span><span class="p">),</span> <span class="n">Dog</span><span class="p">(</span><span class="s2">"Rex"</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">animal</span> <span class="ow">in</span> <span class="n">animals</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">animal</span><span class="o">.</span><span class="n">speak</span><span class="p">())</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Animal</code> is the base class.</li>
+<li>Its initializer stores the shared <code>name</code> attribute.</li>
+<li><code>speak</code> provides a default implementation.</li>
+<li><code>class Cat(Animal)</code> declares <code>Cat</code> as a subclass of <code>Animal</code>.</li>
+<li><code>Cat.speak</code> overrides the inherited method with cat-specific behavior.</li>
+<li><code>Dog</code> does the same for dog-specific behavior.</li>
+<li>The list contains different object types that share the <code>speak</code> interface.</li>
+<li>The loop calls the same method on each object; the runtime object determines which implementation runs.</li>
+</ol>
+<p>This is <strong>method overriding</strong>: the subclass defines a method with the same name to specialize inherited behavior.</p>
+<h2 class="section-anchor" id="8-super-and-cooperative-inheritance">8. <code>super()</code> and Cooperative Inheritance</h2>
+<p><code>super()</code> gives access to the next implementation in the method resolution order (MRO). It is often used to extend a parent initializer without duplicating its logic.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Employee</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">salary</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">salary</span> <span class="o">=</span> <span class="n">salary</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Manager</span><span class="p">(</span><span class="n">Employee</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">salary</span><span class="p">,</span> <span class="n">team_size</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">salary</span><span class="p">)</span>  <span class="c1"># run the next initializer in the MRO</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">team_size</span> <span class="o">=</span> <span class="n">team_size</span>
+
+
+<span class="n">manager</span> <span class="o">=</span> <span class="n">Manager</span><span class="p">(</span><span class="s2">"Asha"</span><span class="p">,</span> <span class="mi">90000</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">manager</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">manager</span><span class="o">.</span><span class="n">salary</span><span class="p">,</span> <span class="n">manager</span><span class="o">.</span><span class="n">team_size</span><span class="p">)</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Employee</code> defines fields common to employees.</li>
+<li><code>Manager(Employee)</code> inherits from <code>Employee</code>.</li>
+<li>The manager initializer first calls <code>super().__init__(name, salary)</code> to initialize the inherited fields.</li>
+<li>It then adds the manager-specific <code>team_size</code> field.</li>
+<li>The instance therefore has all three attributes.</li>
+</ol>
+<p><code>super()</code> does not simply mean “call my direct parent.” More precisely, it follows the next class in the MRO. This matters with multiple inheritance.</p>
+<h3 class="section-anchor" id="cooperative-multiple-inheritance">Cooperative multiple inheritance</h3>
+<p>When several classes participate in a hierarchy, each initializer should accept the arguments it needs, pass the remaining arguments onward, and call <code>super()</code> exactly once.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ready</span> <span class="o">=</span> <span class="kc">True</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Named</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Timestamped</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">created_at</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">created_at</span> <span class="o">=</span> <span class="n">created_at</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Record</span><span class="p">(</span><span class="n">Named</span><span class="p">,</span> <span class="n">Timestamped</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">*</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">created_at</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__init__</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">,</span> <span class="n">created_at</span><span class="o">=</span><span class="n">created_at</span><span class="p">)</span>
+
+
+<span class="n">record</span> <span class="o">=</span> <span class="n">Record</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="s2">"invoice-1"</span><span class="p">,</span> <span class="n">created_at</span><span class="o">=</span><span class="s2">"2026-01-01"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">record</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">created_at</span><span class="p">,</span> <span class="n">record</span><span class="o">.</span><span class="n">ready</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">Record</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Base</code> accepts leftover keyword arguments and initializes the shared base state.</li>
+<li><code>Named</code> consumes the keyword-only <code>name</code> argument.</li>
+<li><code>Named</code> forwards any unconsumed keyword arguments with <code>super()</code>.</li>
+<li><code>Timestamped</code> consumes <code>created_at</code> and forwards anything remaining.</li>
+<li><code>Record(Named, Timestamped)</code> combines the behaviors.</li>
+<li>Its initializer forwards both required values into the cooperative chain.</li>
+<li>Python follows <code>Record</code>'s MRO, so each participating initializer runs once in a consistent order.</li>
+<li>The final print displays the values and the MRO.</li>
+</ol>
+<p>This pattern requires all participating classes to cooperate. Mixing a class that does not call <code>super()</code> into the chain can interrupt initialization.</p>
+<h2 class="section-anchor" id="9-multiple-inheritance-and-mro">9. Multiple Inheritance and MRO</h2>
+<p>Python supports multiple inheritance: a class can inherit from more than one base class. The <strong>method resolution order (MRO)</strong> determines where Python looks for attributes and methods.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"A"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">B</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"B"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">(</span><span class="n">A</span><span class="p">,</span> <span class="n">B</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="n">obj</span> <span class="o">=</span> <span class="n">C</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">obj</span><span class="o">.</span><span class="n">greet</span><span class="p">())</span>  <span class="c1"># A</span>
+<span class="nb">print</span><span class="p">([</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">C</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>  <span class="c1"># ['C', 'A', 'B', 'object']</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>A</code> defines <code>greet</code>.</li>
+<li><code>B</code> defines a method with the same name.</li>
+<li><code>C(A, B)</code> lists <code>A</code> before <code>B</code> in its bases.</li>
+<li>When <code>obj.greet()</code> is evaluated, Python checks <code>C</code>, then <code>A</code>, then <code>B</code>, then <code>object</code>.</li>
+<li>Since <code>A</code> defines <code>greet</code>, its method is selected.</li>
+</ol>
+<h3 class="section-anchor" id="the-diamond-problem">The diamond problem</h3>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"A"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"B"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">greet</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"C"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">D</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="p">()</span><span class="o">.</span><span class="n">greet</span><span class="p">())</span>  <span class="c1"># B</span>
+<span class="nb">print</span><span class="p">([</span><span class="bp">cls</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="bp">cls</span> <span class="ow">in</span> <span class="n">D</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">])</span>  <span class="c1"># ['D', 'B', 'C', 'A', 'object']</span>
+</code></pre>
+<p>Both <code>B</code> and <code>C</code> inherit from <code>A</code>; <code>D</code> inherits from both. Python's C3 linearization algorithm creates a consistent MRO that preserves the declared ordering constraints and monotonicity. For this hierarchy, <code>B</code> is considered before <code>C</code>, and the common ancestor <code>A</code> appears once after both.</p>
+<p><strong>Do not describe C3 as simply “left-to-right depth-first.”</strong> That shortcut is misleading. C3 merges the MROs of the bases with the declared base-class order while preserving consistency. If Python cannot construct a consistent MRO, class creation raises <code>TypeError</code>.</p>
+<p>Useful inspection tools:</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">A</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">B</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">C</span><span class="p">(</span><span class="n">A</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">D</span><span class="p">(</span><span class="n">B</span><span class="p">,</span> <span class="n">C</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>   <span class="c1"># tuple of classes in lookup order</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="n">mro</span><span class="p">())</span>     <span class="c1"># list form of the MRO</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">D</span><span class="o">.</span><span class="vm">__bases__</span><span class="p">)</span> <span class="c1"># direct base classes only: (B, C)</span>
+</code></pre>
+<h2 class="section-anchor" id="10-polymorphism-and-duck-typing">10. Polymorphism and Duck Typing</h2>
+<p><strong>Polymorphism</strong> means different object types can be used through a common interface. The caller focuses on what an object can do, rather than the exact class it belongs to.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">side</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">=</span> <span class="n">side</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Circle</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">radius</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">=</span> <span class="n">radius</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="mf">3.141592653589793</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">radius</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_area</span><span class="p">(</span><span class="n">shape</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">area</span><span class="p">())</span>
+
+
+<span class="n">shapes</span> <span class="o">=</span> <span class="p">[</span><span class="n">Square</span><span class="p">(</span><span class="mi">4</span><span class="p">),</span> <span class="n">Circle</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+<span class="k">for</span> <span class="n">shape</span> <span class="ow">in</span> <span class="n">shapes</span><span class="p">:</span>
+    <span class="n">print_area</span><span class="p">(</span><span class="n">shape</span><span class="p">)</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Square</code> and <code>Circle</code> are unrelated classes.</li>
+<li>Each class provides an <code>area()</code> method.</li>
+<li><code>print_area</code> does not check the object's class. It assumes the object supports <code>area()</code>.</li>
+<li>Both objects can be passed to the same function.</li>
+<li>The method implementation used depends on the actual object.</li>
+</ol>
+<p>This is also an example of <strong>duck typing</strong>: if an object provides the operations the code needs, it can be used. Explicit inheritance is not required.</p>
+<p>A practical implication: avoid checking <code>type(value) is SomeClass</code> unless exact type identity is genuinely required. Prefer using the required behavior or <code>isinstance()</code> when nominal type checks are appropriate.</p>
+<h2 class="section-anchor" id="11-structural-typing-with-protocol">11. Structural Typing with <code>Protocol</code></h2>
+<p>Duck typing is a runtime programming style. <code>typing.Protocol</code> lets you describe the required interface for static type checkers without forcing implementations to inherit from a shared base class.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">HasArea</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="o">...</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">side</span><span class="p">:</span> <span class="nb">float</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">=</span> <span class="n">side</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">display_area</span><span class="p">(</span><span class="n">shape</span><span class="p">:</span> <span class="n">HasArea</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">shape</span><span class="o">.</span><span class="n">area</span><span class="p">())</span>
+
+
+<span class="n">display_area</span><span class="p">(</span><span class="n">Square</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>  <span class="c1"># Square does not need to inherit from HasArea</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Protocol</code> is imported from <code>typing</code>.</li>
+<li><code>HasArea(Protocol)</code> declares the interface required by the consumer.</li>
+<li>The <code>...</code> body indicates that the protocol describes a method signature rather than providing useful runtime behavior.</li>
+<li><code>Square</code> implements a matching <code>area()</code> method without inheriting from <code>HasArea</code>.</li>
+<li>The function annotation says that <code>display_area</code> expects an object with the <code>HasArea</code> interface.</li>
+<li>A static type checker can verify that <code>Square</code> satisfies the required shape.</li>
+</ol>
+<p>By default, a protocol is primarily a static typing mechanism. <code>isinstance(obj, HasArea)</code> is not generally enabled unless the protocol is decorated with <code>@runtime_checkable</code>; even then, runtime checks only test attribute presence, not full signatures or behavior.</p>
+<hr/>
+<h1 class="section-anchor" id="part-iii--abstraction-and-composition">Part III — Abstraction and Composition</h1>
+<h2 class="section-anchor" id="12-abstract-base-classes-abc">12. Abstract Base Classes (<code>abc</code>)</h2>
+<p>An <strong>abstract base class (ABC)</strong> defines a common interface and can prevent incomplete subclasses from being instantiated.</p>
+<p>Use an ABC when you want explicit nominal inheritance and runtime enforcement that abstract methods or properties are implemented.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">PaymentMethod</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Process a payment."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">CreditCard</span><span class="p">(</span><span class="n">PaymentMethod</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">pay</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">amount</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"Paid </span><span class="si">{</span><span class="n">amount</span><span class="si">}</span><span class="s2"> using a credit card"</span>
+
+
+<span class="n">card</span> <span class="o">=</span> <span class="n">CreditCard</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">card</span><span class="o">.</span><span class="n">pay</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+<span class="c1"># PaymentMethod()  # TypeError: abstract class cannot be instantiated</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>ABC</code> is the helper base class for defining an abstract base class.</li>
+<li><code>abstractmethod</code> marks a method that concrete subclasses must implement.</li>
+<li><code>PaymentMethod(ABC)</code> declares the abstract base class.</li>
+<li><code>pay</code> describes the required operation.</li>
+<li><code>CreditCard</code> inherits the contract.</li>
+<li>It implements <code>pay</code>, so it can be instantiated.</li>
+<li>Attempting to instantiate <code>PaymentMethod</code> directly raises <code>TypeError</code>.</li>
+</ol>
+<h3 class="section-anchor" id="abstract-properties">Abstract properties</h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Shape</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@property</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""Return the area of the shape."""</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Square</span><span class="p">(</span><span class="n">Shape</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">side</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">=</span> <span class="n">side</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">area</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">side</span> <span class="o">**</span> <span class="mi">2</span>
+
+
+<span class="n">square</span> <span class="o">=</span> <span class="n">Square</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">square</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>  <span class="c1"># 16</span>
+</code></pre>
+<p><code>@property</code> is the outer decorator and <code>@abstractmethod</code> marks the property getter as abstract. A concrete subclass implements a property with the same interface. The caller reads <code>square.area</code> like an attribute.</p>
+<h3 class="section-anchor" id="virtual-subclasses-with-register">Virtual subclasses with <code>register()</code></h3>
+<p>An ABC can register an unrelated class as a <strong>virtual subclass</strong>. This affects <code>isinstance()</code> and <code>issubclass()</code> checks, but it does not add methods to the registered class or insert the ABC into its MRO.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">ABC</span><span class="p">,</span> <span class="n">abstractmethod</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Flyer</span><span class="p">(</span><span class="n">ABC</span><span class="p">):</span>
+    <span class="nd">@abstractmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fly</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">NotImplementedError</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BirdLike</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fly</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Flying"</span>
+
+
+<span class="n">Flyer</span><span class="o">.</span><span class="n">register</span><span class="p">(</span><span class="n">BirdLike</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="nb">issubclass</span><span class="p">(</span><span class="n">BirdLike</span><span class="p">,</span> <span class="n">Flyer</span><span class="p">))</span>  <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">BirdLike</span><span class="p">(),</span> <span class="n">Flyer</span><span class="p">))</span>  <span class="c1"># True</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Flyer</span> <span class="ow">in</span> <span class="n">BirdLike</span><span class="o">.</span><span class="vm">__mro__</span><span class="p">)</span>  <span class="c1"># False</span>
+</code></pre>
+<p>Important: <code>register()</code> does not verify that <code>BirdLike</code> actually implements <code>fly</code>. It is a registration promise made by the programmer, not an implementation check. <code>typing.Protocol</code> is often a better fit when describing structural interfaces for static type checking.</p>
+<h2 class="section-anchor" id="13-composition-dependency-injection-and-delegation">13. Composition, Dependency Injection, and Delegation</h2>
+<p><strong>Composition</strong> means an object stores references to other objects and uses them to do work. It models a <strong>has-a</strong> or <strong>uses-a</strong> relationship.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Engine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Engine started"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">engine</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">engine</span>  <span class="c1"># Car stores an Engine-like object</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>  <span class="c1"># delegates the work to the engine</span>
+
+
+<span class="n">car</span> <span class="o">=</span> <span class="n">Car</span><span class="p">(</span><span class="n">Engine</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">car</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>  <span class="c1"># Engine started</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Engine</code> defines a component with a <code>start()</code> operation.</li>
+<li><code>Car.__init__</code> receives an engine object from the caller.</li>
+<li><code>self.engine = engine</code> stores that object as part of the car's state.</li>
+<li><code>Car.start</code> delegates the operation to the component.</li>
+<li>The caller interacts with the car's simpler public interface.</li>
+</ol>
+<h3 class="section-anchor" id="dependency-injection-choose-the-implementation-outside-the-class">Dependency injection: choose the implementation outside the class</h3>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">ElectricEngine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Silent electric hum"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">GasEngine</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="s2">"Vroom!"</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">engine</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">engine</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
+
+
+<span class="n">car_a</span> <span class="o">=</span> <span class="n">Car</span><span class="p">(</span><span class="n">ElectricEngine</span><span class="p">())</span>
+<span class="n">car_b</span> <span class="o">=</span> <span class="n">Car</span><span class="p">(</span><span class="n">GasEngine</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">car_a</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>  <span class="c1"># Silent electric hum</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">car_b</span><span class="o">.</span><span class="n">start</span><span class="p">())</span>  <span class="c1"># Vroom!</span>
+</code></pre>
+<p><code>Car</code> does not need to know the concrete engine class. The caller injects the dependency. This makes the class easier to reuse and test.</p>
+<p>The same design is useful for databases, file storage, payment providers, notification senders, and API clients. A test can inject a lightweight fake object instead of contacting a real external service.</p>
+<h3 class="section-anchor" id="strategy-pattern">Strategy pattern</h3>
+<p>When an object delegates an operation to a replaceable behavior object, the design is a simple form of the <strong>Strategy pattern</strong>.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">CashDiscount</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">total</span> <span class="o">*</span> <span class="mf">0.95</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">NoDiscount</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">total</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Checkout</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pricing_strategy</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pricing_strategy</span> <span class="o">=</span> <span class="n">pricing_strategy</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">final_total</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">total</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pricing_strategy</span><span class="o">.</span><span class="n">apply</span><span class="p">(</span><span class="n">total</span><span class="p">)</span>
+
+
+<span class="n">checkout</span> <span class="o">=</span> <span class="n">Checkout</span><span class="p">(</span><span class="n">CashDiscount</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">final_total</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>  <span class="c1"># 95.0</span>
+
+<span class="n">checkout</span><span class="o">.</span><span class="n">pricing_strategy</span> <span class="o">=</span> <span class="n">NoDiscount</span><span class="p">()</span>  <span class="c1"># swap behavior at runtime</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">checkout</span><span class="o">.</span><span class="n">final_total</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>  <span class="c1"># 100</span>
+</code></pre>
+<p>The strategy object is replaceable without changing the <code>Checkout</code> class. The strategy classes need not inherit from a common parent as long as they provide the expected <code>apply()</code> method.</p>
+<h2 class="section-anchor" id="14-aggregation-vs-composition">14. Aggregation vs Composition</h2>
+<p>These terms are often used in UML and object-oriented design:</p>
+<ul>
+<li><strong>Composition</strong> describes a strong whole-part relationship. The whole conceptually owns or controls the part's lifecycle.</li>
+<li><strong>Aggregation</strong> describes a looser association. The related objects can exist independently.</li>
+</ul>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Engine</span><span class="p">:</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Car</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">engine</span> <span class="o">=</span> <span class="n">Engine</span><span class="p">()</span>  <span class="c1"># created as an implementation detail of this Car</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Driver</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Taxi</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">driver</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">driver</span> <span class="o">=</span> <span class="n">driver</span>  <span class="c1"># receives an independently created Driver</span>
+
+
+<span class="n">car</span> <span class="o">=</span> <span class="n">Car</span><span class="p">()</span>
+<span class="n">driver</span> <span class="o">=</span> <span class="n">Driver</span><span class="p">(</span><span class="s2">"Asha"</span><span class="p">)</span>
+<span class="n">taxi</span> <span class="o">=</span> <span class="n">Taxi</span><span class="p">(</span><span class="n">driver</span><span class="p">)</span>
+</code></pre>
+<p>The <code>Car</code> creates its engine internally, while <code>Taxi</code> receives an existing driver. These examples illustrate the design distinction, but Python does not enforce ownership or object lifetimes. In Python, references and garbage collection determine when objects can be reclaimed; an engine object can technically outlive a car if another reference to it exists.</p>
+<h2 class="section-anchor" id="15-mixins">15. Mixins</h2>
+<p>A <strong>mixin</strong> is a small class intended to add one focused behavior to another class through inheritance. A mixin is usually not a complete standalone object.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">JSONExportMixin</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_json</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">(</span><span class="n">JSONExportMixin</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">age</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">age</span> <span class="o">=</span> <span class="n">age</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_dict</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">{</span><span class="s2">"name"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="s2">"age"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">age</span><span class="p">}</span>
+
+
+<span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="s2">"Ana"</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">to_json</span><span class="p">())</span>  <span class="c1"># {"name": "Ana", "age": 30}</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>json</code> is a standard-library module for JSON serialization.</li>
+<li><code>JSONExportMixin</code> adds a <code>to_json()</code> capability.</li>
+<li>The mixin calls <code>self.to_dict()</code> rather than serializing every value in <code>__dict__</code>. This makes the data explicitly controlled by the concrete class.</li>
+<li><code>User</code> inherits the mixin and provides the required <code>to_dict()</code> method.</li>
+<li>A <code>User</code> instance can now call <code>to_json()</code>.</li>
+</ol>
+<p>Good mixins are small, focused, and have clearly documented expectations. Avoid mixins that depend on many undocumented attributes or create complicated initialization chains.</p>
+<hr/>
+<h1 class="section-anchor" id="part-iv--making-classes-behave-like-native-python-objects">Part IV — Making Classes Behave Like Native Python Objects</h1>
+<h2 class="section-anchor" id="16-dunder-methods-and-object-representations">16. Dunder Methods and Object Representations</h2><p>Special methods make user-defined objects behave naturally with Python syntax: repr(), str(), len(), iteration, comparisons, hashing, and arithmetic all rely on protocols. The OOP overview only needs the design rule: implement a special method when the object can honor the full contract consistently. For the complete method catalogue, object lifecycle, and protocol examples, continue to <a href="13-Dunder-Methods.html">Chapter 13 — Dunder Methods and the Python Data Model</a>.</p>
+<h2 class="section-anchor" id="17-operator-overloading-and-notimplemented">17. Operator Overloading and <code>NotImplemented</code></h2><p>Operator methods should preserve expected semantics and return <code>NotImplemented</code> when the other operand type is unsupported, allowing Python to try the reflected operation. Equality and hashing must remain consistent. The detailed operator dispatch and comparison contracts are covered in <a href="13-Dunder-Methods.html">Chapter 13 — Dunder Methods</a>.</p>
+<h2 class="section-anchor" id="18-equality-ordering-and-hashing">18. Equality, Ordering, and Hashing</h2><p>Treat equality and hashing as one contract: objects that compare equal must have equal hashes, and hash-relevant state should not change while an object is used as a dictionary key or set member. Ordering should only be implemented when it has a meaningful domain definition. See <a href="13-Dunder-Methods.html">Chapter 13 — Dunder Methods</a> for implementation details and interview pitfalls.</p>
+<h2 class="section-anchor" id="19-iteration-and-container-protocols">19. Iteration and Container Protocols</h2><p>A collection should expose only the operations it can support predictably. The essential distinction is that an iterable can produce an iterator, while an iterator advances through values. Use a generator when values can be produced lazily rather than stored all at once. Continue to <a href="13-Dunder-Methods.html">Chapter 13 — the data model protocols</a> and <a href="11-Iterators-Generators.html">Chapter 11 — Iterators and Generators</a> for the full mechanics.</p>
+<h2 class="section-anchor" id="20-context-managers">20. Context Managers</h2><p>A context manager puts setup and cleanup around a block of work. Python calls <code>__enter__()</code> before the block and <code>__exit__()</code> afterward, including when the block raises. Prefer the standard protocol or <code>contextlib</code> instead of relying on callers to remember cleanup. The complete exception, nesting, and resource-management guide is <a href="14-Context-Manager.html">Chapter 14 — Context Managers</a>.</p>
+<h2 class="section-anchor" id="21-dataclasses">21. Dataclasses</h2><p>Dataclasses are useful for classes whose main job is to hold structured data. They generate common methods and reduce boilerplate, but they do not replace domain validation, immutability decisions, or thoughtful defaults. Mutable defaults should use a factory. For field options, frozen records, slots, serialization choices, and comparisons with other data containers, see <a href="30-Dataclasses.html">Chapter 30 — Dataclasses</a>.</p>
+<h2 class="section-anchor" id="22-__slots__">22. <code>__slots__</code></h2>
+<p>By default, ordinary instances usually have an instance dictionary (<code>__dict__</code>) where attributes are stored. <code>__slots__</code> declares a fixed set of instance attributes and can reduce per-instance memory use in suitable classes. It also prevents adding arbitrary new attributes unless a dictionary is otherwise available through inheritance or explicitly included.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
+    <span class="vm">__slots__</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"y"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">=</span> <span class="n">y</span>
+
+
+<span class="n">point</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>  <span class="c1"># 2 3</span>
+<span class="c1"># point.z = 4             # AttributeError: no slot named z</span>
+<span class="c1"># print(point.__dict__)   # AttributeError: no instance dictionary</span>
+</code></pre>
+<p>Important limitations:</p>
+<ul>
+<li>A base class with a normal instance dictionary can make that dictionary available to subclasses.</li>
+<li>A subclass that does not define slots may regain an instance dictionary.</li>
+<li>Multiple inheritance involving different slotted layouts has restrictions.</li>
+<li>Slots can affect weak references unless a <code>__weakref__</code> slot is provided where needed.</li>
+<li>Use slots because profiling shows a benefit or because a fixed attribute layout is useful, not as a default requirement for every class.</li>
+</ul>
+<p>Dataclasses also support <code>@dataclass(slots=True)</code> in modern Python.</p>
+<hr/>
+<h1 class="section-anchor" id="part-v--design-and-error-handling">Part V — Design and Error Handling</h1>
+<h2 class="section-anchor" id="23-custom-exceptions">23. Custom Exceptions</h2><p>Use a custom exception when callers need to distinguish a domain or application failure from other errors. Keep the exception type meaningful, include useful context, and preserve the original cause when translating an exception. The full hierarchy, propagation, chaining, and cleanup guidance is in <a href="05-Exceptions.html">Chapter 05 — Exceptions and Error Handling</a>.</p>
+<h2 class="section-anchor" id="24-solid-principles">24. SOLID Principles</h2><p>Use SOLID as a set of design questions, not as a checklist that forces extra classes: does each component have a clear responsibility, can behavior vary without editing unrelated code, and do dependencies point toward stable abstractions? The pattern-focused treatment is in <a href="25-Python-Design-Patterns.html">Chapter 25 — Design Patterns</a>; practical system boundaries and dependency direction are developed in <a href="34-Python-Architecture-And-Design.html">Chapter 34 — Architecture and Design</a>.</p>
+<h2 class="section-anchor" id="25-choosing-inheritance-composition-abcs-and-protocols">25. Choosing Inheritance, Composition, ABCs, and Protocols</h2><p>Prefer composition when an object needs to collaborate with replaceable behavior. Use inheritance when the subtype truly satisfies the parent contract. Choose an ABC when shared implementation or explicit nominal membership matters; choose a Protocol when consumers only need a compatible shape. For structural typing, see <a href="16-Protocols.html">Chapter 16 — Protocols</a>; for system-level boundaries, see <a href="34-Python-Architecture-And-Design.html">Chapter 34 — Architecture and Design</a>.</p>
+<h1 id="part-vi--pythons-object-model">Part VI — Python's Object Model</h1><h2 class="section-anchor" id="26-__new__-vs-__init__">26. <code>__new__</code> vs <code>__init__</code></h2>
+<ul>
+<li><code>__new__(cls, ...)</code> creates and returns an instance. It is commonly used for immutable types or unusual object-creation control.</li>
+<li><code>__init__(self, ...)</code> initializes an already-created instance and must return <code>None</code>.</li>
+<li>Python calls <code>__init__</code> after <code>__new__</code> only when <code>__new__</code> returns an instance of the class (or an appropriate subclass).</li>
+</ul>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Example</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"1. __new__: creating object"</span><span class="p">)</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">instance</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
+        <span class="nb">print</span><span class="p">(</span><span class="s2">"2. __init__: initializing object"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">value</span> <span class="o">=</span> <span class="n">value</span>
+
+
+<span class="n">item</span> <span class="o">=</span> <span class="n">Example</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">item</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">1. __new__: creating object
+2. __init__: initializing object
+10
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li>Calling <code>Example(10)</code> starts the object construction process.</li>
+<li><code>__new__</code> receives the class as <code>cls</code>.</li>
+<li><code>super().__new__(cls)</code> delegates allocation to the base implementation.</li>
+<li>The new instance is returned.</li>
+<li>Python then calls <code>__init__</code> on that instance.</li>
+<li>The initializer stores the value.</li>
+</ol>
+<h3 class="section-anchor" id="why-overriding-__new__-is-uncommon">Why overriding <code>__new__</code> is uncommon</h3>
+<p>Most classes can use the default <code>object.__new__</code>. Override <code>__new__</code> only when controlling creation itself is necessary, such as for some immutable subclasses. A singleton implemented with <code>__new__</code> is possible, but it has initialization, testing, and thread-safety complications; dependency injection is often simpler.</p>
+<h2 class="section-anchor" id="27-attribute-lookup">27. Attribute Lookup</h2><p>Attribute access follows a defined lookup process involving data descriptors, instance attributes, non-data descriptors, and class attributes. Override attribute hooks only when a simpler property or descriptor cannot express the requirement. The full precedence rules and practical examples are in <a href="15-Python-Descriptors.html">Chapter 15 — Descriptors</a> and <a href="13-Dunder-Methods.html">Chapter 13 — Dunder Methods</a>.</p>
+<h2 class="section-anchor" id="28-descriptors">28. Descriptors</h2><p>Descriptors are objects that customize attribute access through <code>__get__</code>, <code>__set__</code>, or <code>__delete__</code>. Properties, bound methods, and several standard-library helpers use this mechanism. Most application code should use <code>property</code> unless reusable attribute behavior is genuinely needed. For descriptor precedence, storage strategies, and reusable validators, see <a href="15-Python-Descriptors.html">Chapter 15 — Python Descriptors</a>.</p>
+<h2 class="section-anchor" id="29-__init_subclass__">29. <code>__init_subclass__</code></h2>
+<p><code>__init_subclass__</code> is a class-creation hook called when a subclass is created. It often provides a simpler alternative to a metaclass for subclass registration or validation.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">Plugin</span><span class="p">:</span>
+    <span class="n">registry</span> <span class="o">=</span> <span class="p">[]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__init_subclass__</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="o">**</span><span class="n">kwargs</span><span class="p">):</span>
+        <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">__init_subclass__</span><span class="p">(</span><span class="o">**</span><span class="n">kwargs</span><span class="p">)</span>
+        <span class="n">Plugin</span><span class="o">.</span><span class="n">registry</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">AudioPlugin</span><span class="p">(</span><span class="n">Plugin</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">VideoPlugin</span><span class="p">(</span><span class="n">Plugin</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="nb">print</span><span class="p">([</span><span class="n">plugin</span><span class="o">.</span><span class="vm">__name__</span> <span class="k">for</span> <span class="n">plugin</span> <span class="ow">in</span> <span class="n">Plugin</span><span class="o">.</span><span class="n">registry</span><span class="p">])</span>
+<span class="c1"># ['AudioPlugin', 'VideoPlugin']</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>Plugin.registry</code> is shared class-level storage for discovered subclasses.</li>
+<li>Python calls <code>Plugin.__init_subclass__</code> while creating each direct or indirect subclass.</li>
+<li><code>super().__init_subclass__(**kwargs)</code> allows other classes in the MRO to participate in class initialization.</li>
+<li><code>cls</code> is the newly created subclass, not an instance.</li>
+<li>The class is appended to the registry.</li>
+<li>Defining <code>AudioPlugin</code> and <code>VideoPlugin</code> automatically registers them.</li>
+</ol>
+<p>For production registries, consider abstract base classes, duplicate registration, import order, and whether abstract intermediate classes should be included.</p>
+<h2 class="section-anchor" id="30-metaclasses">30. Metaclasses</h2>
+<p>A <strong>metaclass</strong> is the class used to create a class. Most Python classes use <code>type</code> as their metaclass. A metaclass can customize class creation, but it is advanced and should be used only when simpler tools such as class decorators or <code>__init_subclass__</code> are insufficient.</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">RequiredFieldMeta</span><span class="p">(</span><span class="nb">type</span><span class="p">):</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__new__</span><span class="p">(</span><span class="n">mcls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">namespace</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="o">!=</span> <span class="s2">"BaseRecord"</span> <span class="ow">and</span> <span class="s2">"record_id"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">namespace</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">TypeError</span><span class="p">(</span><span class="s2">"Classes must define record_id"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="fm">__new__</span><span class="p">(</span><span class="n">mcls</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">bases</span><span class="p">,</span> <span class="n">namespace</span><span class="p">)</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">BaseRecord</span><span class="p">(</span><span class="n">metaclass</span><span class="o">=</span><span class="n">RequiredFieldMeta</span><span class="p">):</span>
+    <span class="k">pass</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">UserRecord</span><span class="p">(</span><span class="n">BaseRecord</span><span class="p">):</span>
+    <span class="n">record_id</span> <span class="o">=</span> <span class="s2">"user"</span>
+
+
+<span class="nb">print</span><span class="p">(</span><span class="n">UserRecord</span><span class="o">.</span><span class="n">record_id</span><span class="p">)</span>  <span class="c1"># user</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>RequiredFieldMeta</code> inherits from <code>type</code>, the usual metaclass.</li>
+<li>Its <code>__new__</code> receives the metaclass, class name, base classes, and the prepared class namespace.</li>
+<li>The validation is skipped for the base class itself.</li>
+<li>A concrete subclass must define <code>record_id</code> directly in its class body.</li>
+<li>If the requirement is not met, raising <code>TypeError</code> stops class creation.</li>
+<li>Otherwise <code>super().__new__</code> creates the class object.</li>
+<li><code>UserRecord</code> meets the requirement and is created successfully.</li>
+</ol>
+<p>A metaclass can make frameworks expressive, but it also adds complexity and can conflict with other metaclasses. Prefer a class decorator or <code>__init_subclass__</code> when they solve the problem.</p>
+<hr/>
+<h1 class="section-anchor" id="appendices">Appendices</h1>
+<h2 class="section-anchor" id="common-built-ins-and-standard-library-tools">Common Built-ins and Standard-Library Tools</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>type(obj)</code></td>
+<td>Get an object's exact type.</td>
+<td><code>type(user)</code></td>
+</tr>
+<tr>
+<td><code>isinstance(obj, Class)</code></td>
+<td>Check whether an object is an instance of a class or subclass.</td>
+<td><code>isinstance(user, User)</code></td>
+</tr>
+<tr>
+<td><code>issubclass(A, B)</code></td>
+<td>Check whether class <code>A</code> derives from <code>B</code> or is registered as its virtual subclass.</td>
+<td><code>issubclass(Admin, User)</code></td>
+</tr>
+<tr>
+<td><code>super()</code></td>
+<td>Continue lookup in the MRO.</td>
+<td><code>super().__init__()</code></td>
+</tr>
+<tr>
+<td><code>getattr(obj, name[, default])</code></td>
+<td>Read an attribute by name.</td>
+<td><code>getattr(user, "name", "Unknown")</code></td>
+</tr>
+<tr>
+<td><code>setattr(obj, name, value)</code></td>
+<td>Assign an attribute by name.</td>
+<td><code>setattr(user, "active", True)</code></td>
+</tr>
+<tr>
+<td><code>hasattr(obj, name)</code></td>
+<td>Check for an attribute.</td>
+<td><code>hasattr(user, "name")</code></td>
+</tr>
+<tr>
+<td><code>vars(obj)</code></td>
+<td>Return the object's <code>__dict__</code>, when available.</td>
+<td><code>vars(user)</code></td>
+</tr>
+<tr>
+<td><code>dir(obj)</code></td>
+<td>List names available on an object.</td>
+<td><code>dir(user)</code></td>
+</tr>
+<tr>
+<td><code>callable(obj)</code></td>
+<td>Check whether an object can be called.</td>
+<td><code>callable(user)</code></td>
+</tr>
+<tr>
+<td><code>id(obj)</code></td>
+<td>Get an identity value for the object's lifetime.</td>
+<td><code>id(user)</code></td>
+</tr>
+<tr>
+<td><code>repr(obj)</code>, <code>str(obj)</code></td>
+<td>Get representations.</td>
+<td><code>repr(user)</code></td>
+</tr>
+<tr>
+<td><code>len(obj)</code>, <code>iter(obj)</code>, <code>next(it)</code></td>
+<td>Work with collection and iterator protocols.</td>
+<td><code>len(playlist)</code></td>
+</tr>
+</tbody>
+</table>
+<p>Common modules:</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Useful types / decorators</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>abc</code></td>
+<td><code>ABC</code>, <code>abstractmethod</code></td>
+<td>Abstract base classes and virtual subclass registration.</td>
+</tr>
+<tr>
+<td><code>typing</code></td>
+<td><code>Protocol</code>, <code>TypedDict</code>, type aliases</td>
+<td>Type annotations and structural interfaces for static checking.</td>
+</tr>
+<tr>
+<td><code>dataclasses</code></td>
+<td><code>dataclass</code>, <code>field</code>, <code>asdict</code>, <code>replace</code></td>
+<td>Data-holding classes with generated boilerplate.</td>
+</tr>
+<tr>
+<td><code>functools</code></td>
+<td><code>total_ordering</code>, <code>cached_property</code>, <code>singledispatchmethod</code></td>
+<td>Reusable decorators and dispatch helpers.</td>
+</tr>
+<tr>
+<td><code>contextlib</code></td>
+<td><code>contextmanager</code>, <code>ExitStack</code>, <code>suppress</code></td>
+<td>Building and combining context managers.</td>
+</tr>
+<tr>
+<td><code>collections.abc</code></td>
+<td><code>Iterable</code>, <code>Iterator</code>, <code>Sequence</code>, <code>Mapping</code></td>
+<td>Standard abstract interfaces for collection behavior.</td>
+</tr>
+<tr>
+<td><code>enum</code></td>
+<td><code>Enum</code>, <code>IntEnum</code>, <code>StrEnum</code></td>
+<td>Represent a fixed set of named values.</td>
+</tr>
+</tbody>
+</table>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain when composition is preferable to inheritance and how polymorphism reduces conditional logic.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Refactor a class that has unrelated responsibilities into collaborating objects with injected dependencies.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="11-Iterators-Generators.html">11 — Iterators, Iterables, and Generators</a></div><div class="chapter-card next"><small>Next guide →</small><a href="13-Dunder-Methods.html">13 — Python Dunder Methods and Data Model</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

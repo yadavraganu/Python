@@ -1,0 +1,2300 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Python Modules and Packages — Beginner to Advanced — Python Core technical guide." name="description"/><title>Python Modules and Packages — Beginner to Advanced | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Modules and functional programming</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Modules and functional programming</div><h1>Python Modules and Packages — Beginner to Advanced</h1><div class="hero-meta"><span class="pill">CHAPTER 08</span><span class="pill">MODULES AND FUNCTIONAL PROGRAMMING</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#part-i--understand-the-building-blocks">Part I — Understand the Building Blocks</a><a href="#part-ii--learn-import-syntax">Part II — Learn Import Syntax</a><a href="#part-iii--public-apis-and-package-structure">Part III — Public APIs and Package Structure</a><a href="#part-iv--absolute-and-relative-imports">Part IV — Absolute and Relative Imports</a><a href="#part-v--how-python-finds-and-loads-modules">Part V — How Python Finds and Loads Modules</a><a href="#part-vi--import-errors-and-troubleshooting">Part VI — Import Errors and Troubleshooting</a><a href="#part-vii--build-an-installable-python-package">Part VII — Build an Installable Python Package</a><a href="#part-viii--virtual-environments-install-test-and-build">Part VIII — Virtual Environments, Install, Test, and Build</a><a href="#part-ix--dependencies-and-publishing">Part IX — Dependencies and Publishing</a><a href="#part-x--advanced-package-features">Part X — Advanced Package Features</a><a href="#part-xi--import-style-and-engineering-practices">Part XI — Import Style and Engineering Practices</a><a href="#part-xii--practice-and-quick-reference">Part XII — Practice and Quick Reference</a><a href="#final-notes-and-common-gotchas">Final Notes and Common Gotchas</a><a href="#1-why-modules-and-packages-exist">1. Why Modules and Packages Exist</a><a href="#2-what-is-a-module">2. What Is a Module?</a><a href="#3-what-is-a-package">3. What Is a Package?</a><a href="#4-module-names-file-names-and-import-names">4. Module Names, File Names, and Import Names</a><a href="#5-the-main-import-forms">5. The Main Import Forms</a><a href="#6-what-exactly-gets-bound-by-each-import">6. What Exactly Gets Bound by Each Import?</a><a href="#7-what-is-__all__">7. What Is `__all__`?</a><a href="#8-the-role-of-__init__py">8. The Role of `__init__.py`</a><a href="#9-naming-and-organizing-a-public-api">9. Naming and Organizing a Public API</a><a href="#10-absolute-imports">10. Absolute Imports</a><a href="#11-relative-imports">11. Relative Imports</a><a href="#12-the-relative-import-execution-trap">12. The Relative-Import Execution Trap</a><a href="#13-sysmodules-the-module-cache">13. `sys.modules`: The Module Cache</a><a href="#14-inspecting-modules-dir-hasattr-and-__file__">14. Inspecting Modules: `dir()`, `hasattr()`, and `__file__`</a><a href="#15-checking-whether-an-optional-dependency-is-available">15. Checking Whether an Optional Dependency Is Available</a><a href="#16-syspath-where-python-searches">16. `sys.path`: Where Python Searches</a><a href="#17-__name__--__main__-and-__main__py">17. `__name__ == "__main__"` and `__main__.py`</a><a href="#18-how-the-import-system-works-internally">18. How the Import System Works Internally</a><a href="#19-bytecode-cache-__pycache__-and-pyc">19. Bytecode Cache: `__pycache__` and `.pyc`</a><a href="#20-reloading-a-module-with-importlibreload">20. Reloading a Module with `importlib.reload()`</a><a href="#21-circular-imports">21. Circular Imports</a><a href="#22-module-shadowing-and-naming-conflicts">22. Module Shadowing and Naming Conflicts</a><a href="#23-common-import-exceptions">23. Common Import Exceptions</a><a href="#24-import-package-vs-distribution-package">24. Import Package vs. Distribution Package</a><a href="#25-why-use-pyprojecttoml">25. Why Use `pyproject.toml`?</a><a href="#26-a-complete-example-project">26. A Complete Example Project</a><a href="#27-configure-pyprojecttoml">27. Configure `pyproject.toml`</a><a href="#28-create-a-virtual-environment">28. Create a Virtual Environment</a><a href="#29-install-the-project-in-editable-mode">29. Install the Project in Editable Mode</a><a href="#30-build-source-and-wheel-distributions">30. Build Source and Wheel Distributions</a><a href="#31-inspect-the-built-artifacts">31. Inspect the Built Artifacts</a><a href="#32-include-and-read-package-data-correctly">32. Include and Read Package Data Correctly</a><a href="#33-test-the-wheel-in-a-clean-environment">33. Test the Wheel in a Clean Environment</a><a href="#34-source-distribution-vs-wheel">34. Source Distribution vs. Wheel</a><a href="#35-declare-dependencies">35. Declare Dependencies</a><a href="#36-distribution-metadata-vs-import-metadata">36. Distribution Metadata vs. Import Metadata</a><a href="#37-publish-to-testpypi-first">37. Publish to TestPyPI First</a><a href="#38-publish-to-pypi">38. Publish to PyPI</a><a href="#39-versioning-and-releasing-updates">39. Versioning and Releasing Updates</a><a href="#40-namespace-packages">40. Namespace Packages</a><a href="#41-dynamic-imports-with-importlibimport_module">41. Dynamic Imports with `importlib.import_module()`</a><a href="#42-lazy-imports-with-package-level-__getattr__">42. Lazy Imports with Package-Level `__getattr__`</a><a href="#43-discovering-plugins-with-entry-points">43. Discovering Plugins with Entry Points</a><a href="#44-typing-information-in-distributions">44. Typing Information in Distributions</a><a href="#45-measuring-import-time">45. Measuring Import Time</a><a href="#46-pep-8-import-ordering">46. PEP 8 Import Ordering</a><a href="#47-common-project-files">47. Common Project Files</a><a href="#48-common-packaging-and-importing-pitfalls">48. Common Packaging and Importing Pitfalls</a><a href="#49-useful-commands-cheat-sheet">49. Useful Commands Cheat Sheet</a><a href="#50-practice-exercises">50. Practice Exercises</a><a href="#51-commonly-used-standard-library-modules-and-apis">51. Commonly Used Standard-Library Modules and APIs</a><a href="#52-quick-reference">52. Quick Reference</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><blockquote>
+<p><strong>Audience:</strong> A learner starting from the basics and progressing to building, testing, and publishing reusable Python packages.<br/>
+<strong>Baseline:</strong> modern Python for the examples unless a section states otherwise.<br/>
+<strong>Scope:</strong> Python modules, imports, packages, import resolution, project structure, packaging, and distribution.</p>
+</blockquote>
+<hr/>
+<h1 class="section-anchor" id="part-i--understand-the-building-blocks">Part I — Understand the Building Blocks</h1>
+<h2 class="section-anchor" id="1-why-modules-and-packages-exist">1. Why Modules and Packages Exist</h2>
+<p>Imagine writing an entire application in one file. As the application grows, that file becomes difficult to read, test, debug, and reuse. Functions and classes also become harder to locate, and unrelated code can accidentally use the same variable or function name.</p>
+<p>Python solves this by letting you split code into <strong>modules</strong> and organize modules into <strong>packages</strong>.</p>
+<p>A useful mental model is:</p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Meaning</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Module</td>
+<td>One importable unit of Python code</td>
+<td><code>billing.py</code></td>
+</tr>
+<tr>
+<td>Package</td>
+<td>A way to organize related modules under a package name</td>
+<td><code>shop/</code></td>
+</tr>
+<tr>
+<td>Subpackage</td>
+<td>A package nested inside another package</td>
+<td><code>shop/delivery/</code></td>
+</tr>
+<tr>
+<td>Distribution package</td>
+<td>The installable artifact users install with a tool such as <code>pip</code></td>
+<td><code>sample-shop-utils</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Important distinction:</strong> the word <em>package</em> is used in two ways in Python discussions. A Python package is an importable namespace that contains modules. A <em>distribution package</em> is what is built and installed. Their names do not have to match: <code>pip install pillow</code> provides the import name <code>PIL</code>.</p>
+<h2 class="section-anchor" id="2-what-is-a-module">2. What Is a Module?</h2>
+<p>A module is an importable unit of Python code. The most common kind is a <code>.py</code> file, but modules can also be built into the interpreter, implemented as extension modules, or provided by custom import loaders.</p>
+<p>For now, think of a module as a Python file that groups related code.</p>
+<h3 class="section-anchor" id="21-create-a-module">2.1 Create a module</h3>
+<p>Project layout:</p>
+<pre><code class="language-text">project/
+├── calculator.py
+└── main.py
+</code></pre>
+<p><code>calculator.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># calculator.py</span>
+
+<span class="n">TAX_RATE</span> <span class="o">=</span> <span class="mf">0.18</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">add</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">a</span> <span class="o">+</span> <span class="n">b</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_tax</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="n">TAX_RATE</span>
+</code></pre>
+<p><code>main.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># main.py</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">calculator</span>
+
+<span class="n">subtotal</span> <span class="o">=</span> <span class="n">calculator</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">50</span><span class="p">)</span>
+<span class="n">tax</span> <span class="o">=</span> <span class="n">calculator</span><span class="o">.</span><span class="n">calculate_tax</span><span class="p">(</span><span class="n">subtotal</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">subtotal</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">tax</span><span class="p">)</span>
+</code></pre>
+<p><strong>Line-by-line explanation</strong></p>
+<ol>
+<li><code>import calculator</code> tells Python to find and load the module named <code>calculator</code>.</li>
+<li><code>calculator.add(...)</code> calls the <code>add</code> function that belongs to that module.</li>
+<li><code>calculator.calculate_tax(...)</code> accesses another name in the same module.</li>
+<li>The <code>calculator.</code> prefix makes the origin of each function clear and reduces the risk of name collisions.</li>
+</ol>
+<p>Run it from the <code>project/</code> directory:</p>
+<pre><code class="language-bash">python<span class="w"> </span>main.py
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">150
+27.0
+</code></pre>
+<p><strong>Why create a module?</strong> The calculation logic can now be reused by another file without copying the functions.</p>
+<h2 class="section-anchor" id="3-what-is-a-package">3. What Is a Package?</h2>
+<p>A package organizes related modules under a common name. A regular package usually has an <code>__init__.py</code> file.</p>
+<p>Example:</p>
+<pre><code class="language-text">project/
+├── main.py
+└── shop/
+    ├── __init__.py
+    ├── billing.py
+    └── inventory.py
+</code></pre>
+<p><code>shop/billing.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># shop/billing.py</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_invoice</span><span class="p">(</span><span class="n">order_id</span><span class="p">):</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Invoice created for order </span><span class="si">{</span><span class="n">order_id</span><span class="si">}</span><span class="s2">"</span>
+</code></pre>
+<p><code>shop/inventory.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># shop/inventory.py</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_item_count</span><span class="p">():</span>
+    <span class="k">return</span> <span class="mi">25</span>
+</code></pre>
+<p><code>main.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># main.py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.inventory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_item_count</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-1001"</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">get_item_count</span><span class="p">())</span>
+</code></pre>
+<p><strong>Line-by-line explanation</strong></p>
+<ol>
+<li><code>shop</code> is the package name because it is the directory containing the package.</li>
+<li><code>billing</code> and <code>inventory</code> are modules inside the <code>shop</code> package.</li>
+<li><code>from shop.billing import create_invoice</code> loads the <code>shop.billing</code> module and binds its <code>create_invoice</code> name in the current file.</li>
+<li>The second import does the same for <code>get_item_count</code>.</li>
+<li>The caller can use those functions directly without writing the full module path each time.</li>
+</ol>
+<p>Expected output:</p>
+<pre><code class="language-text">Invoice created for order ORD-1001
+25
+</code></pre>
+<h3 class="section-anchor" id="31-what-does-__init__py-do">3.1 What does <code>__init__.py</code> do?</h3>
+<p>For a <strong>regular package</strong>, <code>__init__.py</code> marks the directory as a package and runs when that package is imported for the first time in the current interpreter process.</p>
+<p>It may be empty:</p>
+<pre><code class="language-python"><span class="c1"># shop/__init__.py</span>
+<span class="c1"># This file can be empty.</span>
+</code></pre>
+<p>It can also expose a convenient public API. That pattern is explained in Section 9.</p>
+<p><strong>Do not confuse these statements:</strong></p>
+<ul>
+<li>A regular package normally contains <code>__init__.py</code>.</li>
+<li>A namespace package can exist without <code>__init__.py</code>; see Section 40.</li>
+<li>A directory containing <code>.py</code> files is not automatically importable from every working directory. Its parent directory must be discoverable by Python's import system.</li>
+</ul>
+<h2 class="section-anchor" id="4-module-names-file-names-and-import-names">4. Module Names, File Names, and Import Names</h2>
+<p>The file name usually supplies the final part of a module's import name:</p>
+<table>
+<thead>
+<tr>
+<th>File</th>
+<th>Typical import name</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>calculator.py</code></td>
+<td><code>calculator</code></td>
+</tr>
+<tr>
+<td><code>shop/billing.py</code></td>
+<td><code>shop.billing</code></td>
+</tr>
+<tr>
+<td><code>shop/delivery/tracking.py</code></td>
+<td><code>shop.delivery.tracking</code></td>
+</tr>
+</tbody>
+</table>
+<p>The dot represents a package boundary. It is not a filesystem separator in Python import syntax.</p>
+<p>A normal import name must be a valid Python identifier at each dotted component. Avoid file names that conflict with standard-library or third-party module names, such as <code>json.py</code>, <code>random.py</code>, <code>typing.py</code>, or <code>requests.py</code>.</p>
+<hr/>
+<h1 class="section-anchor" id="part-ii--learn-import-syntax">Part II — Learn Import Syntax</h1>
+<h2 class="section-anchor" id="5-the-main-import-forms">5. The Main Import Forms</h2>
+<p>Python has several import forms. They all load modules, but they bind different names in the current namespace.</p>
+<h3 class="section-anchor" id="51-import-module">5.1 <code>import module</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>import math</code> loads the <code>math</code> module if it has not already been loaded.</li>
+<li>It binds the name <code>math</code> in the current namespace.</li>
+<li><code>math.sqrt(25)</code> looks up <code>sqrt</code> inside the module and calls it.</li>
+</ol>
+<p>Expected output:</p>
+<pre><code class="language-text">5.0
+</code></pre>
+<p>This is often the clearest style because the module that provides the function is visible at the call site.</p>
+<h3 class="section-anchor" id="52-from-module-import-name">5.2 <code>from module import name</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">sqrt</span>
+
+<span class="n">result</span> <span class="o">=</span> <span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li>Python imports <code>math</code>.</li>
+<li>It obtains the <code>sqrt</code> attribute from that module.</li>
+<li>It binds the name <code>sqrt</code> directly in the current namespace.</li>
+<li>You call <code>sqrt(...)</code> without the <code>math.</code> prefix.</li>
+</ol>
+<p>Use this when the imported name is clear and does not create ambiguity.</p>
+<p><strong>Important:</strong> <code>from module import name</code> binds the object that the module exposes at that time. It does not create a live alias that automatically follows later reassignment of <code>module.name</code>.</p>
+<h3 class="section-anchor" id="53-import-a-submodule">5.3 Import a submodule</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">shop.billing</span>
+
+<span class="n">message</span> <span class="o">=</span> <span class="n">shop</span><span class="o">.</span><span class="n">billing</span><span class="o">.</span><span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-20"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">message</span><span class="p">)</span>
+</code></pre>
+<p>With the statement <code>import shop.billing</code>, Python binds the top-level name <code>shop</code> in the current namespace. The submodule is reachable as <code>shop.billing</code>.</p>
+<p>You can bind the submodule to a shorter local name with an alias:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">shop.billing</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">billing</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">billing</span><span class="o">.</span><span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-20"</span><span class="p">))</span>
+</code></pre>
+<p>Here, <code>billing</code> refers to the <code>shop.billing</code> module.</p>
+<h3 class="section-anchor" id="54-from-package-import-submodule">5.4 <code>from package import submodule</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">shop</span><span class="w"> </span><span class="kn">import</span> <span class="n">billing</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">billing</span><span class="o">.</span><span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-20"</span><span class="p">))</span>
+</code></pre>
+<p>This form can import a submodule even when <code>billing</code> was not already defined as an attribute in <code>shop</code>. Python checks the package for the attribute and, when appropriate, tries to import the submodule.</p>
+<h3 class="section-anchor" id="55-aliases-with-as">5.5 Aliases with <code>as</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">statistics</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">stats</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span> <span class="k">as</span> <span class="n">FilePath</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">mean</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">FilePath</span><span class="p">(</span><span class="s2">"reports"</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"summary.txt"</span><span class="p">)</span>
+</code></pre>
+<p>An alias changes only the local name used by this file. It does not rename the installed module or package.</p>
+<p>Common standard-library aliases include <code>import numpy as np</code> and <code>import pandas as pd</code> in projects that use those third-party libraries. Use conventional aliases consistently rather than inventing many abbreviations.</p>
+<h3 class="section-anchor" id="56-wildcard-imports-from-module-import">5.6 Wildcard imports: <code>from module import *</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span>
+</code></pre>
+<p>This imports names into the current namespace. It can make it unclear where a name came from, and it can overwrite an existing name.</p>
+<p><strong>Recommendation:</strong> avoid wildcard imports in normal application code. Prefer explicit imports:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">pi</span><span class="p">,</span> <span class="n">sqrt</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">25</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pi</span><span class="p">)</span>
+</code></pre>
+<p>Wildcard imports are occasionally useful in interactive sessions, but they are rarely a good choice in maintainable modules.</p>
+<h2 class="section-anchor" id="6-what-exactly-gets-bound-by-each-import">6. What Exactly Gets Bound by Each Import?</h2>
+<p>This distinction is important when reading larger projects or debugging imports.</p>
+<table>
+<thead>
+<tr>
+<th>Statement</th>
+<th>Name(s) bound in the current file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>import math</code></td>
+<td><code>math</code></td>
+</tr>
+<tr>
+<td><code>import shop.billing</code></td>
+<td><code>shop</code></td>
+</tr>
+<tr>
+<td><code>import shop.billing as billing</code></td>
+<td><code>billing</code></td>
+</tr>
+<tr>
+<td><code>from shop import billing</code></td>
+<td><code>billing</code></td>
+</tr>
+<tr>
+<td><code>from shop.billing import create_invoice</code></td>
+<td><code>create_invoice</code></td>
+</tr>
+</tbody>
+</table>
+<p>The imported module object is stored in <code>sys.modules</code>; the statement also determines which reference is placed in the current namespace.</p>
+<h3 class="section-anchor" id="61-why-from--import--can-become-stale-after-reload">6.1 Why <code>from ... import ...</code> can become stale after reload</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">calculator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">calculator</span><span class="w"> </span><span class="kn">import</span> <span class="n">add</span>
+
+<span class="n">old_add</span> <span class="o">=</span> <span class="n">add</span>
+
+<span class="n">importlib</span><span class="o">.</span><span class="n">reload</span><span class="p">(</span><span class="n">calculator</span><span class="p">)</span>
+
+<span class="c1"># calculator.add refers to the function now present in the reloaded module.</span>
+<span class="c1"># The local name `add` still refers to the previously imported function.</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">add</span> <span class="ow">is</span> <span class="n">calculator</span><span class="o">.</span><span class="n">add</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">old_add</span> <span class="ow">is</span> <span class="n">add</span><span class="p">)</span>
+</code></pre>
+<p>Expected output in this simple example:</p>
+<pre><code class="language-text">False
+True
+</code></pre>
+<p><code>reload()</code> re-executes code in the module's existing module object. It does not update references that other modules previously copied with <code>from calculator import add</code>. For live development, prefer accessing functions through the module (<code>calculator.add</code>) when reload behavior matters. Reloading has additional caveats; see Section 13.</p>
+<hr/>
+<h1 class="section-anchor" id="part-iii--public-apis-and-package-structure">Part III — Public APIs and Package Structure</h1>
+<h2 class="section-anchor" id="7-what-is-__all__">7. What Is <code>__all__</code>?</h2>
+<p><code>__all__</code> is a module-level list of names that should be imported by <code>from module import *</code>.</p>
+<p>Example <code>billing.py</code>:</p>
+<pre><code class="language-python"><span class="c1"># billing.py</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"create_invoice"</span><span class="p">,</span> <span class="s2">"calculate_tax"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_invoice</span><span class="p">():</span>
+    <span class="k">return</span> <span class="s2">"Invoice created"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_tax</span><span class="p">(</span><span class="n">amount</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="mf">0.18</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_internal_helper</span><span class="p">():</span>
+    <span class="k">return</span> <span class="s2">"Internal implementation detail"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">debug_state</span><span class="p">():</span>
+    <span class="k">return</span> <span class="s2">"Debug information"</span>
+</code></pre>
+<p>Caller:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">billing</span><span class="w"> </span><span class="kn">import</span> <span class="o">*</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">calculate_tax</span><span class="p">(</span><span class="mi">100</span><span class="p">))</span>
+</code></pre>
+<p>Only <code>create_invoice</code> and <code>calculate_tax</code> are imported by the wildcard statement because they are listed in <code>__all__</code>.</p>
+<p><strong>Important distinctions:</strong></p>
+<ul>
+<li><code>__all__</code> affects wildcard imports only.</li>
+<li>It does not prevent an explicit import such as <code>from billing import debug_state</code>.</li>
+<li>If <code>__all__</code> is absent, wildcard import normally excludes names beginning with <code>_</code>.</li>
+<li><code>__all__</code> is not an access-control or security mechanism.</li>
+</ul>
+<h2 class="section-anchor" id="8-the-role-of-__init__py">8. The Role of <code>__init__.py</code></h2>
+<p>A package's <code>__init__.py</code> runs when the package is imported. It can expose a clean public API so callers do not need to know the internal file layout.</p>
+<p>Example layout:</p>
+<pre><code class="language-text">shop/
+├── __init__.py
+├── billing.py
+└── inventory.py
+</code></pre>
+<p><code>shop/__init__.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span><span class="p">,</span> <span class="n">calculate_tax</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.inventory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_item_count</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"create_invoice"</span><span class="p">,</span>
+    <span class="s2">"calculate_tax"</span><span class="p">,</span>
+    <span class="s2">"get_item_count"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>from .billing ...</code> uses a relative import to import names from the sibling <code>billing.py</code> module.</li>
+<li><code>from .inventory ...</code> imports the public inventory function.</li>
+<li><code>__all__</code> identifies the package-level names intended for wildcard import.</li>
+<li><code>__version__</code> is an ordinary module-level variable. The name is a convention, not a Python keyword.</li>
+</ol>
+<p>Callers can now write:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">shop</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">())</span>
+</code></pre>
+<p>instead of importing from the implementation module directly.</p>
+<h3 class="section-anchor" id="81-keep-package-initialization-lightweight">8.1 Keep package initialization lightweight</h3>
+<p>When a caller imports <code>shop.billing</code>, Python initializes the parent package first. That means <code>shop/__init__.py</code> runs before <code>shop/billing.py</code>.</p>
+<p>Avoid putting these in <code>__init__.py</code> unless genuinely necessary:</p>
+<ul>
+<li>Network calls or database connections.</li>
+<li>Expensive computations.</li>
+<li>Large optional dependencies imported only for a rarely used feature.</li>
+<li>Application startup logic or long-running work.</li>
+</ul>
+<p>Re-exporting a small set of stable public names is useful. Importing every submodule eagerly can make imports slower and can create circular dependencies.</p>
+<h2 class="section-anchor" id="9-naming-and-organizing-a-public-api">9. Naming and Organizing a Public API</h2>
+<p>A good package separates its <strong>public API</strong> from its internal implementation.</p>
+<p>Example:</p>
+<pre><code class="language-text">shop/
+├── __init__.py
+├── billing.py
+├── inventory.py
+└── _internal/
+    ├── __init__.py
+    └── tax_rules.py
+</code></pre>
+<p>Conventions:</p>
+<ul>
+<li>Names without a leading underscore are normally public unless documentation says otherwise.</li>
+<li>A leading underscore (<code>_internal_helper</code>, <code>_internal/</code>) signals that a name is internal by convention.</li>
+<li>A leading underscore does not make a name inaccessible.</li>
+<li>Double-leading-underscore name mangling is primarily a class feature; it is not a module privacy mechanism.</li>
+</ul>
+<p>Avoid exposing every implementation detail from <code>__init__.py</code>. Export only the functions, classes, and constants callers should rely on.</p>
+<hr/>
+<h1 class="section-anchor" id="part-iv--absolute-and-relative-imports">Part IV — Absolute and Relative Imports</h1>
+<h2 class="section-anchor" id="10-absolute-imports">10. Absolute Imports</h2>
+<p>An absolute import starts from a top-level importable name.</p>
+<p>Given:</p>
+<pre><code class="language-text">project/
+├── main.py
+└── shop/
+    ├── __init__.py
+    ├── billing.py
+    └── inventory.py
+</code></pre>
+<p>Inside <code>shop/billing.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">shop.inventory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_item_count</span>
+</code></pre>
+<p>The path begins at the top-level package <code>shop</code>. Python must be able to find the directory containing <code>shop</code> through the import system, commonly via the project root or an installed distribution.</p>
+<p><strong>Benefits:</strong></p>
+<ul>
+<li>Makes the origin of the import explicit.</li>
+<li>Is easy to search and understand in a large codebase.</li>
+<li>Avoids ambiguity when many packages contain files with the same name.</li>
+</ul>
+<h2 class="section-anchor" id="11-relative-imports">11. Relative Imports</h2>
+<p>A relative import starts from the current module's package.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.inventory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_item_count</span>
+</code></pre>
+<p>This means: import <code>inventory</code> from the same package as the current module.</p>
+<p>The dots indicate package levels:</p>
+<table>
+<thead>
+<tr>
+<th>Syntax</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>from . import billing</code></td>
+<td>Import <code>billing</code> from the current package</td>
+</tr>
+<tr>
+<td><code>from .inventory import get_item_count</code></td>
+<td>Import from a sibling module in the current package</td>
+</tr>
+<tr>
+<td><code>from ..shared import format_price</code></td>
+<td>Go to the parent package, then import <code>shared</code></td>
+</tr>
+<tr>
+<td><code>from ...common import helper</code></td>
+<td>Go up two package levels, then import <code>common</code></td>
+</tr>
+</tbody>
+</table>
+<p>Relative import syntax must use <code>from ... import ...</code>. <code>import .inventory</code> is invalid syntax.</p>
+<p>A relative import cannot go above the top-level package.</p>
+<h3 class="section-anchor" id="111-example-in-a-nested-package">11.1 Example in a nested package</h3>
+<pre><code class="language-text">shop/
+├── __init__.py
+├── billing.py
+└── delivery/
+    ├── __init__.py
+    └── tracking.py
+</code></pre>
+<p>Inside <code>shop/delivery/tracking.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">..billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">get_tracking_message</span><span class="p">(</span><span class="n">order_id</span><span class="p">):</span>
+    <span class="n">invoice_message</span> <span class="o">=</span> <span class="n">create_invoice</span><span class="p">(</span><span class="n">order_id</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"Tracking started. </span><span class="si">{</span><span class="n">invoice_message</span><span class="si">}</span><span class="s2">"</span>
+</code></pre>
+<p>Explanation:</p>
+<ol>
+<li><code>tracking.py</code> belongs to the <code>shop.delivery</code> package.</li>
+<li>One dot would refer to <code>shop.delivery</code>.</li>
+<li>Two dots (<code>..</code>) move to the parent package, <code>shop</code>.</li>
+<li>Python then imports <code>create_invoice</code> from <code>shop.billing</code>.</li>
+</ol>
+<h2 class="section-anchor" id="12-the-relative-import-execution-trap">12. The Relative-Import Execution Trap</h2>
+<p>A module that contains a relative import generally needs to be executed with package context.</p>
+<p>Suppose <code>shop/billing.py</code> contains:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.inventory</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_item_count</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">print_stock</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">get_item_count</span><span class="p">())</span>
+</code></pre>
+<p>Running it directly by file path:</p>
+<pre><code class="language-bash">python<span class="w"> </span>shop/billing.py
+</code></pre>
+<p>usually fails with an error similar to:</p>
+<pre><code class="language-text">ImportError: attempted relative import with no known parent package
+</code></pre>
+<p>Why? Python is executing the file as a standalone script, not as <code>shop.billing</code> within the <code>shop</code> package.</p>
+<p>Run it as a module from the directory above <code>shop</code>:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>shop.billing
+</code></pre>
+<p>This gives the module package context so its relative import can be resolved.</p>
+<p><strong>Important:</strong> when a module is run with <code>python -m shop.billing</code>, its code executes with <code>__name__ == "__main__"</code>, even though its <code>__spec__.name</code> identifies it as <code>shop.billing</code>. If the same module is later imported as <code>shop.billing</code>, it can be executed a second time under a second module name. For an application entry point, prefer a package-level <code>__main__.py</code> (Section 17) or a console script declared in the project metadata (Section 27).</p>
+<h3 class="section-anchor" id="121-absolute-or-relative--which-should-you-use">12.1 Absolute or relative — which should you use?</h3>
+<p>Both are valid. A practical rule is:</p>
+<ul>
+<li>Use absolute imports when they make the package path clearer.</li>
+<li>Use explicit relative imports for closely related modules inside a package when they improve readability.</li>
+<li>Avoid implicit relative imports. Python 3 does not support the old Python 2 behavior where a bare import could silently mean a sibling module.</li>
+<li>Follow the conventions already used consistently by the project.</li>
+</ul>
+<p>PEP 8 recommends absolute imports but also recognizes explicit relative imports as an acceptable alternative.</p>
+<hr/>
+<h1 class="section-anchor" id="part-v--how-python-finds-and-loads-modules">Part V — How Python Finds and Loads Modules</h1>
+<h2 class="section-anchor" id="13-sysmodules-the-module-cache">13. <code>sys.modules</code>: The Module Cache</h2>
+<p>Python keeps track of modules it has loaded in a dictionary named <code>sys.modules</code>.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"math"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="s2">"math"</span><span class="p">]</span> <span class="ow">is</span> <span class="n">math</span><span class="p">)</span>
+</code></pre>
+<p>Expected output:</p>
+<pre><code class="language-text">True
+True
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>import sys</code> loads the module that exposes interpreter-level information.</li>
+<li><code>import math</code> loads (or reuses) the math module.</li>
+<li><code>"math" in sys.modules</code> checks whether the import name has an entry in the cache.</li>
+<li><code>sys.modules["math"]</code> retrieves the module object associated with that name.</li>
+<li><code>is</code> checks object identity, not value equality.</li>
+</ol>
+<h3 class="section-anchor" id="131-why-caching-matters">13.1 Why caching matters</h3>
+<p>On a normal successful import, Python does not execute the same module code again for every later import under the same module name. It reuses the module object in <code>sys.modules</code>.</p>
+<p>A simplified model is:</p>
+<ol>
+<li>Check <code>sys.modules</code> for the requested module name.</li>
+<li>If it is already loaded, reuse that module object.</li>
+<li>Otherwise, ask the import system to find a module specification and a loader.</li>
+<li>Create the module object and place it in <code>sys.modules</code> before executing its code.</li>
+<li>The loader executes the module code.</li>
+<li>The import statement binds names in the importing module.</li>
+</ol>
+<p>The insertion before execution is important for circular imports: another module can find a partially initialized module while it is still being executed.</p>
+<p><strong>Precision:</strong> caching is by import name, not by source-file path. The same file imported under two different names can be executed twice and produce two different module objects. See Section 16.</p>
+<h2 class="section-anchor" id="14-inspecting-modules-dir-hasattr-and-__file__">14. Inspecting Modules: <code>dir()</code>, <code>hasattr()</code>, and <code>__file__</code></h2>
+<h3 class="section-anchor" id="141-dirmodule">14.1 <code>dir(module)</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">names</span> <span class="o">=</span> <span class="nb">dir</span><span class="p">(</span><span class="n">math</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"sqrt"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"factorial"</span> <span class="ow">in</span> <span class="n">names</span><span class="p">)</span>
+</code></pre>
+<p><code>dir()</code> returns a useful list of names visible on the object. It is helpful for exploration, but it is not a guarantee that a name is a stable public API.</p>
+<h3 class="section-anchor" id="142-hasattrmodule-name">14.2 <code>hasattr(module, name)</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">math</span><span class="p">,</span> <span class="s2">"factorial"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">math</span><span class="o">.</span><span class="n">factorial</span><span class="p">(</span><span class="mi">5</span><span class="p">))</span>
+</code></pre>
+<p><code>hasattr()</code> is the more direct check when the question is simply whether an attribute can be accessed.</p>
+<p><strong>Caveat:</strong> attribute access can execute code. For modules with a custom <code>__getattr__</code>, <code>hasattr()</code> can trigger lazy loading or other behavior.</p>
+<h3 class="section-anchor" id="143-__file__">14.3 <code>__file__</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span>
+</code></pre>
+<p>For many file-backed modules, <code>__file__</code> shows the path from which the module was loaded. Not all modules have a meaningful <code>__file__</code>; built-in modules and some namespace packages do not.</p>
+<p>Use it when debugging accidental module shadowing (Section 18).</p>
+<h2 class="section-anchor" id="15-checking-whether-an-optional-dependency-is-available">15. Checking Whether an Optional Dependency Is Available</h2>
+<p>The usual approach is to attempt the import and handle failure:</p>
+<pre><code class="language-python"><span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="k">except</span> <span class="ne">ImportError</span><span class="p">:</span>
+    <span class="n">np</span> <span class="o">=</span> <span class="kc">None</span>
+
+<span class="k">if</span> <span class="n">np</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"NumPy is not installed; using the fallback implementation."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]))</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>try</code> starts an operation that may fail.</li>
+<li>Python attempts to import <code>numpy</code> and bind it as <code>np</code>.</li>
+<li>If the dependency is unavailable, <code>ImportError</code> is caught and <code>np</code> is set to <code>None</code>.</li>
+<li>The later <code>if</code> chooses the fallback or NumPy implementation.</li>
+</ol>
+<p><code>ModuleNotFoundError</code> is a subclass of <code>ImportError</code>. Catching <code>ImportError</code> is common for optional dependencies, but be careful: it can also catch an import failure <em>inside</em> an installed dependency. If you need to distinguish “package not installed” from “package found but one of its own imports failed,” catch <code>ModuleNotFoundError</code> and inspect <code>exc.name</code>.</p>
+<p>Example of a more specific check:</p>
+<pre><code class="language-python"><span class="k">try</span><span class="p">:</span>
+    <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="k">except</span> <span class="ne">ModuleNotFoundError</span> <span class="k">as</span> <span class="n">exc</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">exc</span><span class="o">.</span><span class="n">name</span> <span class="o">!=</span> <span class="s2">"numpy"</span><span class="p">:</span>
+        <span class="k">raise</span>
+    <span class="n">np</span> <span class="o">=</span> <span class="kc">None</span>
+</code></pre>
+<p>Here, a missing dependency imported internally by NumPy is not silently treated as though NumPy itself were absent.</p>
+<h3 class="section-anchor" id="151-importlibutilfind_spec">15.1 <code>importlib.util.find_spec()</code></h3>
+<p>You can ask the import system whether it can find a module without importing that module itself:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_spec</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">find_spec</span><span class="p">(</span><span class="s2">"json"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"A module specification was found."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The module could not be found."</span><span class="p">)</span>
+</code></pre>
+<p><code>find_spec()</code> is useful for discovery, but it is not a replacement for handling import errors. A module may be discoverable and still fail when executed. Also, checking a dotted name such as <code>package.submodule</code> may import the parent package as part of finding the submodule.</p>
+<h2 class="section-anchor" id="16-syspath-where-python-searches">16. <code>sys.path</code>: Where Python Searches</h2>
+<p><code>sys.path</code> is the list of locations used by the standard path-based import finder.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+</code></pre>
+<p>The exact list depends on how Python was launched, the environment, the installation, and configuration. A simplified view of common entries is:</p>
+<ol>
+<li>The script directory when executing a script by path, or the current directory for some launch modes such as <code>-m</code> and the interactive shell.</li>
+<li>Directories from the <code>PYTHONPATH</code> environment variable, when set.</li>
+<li>Standard-library locations.</li>
+<li>Site-package directories containing installed third-party distributions.</li>
+</ol>
+<p><strong>Do not treat this as a complete universal ordering.</strong> Python first consults <code>sys.modules</code> and the finders in <code>sys.meta_path</code>. The path-based finder uses <code>sys.path</code> for top-level imports and a package's <code>__path__</code> for its submodules. Built-in and frozen import finders are also part of the import system.</p>
+<h3 class="section-anchor" id="161-what-is-syspath0">16.1 What is <code>sys.path[0]</code>?</h3>
+<p>The first entry varies by launch mode:</p>
+<ul>
+<li><code>python script.py</code>: normally the directory containing <code>script.py</code>.</li>
+<li><code>python -m package.module</code>: normally the current working directory.</li>
+<li>Interactive shell: commonly an empty string, representing the current working directory.</li>
+</ul>
+<p>modern Python provides <code>-P</code> and <code>PYTHONSAFEPATH=1</code> to avoid automatically prepending a potentially unsafe path at startup. These options can help prevent accidental shadowing, but they do not replace good project structure.</p>
+<h3 class="section-anchor" id="162-should-you-modify-syspath-manually">16.2 Should you modify <code>sys.path</code> manually?</h3>
+<p>You may see code like:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+<span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"/some/project/folder"</span><span class="p">)</span>
+</code></pre>
+<p>This can be useful for short experiments or specialized tooling, but it is usually not the right fix for application structure. It creates environment-dependent behavior and can make a program import different code on different machines.</p>
+<p>For a project you develop locally, use a virtual environment and an editable install instead:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span>.
+</code></pre>
+<h2 class="section-anchor" id="17-__name__--__main__-and-__main__py">17. <code>__name__ == "__main__"</code> and <code>__main__.py</code></h2>
+<h3 class="section-anchor" id="171-the-main-guard">17.1 The main guard</h3>
+<p>Every module has a <code>__name__</code> attribute.</p>
+<ul>
+<li>When a file is executed directly as <code>python billing.py</code>, its <code>__name__</code> is exactly <code>"__main__"</code>.</li>
+<li>When it is imported as <code>shop.billing</code>, its <code>__name__</code> is <code>"shop.billing"</code>.</li>
+</ul>
+<p>This is why the following pattern is so common:</p>
+<pre><code class="language-python"><span class="c1"># billing.py</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_invoice</span><span class="p">():</span>
+    <span class="k">return</span> <span class="s2">"Invoice created"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">())</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre>
+<p>When executed directly, the condition is true and <code>main()</code> runs. When imported as <code>shop.billing</code>, the condition is false, so command-line behavior does not run as an import side effect.</p>
+<h3 class="section-anchor" id="172-run-a-package-with-python--m-package">17.2 Run a package with <code>python -m package</code></h3>
+<p>To make a package runnable as a whole, add <code>__main__.py</code>:</p>
+<pre><code class="language-text">shop/
+├── __init__.py
+├── __main__.py
+└── billing.py
+</code></pre>
+<p><code>shop/__main__.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">())</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre>
+<p>Run it from the directory containing <code>shop/</code>:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>shop
+</code></pre>
+<p>Python imports the <code>shop</code> package and executes <code>shop/__main__.py</code> as the program entry point. This is a standard way to support <code>python -m shop</code>.</p>
+<h3 class="section-anchor" id="173-useful-module-attributes">17.3 Useful module attributes</h3>
+<pre><code class="language-python"><span class="nb">print</span><span class="p">(</span><span class="vm">__name__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">__package__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="vm">__file__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">__spec__</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="vm">__doc__</span><span class="p">)</span>
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>__name__</code></td>
+<td>Module's runtime name; <code>"__main__"</code> when executed as the main program</td>
+</tr>
+<tr>
+<td><code>__package__</code></td>
+<td>Package context used for resolving relative imports</td>
+</tr>
+<tr>
+<td><code>__file__</code></td>
+<td>File path for many file-backed modules; not defined for every module</td>
+</tr>
+<tr>
+<td><code>__spec__</code></td>
+<td>The module's import specification (<code>ModuleSpec</code>)</td>
+</tr>
+<tr>
+<td><code>__doc__</code></td>
+<td>Module docstring, or <code>None</code> when there is no docstring</td>
+</tr>
+</tbody>
+</table>
+<p>For a package, <code>__path__</code> describes where Python looks for its submodules. A normal module does not have a package <code>__path__</code>.</p>
+<p><strong>Remember:</strong> <code>python -m shop.billing</code> runs <code>shop.billing</code> as <code>__main__</code>; <code>python -m shop</code> runs <code>shop.__main__</code>. Prefer the latter for a package-level command so the main application logic has one clear entry point.</p>
+<h2 class="section-anchor" id="18-how-the-import-system-works-internally">18. How the Import System Works Internally</h2>
+<p>You do not need to implement Python's import machinery to use it, but understanding its stages makes errors easier to diagnose.</p>
+<h3 class="section-anchor" id="181-finders-loaders-and-modulespec">18.1 Finders, loaders, and <code>ModuleSpec</code></h3>
+<ul>
+<li>A <strong>finder</strong> determines whether it can locate a module and returns a <code>ModuleSpec</code>.</li>
+<li>A <strong>loader</strong> knows how to create or execute the module.</li>
+<li>A <strong>ModuleSpec</strong> carries information about how the module should be loaded, including its name, loader, and origin when applicable.</li>
+</ul>
+<p>The main finder sequence is represented by <code>sys.meta_path</code>. The path-based finder is one of these finders; it consults <code>sys.path</code> or a package's <code>__path__</code>.</p>
+<h3 class="section-anchor" id="182-a-simplified-import-sequence">18.2 A simplified import sequence</h3>
+<ol>
+<li>Python checks <code>sys.modules</code>.</li>
+<li>If the module is not already present, Python asks the finders in <code>sys.meta_path</code> for a specification.</li>
+<li>A finder returns a <code>ModuleSpec</code> if it can handle the name.</li>
+<li>Python creates the module object and inserts it in <code>sys.modules</code> before executing it.</li>
+<li>The loader executes the module's code.</li>
+<li>Import machinery makes a successfully imported submodule available as an attribute of its parent package.</li>
+</ol>
+<p>This explains why circular imports can observe a module before all of its top-level statements have run.</p>
+<h3 class="section-anchor" id="183-inspect-a-module-specification">18.3 Inspect a module specification</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">importlib.util</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">util</span><span class="o">.</span><span class="n">find_spec</span><span class="p">(</span><span class="s2">"json"</span><span class="p">)</span>
+
+<span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">origin</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">spec</span><span class="o">.</span><span class="n">loader</span><span class="p">)</span>
+</code></pre>
+<p><code>origin</code> may be a path, a special marker, or <code>None</code>, depending on the module type. Do not assume all modules come from <code>.py</code> files.</p>
+<h2 class="section-anchor" id="19-bytecode-cache-__pycache__-and-pyc">19. Bytecode Cache: <code>__pycache__</code> and <code>.pyc</code></h2>
+<p>When Python imports source code from a <code>.py</code> file, it may compile that source into bytecode and store the bytecode cache under <code>__pycache__/</code>.</p>
+<p>Example:</p>
+<pre><code class="language-text">shop/
+├── __pycache__/
+│   └── billing.cpython-313.pyc
+└── billing.py
+</code></pre>
+<p>Key points:</p>
+<ul>
+<li><code>.pyc</code> files are an import-time optimization that can avoid recompiling unchanged source.</li>
+<li>The cache file name is tied to the Python implementation/version tag.</li>
+<li>Python validates the cache using timestamp-based or hash-based rules.</li>
+<li>You can delete <code>__pycache__</code>; Python can regenerate the cache when needed.</li>
+<li><code>python -B</code> or <code>PYTHONDONTWRITEBYTECODE=1</code> disables writing bytecode cache files.</li>
+<li>The top-level script executed by file path is not cached in the same way as an imported module.</li>
+</ul>
+<p>Do not edit <code>.pyc</code> files manually. They are generated artifacts, not source files.</p>
+<h2 class="section-anchor" id="20-reloading-a-module-with-importlibreload">20. Reloading a Module with <code>importlib.reload()</code></h2>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">importlib</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
+
+<span class="n">reloaded_math</span> <span class="o">=</span> <span class="n">importlib</span><span class="o">.</span><span class="n">reload</span><span class="p">(</span><span class="n">math</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">reloaded_math</span> <span class="ow">is</span> <span class="n">math</span><span class="p">)</span>
+</code></pre>
+<p>The returned module object is normally the same object that was passed in.</p>
+<p>Important caveats:</p>
+<ul>
+<li><code>reload()</code> re-executes the module code in the existing module object's namespace.</li>
+<li>Names removed from the new source may remain in the module dictionary if the new execution does not overwrite them.</li>
+<li>References previously copied using <code>from module import name</code> are not automatically rebound.</li>
+<li>Existing instances of classes defined in the module continue to use their old class objects.</li>
+<li>Reloading is not thread-safe and is not a normal production deployment mechanism.</li>
+</ul>
+<p>Use reload mainly for interactive experimentation. Restarting the process is usually safer when code changes affect many references.</p>
+<hr/>
+<h1 class="section-anchor" id="part-vi--import-errors-and-troubleshooting">Part VI — Import Errors and Troubleshooting</h1>
+<h2 class="section-anchor" id="21-circular-imports">21. Circular Imports</h2>
+<p>A circular import occurs when modules depend on one another during initialization.</p>
+<p>Example dependency cycle:</p>
+<pre><code class="language-text">user.py  ---&gt; imports order.py
+order.py ---&gt; imports user.py
+</code></pre>
+<h3 class="section-anchor" id="211-a-minimal-demonstration">21.1 A minimal demonstration</h3>
+<p>Create these files in a package called <code>shop</code>.</p>
+<p><code>shop/user.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.order</span><span class="w"> </span><span class="kn">import</span> <span class="n">Order</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_id</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">user_id</span>
+</code></pre>
+<p><code>shop/order.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.user</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+    <span class="k">pass</span>
+</code></pre>
+<p>When <code>shop.user</code> is imported:</p>
+<ol>
+<li>Python begins executing <code>user.py</code>.</li>
+<li>Before defining <code>User</code>, it imports <code>shop.order</code>.</li>
+<li><code>order.py</code> then tries to import <code>User</code> from <code>shop.user</code>.</li>
+<li><code>shop.user</code> is already in <code>sys.modules</code>, but it is only partially initialized.</li>
+<li><code>User</code> has not been defined yet, so the <code>from</code> import fails.</li>
+</ol>
+<p>The error commonly mentions a <em>partially initialized module</em>. This is not a deadlock; it is an initialization-order problem.</p>
+<h3 class="section-anchor" id="212-solution-a-move-the-import-inside-the-function-that-needs-it">21.2 Solution A: Move the import inside the function that needs it</h3>
+<pre><code class="language-python"><span class="c1"># shop/order.py</span>
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">assign_to_user</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_id</span><span class="p">):</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.user</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+        <span class="k">return</span> <span class="n">User</span><span class="p">(</span><span class="n">user_id</span><span class="p">)</span>
+</code></pre>
+<p>The import is delayed until <code>assign_to_user()</code> is called. It works if <code>shop.user</code> has completed initialization by then.</p>
+<p><strong>Caution:</strong> a local import can be a practical fix, but it does not automatically make a poor module dependency design good. Use it only when delaying the dependency is appropriate.</p>
+<h3 class="section-anchor" id="213-solution-b-move-shared-definitions-to-a-third-module">21.3 Solution B: Move shared definitions to a third module</h3>
+<pre><code class="language-text">shop/
+├── __init__.py
+├── user.py
+├── order.py
+└── models.py
+</code></pre>
+<p><code>shop/models.py</code>:</p>
+<pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user_id</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">user_id</span> <span class="o">=</span> <span class="n">user_id</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">order_id</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">order_id</span> <span class="o">=</span> <span class="n">order_id</span>
+</code></pre>
+<p>Both <code>user.py</code> and <code>order.py</code> can import the shared model definitions without importing each other. This is often the cleaner design.</p>
+<h3 class="section-anchor" id="214-solution-c-import-only-for-type-checking">21.4 Solution C: Import only for type checking</h3>
+<p>If the dependency exists only because of type annotations, use <code>TYPE_CHECKING</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TYPE_CHECKING</span>
+
+<span class="k">if</span> <span class="n">TYPE_CHECKING</span><span class="p">:</span>
+    <span class="kn">from</span><span class="w"> </span><span class="nn">.user</span><span class="w"> </span><span class="kn">import</span> <span class="n">User</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">Order</span><span class="p">:</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">assign_to_user</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">user</span><span class="p">:</span> <span class="n">User</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="o">...</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>from __future__ import annotations</code> postpones evaluation of annotations.</li>
+<li><code>TYPE_CHECKING</code> is <code>False</code> at runtime and treated as true by static type checkers.</li>
+<li>The <code>User</code> import is available to the type checker but does not execute at runtime.</li>
+<li>The annotation documents the expected type without introducing a runtime import cycle.</li>
+</ol>
+<p>Use this only when the imported symbol is genuinely needed for typing, not when runtime code needs the class.</p>
+<h2 class="section-anchor" id="22-module-shadowing-and-naming-conflicts">22. Module Shadowing and Naming Conflicts</h2>
+<p>A local file can accidentally shadow a standard-library or third-party module.</p>
+<p>Problematic project layout:</p>
+<pre><code class="language-text">project/
+├── random.py
+└── main.py
+</code></pre>
+<p><code>main.py</code>:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="n">randint</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+</code></pre>
+<p>Python may import the local <code>random.py</code> rather than the standard-library <code>random</code> module. If that local file does not define <code>randint</code>, the code fails.</p>
+<h3 class="section-anchor" id="221-diagnose-the-problem">22.1 Diagnose the problem</h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">random</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">random</span><span class="o">.</span><span class="vm">__file__</span><span class="p">)</span>
+</code></pre>
+<p>If the path points to your project rather than the expected standard-library location, you have likely shadowed the module.</p>
+<h3 class="section-anchor" id="222-fix-it">22.2 Fix it</h3>
+<ol>
+<li>Rename the local file, for example to <code>random_helpers.py</code>.</li>
+<li>Remove stale <code>__pycache__</code> files for the old name if needed.</li>
+<li>Restart the Python process so the wrong module is no longer cached.</li>
+<li>Re-run the import and check its path again.</li>
+</ol>
+<p><strong>Important distinction:</strong> built-in and frozen modules are found by earlier import finders and generally cannot be shadowed in the same way. Many pure-Python standard-library modules, such as <code>random</code> and <code>json</code>, can be shadowed by an earlier path entry.</p>
+<h2 class="section-anchor" id="23-common-import-exceptions">23. Common Import Exceptions</h2>
+<table>
+<thead>
+<tr>
+<th>Exception</th>
+<th>Meaning</th>
+<th>Typical cause</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError</code></td>
+<td>A requested module could not be found</td>
+<td>Package is not installed or import path is wrong</td>
+</tr>
+<tr>
+<td><code>ImportError</code></td>
+<td>Import operation failed</td>
+<td>Requested name is unavailable, or module initialization failed</td>
+</tr>
+<tr>
+<td><code>AttributeError</code></td>
+<td>Object has no requested attribute</td>
+<td>Wrong module/object or partially initialized module accessed through an attribute</td>
+</tr>
+<tr>
+<td><code>SyntaxError</code></td>
+<td>Source code could not be parsed</td>
+<td>Invalid Python syntax in an imported file</td>
+</tr>
+<tr>
+<td><code>OSError</code></td>
+<td>An operating-system operation failed</td>
+<td>A file or shared-library loading operation failed</td>
+</tr>
+</tbody>
+</table>
+<p><code>ModuleNotFoundError</code> is a subclass of <code>ImportError</code>. Read the complete traceback: the last line alone may not identify the original cause.</p>
+<hr/>
+<h1 class="section-anchor" id="part-vii--build-an-installable-python-package">Part VII — Build an Installable Python Package</h1>
+<h2 class="section-anchor" id="24-import-package-vs-distribution-package">24. Import Package vs. Distribution Package</h2>
+<p>These terms are related but different.</p>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Example</th>
+<th>Used by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Distribution name</td>
+<td><code>sample-shop-utils</code></td>
+<td><code>pip install sample-shop-utils</code></td>
+</tr>
+<tr>
+<td>Import package name</td>
+<td><code>shop</code></td>
+<td><code>import shop</code></td>
+</tr>
+<tr>
+<td>Module name</td>
+<td><code>shop.billing</code></td>
+<td><code>from shop.billing import create_invoice</code></td>
+</tr>
+</tbody>
+</table>
+<p>The distribution name is declared in project metadata. The import name comes from the Python package/module structure. They may be different.</p>
+<h2 class="section-anchor" id="25-why-use-pyprojecttoml">25. Why Use <code>pyproject.toml</code>?</h2>
+<p><code>pyproject.toml</code> is the modern project configuration file used by Python packaging tools and many development tools.</p>
+<p>It commonly contains three important areas:</p>
+<table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[build-system]</code></td>
+<td>Declares the build backend and its build-time requirements</td>
+</tr>
+<tr>
+<td><code>[project]</code></td>
+<td>Declares project metadata and dependencies</td>
+</tr>
+<tr>
+<td><code>[tool.*]</code></td>
+<td>Stores configuration specific to tools and build backends</td>
+</tr>
+</tbody>
+</table>
+<p>The <code>[dependency-groups]</code> table can also be used for development dependencies by supporting tools. It is distinct from installable extras under <code>[project.optional-dependencies]</code>.</p>
+<p>For new projects, prefer a <code>pyproject.toml</code>-based build configuration instead of relying on direct <code>setup.py</code> commands. <code>setup.py</code> can still exist for advanced backend configuration, but commands such as <code>python setup.py install</code> and <code>python setup.py sdist</code> should be replaced by modern frontend commands such as <code>python -m pip install .</code> and <code>python -m build</code>.</p>
+<h2 class="section-anchor" id="26-a-complete-example-project">26. A Complete Example Project</h2>
+<p>We will create a small package named <code>sample-shop-utils</code> that users install but import as <code>shop</code>.</p>
+<h3 class="section-anchor" id="261-project-structure">26.1 Project structure</h3>
+<pre><code class="language-text">sample_shop_project/
+├── pyproject.toml
+├── README.md
+├── LICENSE
+├── src/
+│   └── shop/
+│       ├── __init__.py
+│       ├── billing.py
+│       ├── cli.py
+│       └── data/
+│           └── tax_rates.json
+└── tests/
+    └── test_billing.py
+</code></pre>
+<p>Why use the <code>src/</code> layout?</p>
+<ul>
+<li>The import package is kept under <code>src/</code> rather than directly beside <code>pyproject.toml</code>.</li>
+<li>Running tests from the project root does not accidentally import the source package merely because the current directory is on the import path.</li>
+<li>You normally install the project (often in editable mode) before importing it.</li>
+<li>This helps expose packaging mistakes earlier.</li>
+</ul>
+<p>A flat layout can be valid too. The <code>src/</code> layout is a useful choice for reusable packages because it makes the distinction between the repository root and importable source code explicit.</p>
+<h3 class="section-anchor" id="262-create-srcshopbillingpy">26.2 Create <code>src/shop/billing.py</code></h3>
+<pre><code class="language-python"><span class="c1"># src/shop/billing.py</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">calculate_tax</span><span class="p">(</span><span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">,</span> <span class="n">rate</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">0.18</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">float</span><span class="p">:</span>
+    <span class="k">if</span> <span class="n">amount</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"amount must not be negative"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">rate</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"rate must not be negative"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">amount</span> <span class="o">*</span> <span class="n">rate</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">create_invoice</span><span class="p">(</span><span class="n">order_id</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">amount</span><span class="p">:</span> <span class="nb">float</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">tax</span> <span class="o">=</span> <span class="n">calculate_tax</span><span class="p">(</span><span class="n">amount</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">{</span>
+        <span class="s2">"order_id"</span><span class="p">:</span> <span class="n">order_id</span><span class="p">,</span>
+        <span class="s2">"subtotal"</span><span class="p">:</span> <span class="n">amount</span><span class="p">,</span>
+        <span class="s2">"tax"</span><span class="p">:</span> <span class="n">tax</span><span class="p">,</span>
+        <span class="s2">"total"</span><span class="p">:</span> <span class="n">amount</span> <span class="o">+</span> <span class="n">tax</span><span class="p">,</span>
+    <span class="p">}</span>
+</code></pre>
+<p>Explanation:</p>
+<ol>
+<li>The function annotations document the expected values and return type.</li>
+<li>The checks reject negative amounts and tax rates.</li>
+<li><code>calculate_tax()</code> keeps tax logic in one reusable function.</li>
+<li><code>create_invoice()</code> reuses that function and returns a dictionary representing the invoice.</li>
+</ol>
+<h3 class="section-anchor" id="263-create-srcshop__init__py">26.3 Create <code>src/shop/__init__.py</code></h3>
+<pre><code class="language-python"><span class="c1"># src/shop/__init__.py</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_tax</span><span class="p">,</span> <span class="n">create_invoice</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"calculate_tax"</span><span class="p">,</span> <span class="s2">"create_invoice"</span><span class="p">]</span>
+<span class="n">__version__</span> <span class="o">=</span> <span class="s2">"1.0.0"</span>
+</code></pre>
+<p>This makes the two functions available from the package root:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">shop</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-1001"</span><span class="p">,</span> <span class="mi">100</span><span class="p">))</span>
+</code></pre>
+<h3 class="section-anchor" id="264-create-a-command-line-function">26.4 Create a command-line function</h3>
+<p><code>src/shop/cli.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">invoice</span> <span class="o">=</span> <span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-1001"</span><span class="p">,</span> <span class="mf">100.0</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">invoice</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
+    <span class="n">main</span><span class="p">()</span>
+</code></pre>
+<p>The <code>main()</code> function is the command-line entry point. It returns <code>None</code> because its purpose is to print the result rather than return a shell status code.</p>
+<h3 class="section-anchor" id="265-add-a-package-data-file">26.5 Add a package data file</h3>
+<p><code>src/shop/data/tax_rates.json</code>:</p>
+<pre><code class="language-json"><span class="p">{</span>
+<span class="w">  </span><span class="nt">"standard"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.18</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"reduced"</span><span class="p">:</span><span class="w"> </span><span class="mf">0.05</span>
+<span class="p">}</span>
+</code></pre>
+<p>A non-Python resource such as JSON, a template, or a certificate must be included in the built distribution if the package needs it at runtime. Section 32 shows how to configure and read package data.</p>
+<h3 class="section-anchor" id="266-add-a-test">26.6 Add a test</h3>
+<p><code>tests/test_billing.py</code>:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">pytest</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop</span><span class="w"> </span><span class="kn">import</span> <span class="n">calculate_tax</span><span class="p">,</span> <span class="n">create_invoice</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_calculate_tax</span><span class="p">():</span>
+    <span class="k">assert</span> <span class="n">calculate_tax</span><span class="p">(</span><span class="mi">100</span><span class="p">)</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">18</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_create_invoice</span><span class="p">():</span>
+    <span class="n">invoice</span> <span class="o">=</span> <span class="n">create_invoice</span><span class="p">(</span><span class="s2">"ORD-1001"</span><span class="p">,</span> <span class="mi">100</span><span class="p">)</span>
+    <span class="k">assert</span> <span class="n">invoice</span><span class="p">[</span><span class="s2">"total"</span><span class="p">]</span> <span class="o">==</span> <span class="n">pytest</span><span class="o">.</span><span class="n">approx</span><span class="p">(</span><span class="mi">118</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">test_negative_amount_is_rejected</span><span class="p">():</span>
+    <span class="k">with</span> <span class="n">pytest</span><span class="o">.</span><span class="n">raises</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+        <span class="n">calculate_tax</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+</code></pre>
+<p>This test file demonstrates three behaviors: the standard calculation, the invoice total, and validation of invalid input.</p>
+<h2 class="section-anchor" id="27-configure-pyprojecttoml">27. Configure <code>pyproject.toml</code></h2>
+<p>Create this file at the project root:</p>
+<pre><code class="language-toml"><span class="k">[build-system]</span>
+<span class="n">requires</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"setuptools&gt;=77"</span><span class="p">]</span>
+<span class="n">build-backend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"setuptools.build_meta"</span>
+
+<span class="k">[project]</span>
+<span class="n">name</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"sample-shop-utils"</span>
+<span class="n">version</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"1.0.0"</span>
+<span class="n">description</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"A small example package for learning Python packaging"</span>
+<span class="n">readme</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"README.md"</span>
+<span class="n">requires-python</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"&gt;=3.10"</span>
+<span class="n">license</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"MIT"</span>
+<span class="n">license-files</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"LICENSE"</span><span class="p">]</span>
+<span class="n">authors</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="p">{</span><span class="w"> </span><span class="n">name</span><span class="w"> </span><span class="p">=</span><span class="w"> </span><span class="s2">"Example Author"</span><span class="w"> </span><span class="p">}</span>
+<span class="p">]</span>
+
+<span class="k">[project.optional-dependencies]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"pytest&gt;=8"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"build&gt;=1"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"twine&gt;=5"</span>
+<span class="p">]</span>
+
+<span class="k">[project.scripts]</span>
+<span class="n">shop-cli</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"shop.cli:main"</span>
+
+<span class="k">[tool.setuptools.packages.find]</span>
+<span class="n">where</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"src"</span><span class="p">]</span>
+
+<span class="k">[tool.setuptools.package-data]</span>
+<span class="n">shop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"data/*.json"</span><span class="p">]</span>
+</code></pre>
+<h3 class="section-anchor" id="271-explain-each-table">27.1 Explain each table</h3>
+<p><strong><code>[build-system]</code></strong></p>
+<ul>
+<li><code>requires</code> lists the packages needed to run the build backend.</li>
+<li><code>build-backend</code> names the backend that creates the distribution artifacts.</li>
+<li><code>setuptools.build_meta</code> is the setuptools backend.</li>
+</ul>
+<p><strong><code>[project]</code></strong></p>
+<ul>
+<li><code>name</code> is the distribution name used by package installers.</li>
+<li><code>version</code> is the release version.</li>
+<li><code>description</code> is a short summary.</li>
+<li><code>readme</code> identifies the README used as project metadata.</li>
+<li><code>requires-python</code> communicates supported Python versions.</li>
+<li><code>license</code> is an SPDX license expression. <code>license-files</code> identifies license files to include.</li>
+<li><code>authors</code> contains project author metadata.</li>
+</ul>
+<p><strong><code>[project.optional-dependencies]</code></strong></p>
+<ul>
+<li>Defines optional installation extras.</li>
+<li><code>dev</code> is an extra containing tools needed by contributors.</li>
+<li>A user can request it with <code>python -m pip install "sample-shop-utils[dev]"</code>.</li>
+</ul>
+<p><strong><code>[project.scripts]</code></strong></p>
+<ul>
+<li><code>shop-cli</code> is the command users run after installation.</li>
+<li><code>shop.cli:main</code> means: import <code>shop.cli</code>, then call its <code>main</code> function.</li>
+<li>The installer creates the command wrapper in the environment's scripts directory.</li>
+</ul>
+<p><strong><code>[tool.setuptools.packages.find]</code></strong></p>
+<ul>
+<li>Tells setuptools to search for packages under <code>src/</code>.</li>
+<li>It discovers the <code>shop</code> package and its subpackages.</li>
+</ul>
+<p><strong><code>[tool.setuptools.package-data]</code></strong></p>
+<ul>
+<li>Includes JSON files inside the <code>shop/data/</code> directory in the distribution.</li>
+<li>Without an appropriate package-data configuration, non-Python files may be missing from the wheel.</li>
+</ul>
+<p>The setuptools version requirement is deliberately <code>&gt;=77</code> because this example uses the modern SPDX string form for <code>project.license</code> and <code>license-files</code> support. Check the backend documentation if you change build backends.</p>
+<h3 class="section-anchor" id="272-readmemd-and-license">27.2 <code>README.md</code> and <code>LICENSE</code></h3>
+<p>Add a short README describing the package. Add the actual license text that matches the <code>license = "MIT"</code> declaration. Do not declare a license you do not have permission to use.</p>
+<hr/>
+<h1 class="section-anchor" id="part-viii--virtual-environments-install-test-and-build">Part VIII — Virtual Environments, Install, Test, and Build</h1>
+<h2 class="section-anchor" id="28-create-a-virtual-environment">28. Create a Virtual Environment</h2>
+<p>A virtual environment isolates project dependencies from other Python projects.</p>
+<p>From the project root:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv
+</code></pre>
+<p>Activate it on macOS/Linux:</p>
+<pre><code class="language-bash"><span class="nb">source</span><span class="w"> </span>.venv/bin/activate
+</code></pre>
+<p>Activate it on Windows PowerShell:</p>
+<pre><code class="language-powershell"><span class="p">.</span><span class="n">venv</span><span class="p">\</span><span class="n">Scripts</span><span class="p">\</span><span class="n">Activate</span><span class="p">.</span><span class="n">ps1</span>
+</code></pre>
+<p>Upgrade pip in the active environment:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>pip
+</code></pre>
+<p>Use <code>python -m pip</code> rather than an ambiguous <code>pip</code> command when you want to make sure pip belongs to the Python interpreter you are running.</p>
+<h2 class="section-anchor" id="29-install-the-project-in-editable-mode">29. Install the Project in Editable Mode</h2>
+<p>Install the package and its development tools:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">".[dev]"</span>
+</code></pre>
+<p>What this does:</p>
+<ul>
+<li><code>-e</code> requests an editable (development) installation.</li>
+<li><code>.</code> means the current project directory.</li>
+<li><code>[dev]</code> requests the optional <code>dev</code> extra from <code>pyproject.toml</code>.</li>
+</ul>
+<p>With an editable installation, changes to Python source files are generally available without reinstalling. Changes to project metadata, entry points, or build configuration may require reinstalling.</p>
+<p><strong>Important:</strong> editable installs can behave differently from regular installs depending on the backend. They are for development; they are not proof that a built wheel contains every required file. Test a regular wheel installation before release.</p>
+<p>Verify the import:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import shop; print(shop.__version__)"</span>
+</code></pre>
+<p>Run the command-line entry point:</p>
+<pre><code class="language-bash">shop-cli
+</code></pre>
+<p>Run the tests:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pytest
+</code></pre>
+<h2 class="section-anchor" id="30-build-source-and-wheel-distributions">30. Build Source and Wheel Distributions</h2>
+<p>Install the <code>build</code> package (included in the <code>dev</code> extra above), then run:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>build
+</code></pre>
+<p>By default, this creates a <code>dist/</code> directory with two artifacts:</p>
+<table>
+<thead>
+<tr>
+<th>Artifact</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.tar.gz</code> source distribution (sdist)</td>
+<td>Contains source and metadata; the installer/build frontend builds it during installation</td>
+</tr>
+<tr>
+<td><code>.whl</code> wheel</td>
+<td>A built distribution that can be installed directly</td>
+</tr>
+</tbody>
+</table>
+<p>A wheel file name follows a pattern like:</p>
+<pre><code class="language-text">sample_shop_utils-1.0.0-py3-none-any.whl
+</code></pre>
+<p>The tags mean:</p>
+<ul>
+<li><code>py3</code>: compatible with the Python 3 interpreter family indicated by the tag.</li>
+<li><code>none</code>: no interpreter-specific ABI requirement is declared.</li>
+<li><code>any</code>: not tied to a specific operating system or CPU platform.</li>
+</ul>
+<p>A package containing compiled extensions may need multiple platform- and interpreter-specific wheels.</p>
+<h2 class="section-anchor" id="31-inspect-the-built-artifacts">31. Inspect the Built Artifacts</h2>
+<p>Use the actual artifact names created in your <code>dist/</code> folder:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>zipfile<span class="w"> </span>-l<span class="w"> </span>dist/sample_shop_utils-1.0.0-py3-none-any.whl
+</code></pre>
+<p>List the source distribution:</p>
+<pre><code class="language-bash">tar<span class="w"> </span>tf<span class="w"> </span>dist/sample_shop_utils-1.0.0.tar.gz
+</code></pre>
+<p>Validate package metadata and README rendering:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>check<span class="w"> </span>dist/*
+</code></pre>
+<p>Look for:</p>
+<ul>
+<li>Python package files.</li>
+<li>Required package data such as JSON or templates.</li>
+<li>Project metadata and license files.</li>
+<li>Unexpected files such as local virtual environments, secrets, or temporary artifacts.</li>
+</ul>
+<h2 class="section-anchor" id="32-include-and-read-package-data-correctly">32. Include and Read Package Data Correctly</h2>
+<p>Do not assume a package's data file is available through a path relative to the current working directory. The program may be launched from anywhere, or the package may be installed in a way that does not map directly to a normal source directory.</p>
+<p>Use <code>importlib.resources</code>:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">load_tax_rates</span><span class="p">():</span>
+    <span class="n">resource</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="s2">"shop"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"tax_rates.json"</span><span class="p">)</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="n">resource</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
+
+
+<span class="n">rates</span> <span class="o">=</span> <span class="n">load_tax_rates</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">rates</span><span class="p">[</span><span class="s2">"standard"</span><span class="p">])</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>files("shop")</code> returns a traversable representation of the package's resources.</li>
+<li><code>joinpath(...)</code> locates the JSON resource within the package.</li>
+<li><code>read_text(encoding="utf-8")</code> reads its contents as text.</li>
+<li><code>json.loads(...)</code> parses the text into a Python dictionary.</li>
+<li>The final line reads the standard tax rate.</li>
+</ol>
+<p>This approach is more portable than assuming the resource is a regular file next to <code>__file__</code>. If a third-party API requires a real filesystem path, use <code>importlib.resources.as_file()</code> as a context manager; the resource may be extracted to a temporary location and that path is only guaranteed for the context's lifetime.</p>
+<h2 class="section-anchor" id="33-test-the-wheel-in-a-clean-environment">33. Test the Wheel in a Clean Environment</h2>
+<p>The clean-wheel test checks what an end user installs, rather than what happens to work only inside your repository.</p>
+<ol>
+<li>Build the wheel using Section 30.</li>
+<li>Create a separate virtual environment.</li>
+<li>Install the wheel by its actual file name.</li>
+<li>Run an import and a smoke test outside the project root.</li>
+</ol>
+<p>macOS/Linux example:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>.venv-wheel-test
+<span class="nb">source</span><span class="w"> </span>.venv-wheel-test/bin/activate
+python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>dist/sample_shop_utils-1.0.0-py3-none-any.whl
+<span class="nb">cd</span><span class="w"> </span>/tmp
+python<span class="w"> </span>-c<span class="w"> </span><span class="s2">"from shop import create_invoice; print(create_invoice('ORD-1', 100))"</span>
+</code></pre>
+<p>Windows PowerShell: activate <code>.venv-wheel-test\Scripts\Activate.ps1</code>, install the wheel using its exact path, then run the import check from a directory outside the repository.</p>
+<p>The test should confirm that:</p>
+<ul>
+<li><code>shop</code> imports successfully.</li>
+<li>The public API works.</li>
+<li>The console command is installed if you test it.</li>
+<li>Package data can be read after installation.</li>
+</ul>
+<h2 class="section-anchor" id="34-source-distribution-vs-wheel">34. Source Distribution vs. Wheel</h2>
+<table>
+<thead>
+<tr>
+<th>Comparison</th>
+<th>Source distribution (sdist)</th>
+<th>Wheel</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Main purpose</td>
+<td>Distribute source for building</td>
+<td>Distribute a built installable artifact</td>
+</tr>
+<tr>
+<td>Installation</td>
+<td>Usually requires a build step</td>
+<td>Normally unpacked/installed directly</td>
+</tr>
+<tr>
+<td>Contents</td>
+<td>Source files and build metadata</td>
+<td>Files needed for the installed distribution</td>
+</tr>
+<tr>
+<td>Portability</td>
+<td>Depends on build requirements and source compatibility</td>
+<td>Depends on wheel tags</td>
+</tr>
+</tbody>
+</table>
+<p>For a pure-Python package, one generic wheel is often sufficient. For packages with compiled extensions, build wheels for supported platforms and interpreter/ABI combinations. Publishing both an sdist and suitable wheels is common practice.</p>
+<hr/>
+<h1 class="section-anchor" id="part-ix--dependencies-and-publishing">Part IX — Dependencies and Publishing</h1>
+<h2 class="section-anchor" id="35-declare-dependencies">35. Declare Dependencies</h2>
+<p>Runtime dependencies are declared in <code>[project].dependencies</code>:</p>
+<pre><code class="language-toml"><span class="k">[project]</span>
+<span class="n">dependencies</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span>
+<span class="w">  </span><span class="s2">"requests&gt;=2.28,&lt;3"</span><span class="p">,</span>
+<span class="w">  </span><span class="s2">"pydantic&gt;=2.0"</span>
+<span class="p">]</span>
+</code></pre>
+<p>Optional capabilities can be declared as extras:</p>
+<pre><code class="language-toml"><span class="k">[project.optional-dependencies]</span>
+<span class="n">postgres</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"psycopg[binary]&gt;=3"</span><span class="p">]</span>
+<span class="n">dev</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"pytest&gt;=8"</span><span class="p">,</span><span class="w"> </span><span class="s2">"build&gt;=1"</span><span class="p">,</span><span class="w"> </span><span class="s2">"twine&gt;=5"</span><span class="p">]</span>
+</code></pre>
+<p>Install an extra with:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="s2">"sample-shop-utils[postgres]"</span>
+</code></pre>
+<h3 class="section-anchor" id="351-understand-version-specifiers">35.1 Understand version specifiers</h3>
+<table>
+<thead>
+<tr>
+<th>Specifier</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>requests==2.32.3</code></td>
+<td>Exactly version 2.32.3</td>
+</tr>
+<tr>
+<td><code>requests&gt;=2.28</code></td>
+<td>Version 2.28 or newer</td>
+</tr>
+<tr>
+<td><code>requests&gt;=2.28,&lt;3</code></td>
+<td>At least 2.28 but below 3</td>
+</tr>
+<tr>
+<td><code>requests~=2.28</code></td>
+<td>Compatible release range <code>&gt;=2.28, ==2.*</code></td>
+</tr>
+<tr>
+<td><code>tomli&gt;=2; python_version &lt; "3.11"</code></td>
+<td>Install only when the environment marker matches</td>
+</tr>
+</tbody>
+</table>
+<p>Use version constraints intentionally. Overly tight pins in a reusable library can prevent it from working alongside other libraries. An application has different needs: reproducible deployment usually calls for a lock file or fully resolved environment snapshot.</p>
+<p><code>pip freeze</code> can capture the installed environment, but it includes every installed package and is not automatically a carefully designed dependency specification. Tools such as <code>uv</code>, <code>pip-tools</code>, Poetry, and other lockfile workflows can help applications record a reproducible resolution.</p>
+<h2 class="section-anchor" id="36-distribution-metadata-vs-import-metadata">36. Distribution Metadata vs. Import Metadata</h2>
+<p>To read an installed distribution's version, use <code>importlib.metadata</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">version</span><span class="p">,</span> <span class="n">PackageNotFoundError</span>
+
+<span class="k">try</span><span class="p">:</span>
+    <span class="n">installed_version</span> <span class="o">=</span> <span class="n">version</span><span class="p">(</span><span class="s2">"sample-shop-utils"</span><span class="p">)</span>
+<span class="k">except</span> <span class="n">PackageNotFoundError</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The distribution is not installed in this environment."</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">installed_version</span><span class="p">)</span>
+</code></pre>
+<p>The argument is the <strong>distribution name</strong>, not necessarily the import package name. For example, the installed distribution might be <code>sample-shop-utils</code> while the code imports <code>shop</code>.</p>
+<h2 class="section-anchor" id="37-publish-to-testpypi-first">37. Publish to TestPyPI First</h2>
+<p>TestPyPI is a separate package index used to rehearse a release. It has separate accounts and package records from the production PyPI index.</p>
+<p>Typical workflow:</p>
+<ol>
+<li>Build and inspect the artifacts.</li>
+<li>Create a TestPyPI account and configure an API token.</li>
+<li>Upload the artifacts.</li>
+<li>Install the package in a clean environment from TestPyPI and verify it.</li>
+</ol>
+<p>Upload with Twine:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>upload<span class="w"> </span>--repository<span class="w"> </span>testpypi<span class="w"> </span>dist/*
+</code></pre>
+<p>When prompted, use <code>__token__</code> as the username and the TestPyPI token as the password.</p>
+<p>Install from TestPyPI:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--index-url<span class="w"> </span>https://test.pypi.org/simple/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>--extra-index-url<span class="w"> </span>https://pypi.org/simple/<span class="w"> </span><span class="se">\</span>
+<span class="w">  </span>sample-shop-utils
+</code></pre>
+<p>The extra index allows ordinary dependencies that are not uploaded to TestPyPI to be found on PyPI. Be careful with multiple indexes in environments that use private packages: pip considers candidates from configured indexes together, so do not use this pattern as a substitute for a secure private-index strategy.</p>
+<h2 class="section-anchor" id="38-publish-to-pypi">38. Publish to PyPI</h2>
+<p>After a successful rehearsal, upload the same verified artifacts to PyPI:</p>
+<pre><code class="language-bash">python<span class="w"> </span>-m<span class="w"> </span>twine<span class="w"> </span>upload<span class="w"> </span>dist/*
+</code></pre>
+<p>PyPI does not allow the same project version file to be uploaded again after it has been published, even if the file is later removed. If a release contains a mistake, create a new version and rebuild the artifacts.</p>
+<h3 class="section-anchor" id="381-trusted-publishing">38.1 Trusted Publishing</h3>
+<p>For automated releases, PyPI Trusted Publishing can use OpenID Connect (OIDC) from a supported CI platform to obtain short-lived publishing credentials. This avoids storing a long-lived PyPI API token as a CI secret. It requires configuring the trusted publisher on PyPI and a compatible workflow; it is not enabled automatically by adding a <code>pyproject.toml</code> setting.</p>
+<h2 class="section-anchor" id="39-versioning-and-releasing-updates">39. Versioning and Releasing Updates</h2>
+<p>A common version format is:</p>
+<pre><code class="language-text">MAJOR.MINOR.PATCH
+</code></pre>
+<p>Typical semantic-versioning interpretation:</p>
+<ul>
+<li><strong>MAJOR:</strong> incompatible public API change.</li>
+<li><strong>MINOR:</strong> backward-compatible feature.</li>
+<li><strong>PATCH:</strong> backward-compatible bug fix.</li>
+</ul>
+<p>Python package versions must also conform to Python's version-specifier rules (PEP 440). For example, <code>1.1.0rc1</code> is a release candidate.</p>
+<p>A typical release process:</p>
+<ol>
+<li>Update the version in the authoritative metadata source.</li>
+<li>Run the test suite.</li>
+<li>Remove old build artifacts from <code>dist/</code> so stale files are not uploaded.</li>
+<li>Build a fresh sdist and wheel.</li>
+<li>Inspect the artifact contents and run metadata checks.</li>
+<li>Test the built distribution.</li>
+<li>Upload the verified artifacts.</li>
+</ol>
+<p>If you use Git, tag the release so the source code and published artifacts can be related to a commit.</p>
+<hr/>
+<h1 class="section-anchor" id="part-x--advanced-package-features">Part X — Advanced Package Features</h1>
+<h2 class="section-anchor" id="40-namespace-packages">40. Namespace Packages</h2>
+<p>Implicit namespace packages can span multiple directories and do not require an __init__.py file in each namespace portion. They are useful when separate distributions contribute to one logical package; use a regular package for ordinary application code unless the shared namespace is intentional.</p>
+<p>A common use case is when separate distributions provide different subpackages under one shared top-level namespace.</p>
+<p>Example layout from two independently installed distributions:</p>
+<pre><code class="language-text">Distribution A:
+site-packages/
+└── company/
+    └── core/
+        └── __init__.py
+
+Distribution B:
+site-packages/
+└── company/
+    └── analytics/
+        └── __init__.py
+</code></pre>
+<p>There is no <code>company/__init__.py</code>. Python can combine the namespace portions so callers can import both:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">company.core</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">company.analytics</span>
+</code></pre>
+<p>Key points:</p>
+<ul>
+<li>The namespace directory itself has no <code>__init__.py</code>.</li>
+<li>Its <code>__path__</code> can cover multiple locations.</li>
+<li>A namespace package may not have a single <code>__file__</code>.</li>
+<li>If a regular package named <code>company</code> is found, it takes precedence over namespace portions found elsewhere; the regular package does not merge with those portions.</li>
+<li>Do not omit <code>__init__.py</code> accidentally in an ordinary application package. Choose namespace packaging deliberately and configure the build backend to include the intended packages.</li>
+</ul>
+<p>Use namespace packages when multiple distributions genuinely need to contribute to one import namespace. For a normal application or a single library, a regular package is usually simpler.</p>
+<h2 class="section-anchor" id="41-dynamic-imports-with-importlibimport_module">41. Dynamic Imports with <code>importlib.import_module()</code></h2>
+<p>Sometimes the module name is known only at runtime, for example from a configuration file or a plugin selection.</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+
+<span class="n">module_name</span> <span class="o">=</span> <span class="s2">"json"</span>
+<span class="n">module</span> <span class="o">=</span> <span class="n">import_module</span><span class="p">(</span><span class="n">module_name</span><span class="p">)</span>
+
+<span class="n">payload</span> <span class="o">=</span> <span class="s1">'{"status": "ok"}'</span>
+<span class="n">data</span> <span class="o">=</span> <span class="n">module</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s2">"status"</span><span class="p">])</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li>Import the standard-library helper <code>import_module</code>.</li>
+<li>Store the requested module's name as a string.</li>
+<li>Load the module dynamically.</li>
+<li>Call <code>loads()</code> from the module object.</li>
+<li>Read a value from the returned dictionary.</li>
+</ol>
+<p>For trusted, known module names this is straightforward. Do not blindly import arbitrary names supplied by an untrusted user: importing a module executes its top-level code.</p>
+<p><code>importlib.import_module()</code> is preferred over directly using the lower-level built-in <code>__import__()</code> for most dynamic import use cases.</p>
+<h2 class="section-anchor" id="42-lazy-imports-with-package-level-__getattr__">42. Lazy Imports with Package-Level <code>__getattr__</code></h2>
+<p>A package can define module-level <code>__getattr__</code> (PEP 562) to resolve attributes on demand.</p>
+<p>Example <code>shop/__init__.py</code>:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">import_module</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"create_invoice"</span><span class="p">,</span> <span class="s2">"analytics"</span><span class="p">]</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="fm">__getattr__</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"create_invoice"</span><span class="p">:</span>
+        <span class="kn">from</span><span class="w"> </span><span class="nn">.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+        <span class="k">return</span> <span class="n">create_invoice</span>
+
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"analytics"</span><span class="p">:</span>
+        <span class="n">module</span> <span class="o">=</span> <span class="n">import_module</span><span class="p">(</span><span class="s2">".analytics"</span><span class="p">,</span> <span class="vm">__name__</span><span class="p">)</span>
+        <span class="nb">globals</span><span class="p">()[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">module</span>  <span class="c1"># cache the resolved module on the package</span>
+        <span class="k">return</span> <span class="n">module</span>
+
+    <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"module </span><span class="si">{</span><span class="vm">__name__</span><span class="si">!r}</span><span class="s2"> has no attribute </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+</code></pre>
+<p>What happens:</p>
+<ol>
+<li>Normal attribute lookup on <code>shop</code> happens first.</li>
+<li>If <code>analytics</code> is not already present, Python calls <code>shop.__getattr__("analytics")</code>.</li>
+<li>The implementation imports the submodule only at that point.</li>
+<li>It stores the result in the package globals so future lookup is direct.</li>
+<li>Unknown names raise <code>AttributeError</code>, as expected for a missing attribute.</li>
+</ol>
+<p>Lazy loading can reduce import time when an optional or expensive feature is rarely used. It also makes package behavior more complex. Use it only when measurement or a real optional-dependency requirement justifies it.</p>
+<h2 class="section-anchor" id="43-discovering-plugins-with-entry-points">43. Discovering Plugins with Entry Points</h2>
+<p>A plugin system lets separately installed distributions advertise functionality to an application. Python packaging entry points provide metadata for this purpose.</p>
+<p>A plugin distribution can declare an entry point in its <code>pyproject.toml</code>:</p>
+<pre><code class="language-toml"><span class="k">[project.entry-points.</span><span class="s2">"shop.plugins"</span><span class="k">]</span>
+<span class="n">example</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s2">"shop_example_plugin:register"</span>
+</code></pre>
+<p>The application can discover and load the plugin:</p>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">entry_points</span>
+
+<span class="n">plugins</span> <span class="o">=</span> <span class="n">entry_points</span><span class="p">(</span><span class="n">group</span><span class="o">=</span><span class="s2">"shop.plugins"</span><span class="p">)</span>
+
+<span class="k">for</span> <span class="n">plugin_entry</span> <span class="ow">in</span> <span class="n">plugins</span><span class="p">:</span>
+    <span class="n">plugin_callable</span> <span class="o">=</span> <span class="n">plugin_entry</span><span class="o">.</span><span class="n">load</span><span class="p">()</span>
+    <span class="n">plugin_callable</span><span class="p">()</span>
+</code></pre>
+<p>Line by line:</p>
+<ol>
+<li><code>entry_points</code> reads installed distribution metadata.</li>
+<li><code>group="shop.plugins"</code> selects only entry points registered for this plugin group.</li>
+<li>Each returned entry point describes a registered component.</li>
+<li><code>.load()</code> imports the referenced object.</li>
+<li>The example calls the loaded function.</li>
+</ol>
+<p>Only load plugins from distributions you trust. Loading a plugin imports third-party code and executes its module-level code.</p>
+<h2 class="section-anchor" id="44-typing-information-in-distributions">44. Typing Information in Distributions</h2>
+<p>If a library provides inline type annotations and wants type checkers to treat it as a typed package, it can include a <code>py.typed</code> marker file in the package.</p>
+<p>Example:</p>
+<pre><code class="language-text">src/
+└── shop/
+    ├── __init__.py
+    ├── billing.py
+    └── py.typed
+</code></pre>
+<p>For a setuptools package, include it as package data:</p>
+<pre><code class="language-toml"><span class="k">[tool.setuptools.package-data]</span>
+<span class="n">shop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">[</span><span class="s2">"py.typed"</span><span class="p">,</span><span class="w"> </span><span class="s2">"data/*.json"</span><span class="p">]</span>
+</code></pre>
+<p>The <code>py.typed</code> file is normally empty. It signals that the package's inline type information is intended for use by type checkers. Follow PEP 561 for more advanced cases, including stub-only distributions.</p>
+<h2 class="section-anchor" id="45-measuring-import-time">45. Measuring Import Time</h2>
+<p>Do not guess which import makes startup slow. Measure it.</p>
+<pre><code class="language-bash">python<span class="w"> </span>-X<span class="w"> </span>importtime<span class="w"> </span>-c<span class="w"> </span><span class="s2">"import shop"</span>
+</code></pre>
+<p>This prints import timing information to standard error, including self time and cumulative time for imports. Use it to identify expensive import chains before adding lazy-loading complexity.</p>
+<hr/>
+<h1 class="section-anchor" id="part-xi--import-style-and-engineering-practices">Part XI — Import Style and Engineering Practices</h1>
+<h2 class="section-anchor" id="46-pep-8-import-ordering">46. PEP 8 Import Ordering</h2>
+<p>A common import grouping is:</p>
+<ol>
+<li>Standard-library imports.</li>
+<li>Third-party imports.</li>
+<li>Local application/package imports.</li>
+</ol>
+<p>Example:</p>
+<pre><code class="language-python"><span class="c1"># Standard library</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="c1"># Third-party</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">requests</span>
+
+<span class="c1"># Local application</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">shop.billing</span><span class="w"> </span><span class="kn">import</span> <span class="n">create_invoice</span>
+</code></pre>
+<p>Keep a blank line between groups. Prefer one import per line for ordinary <code>import</code> statements and avoid wildcard imports in production code.</p>
+<p>Tools such as Ruff and isort can organize and validate imports automatically.</p>
+<h2 class="section-anchor" id="47-common-project-files">47. Common Project Files</h2>
+<table>
+<thead>
+<tr>
+<th>File/folder</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>pyproject.toml</code></td>
+<td>Build metadata and tool configuration</td>
+</tr>
+<tr>
+<td><code>README.md</code></td>
+<td>Project documentation</td>
+</tr>
+<tr>
+<td><code>LICENSE</code></td>
+<td>License text</td>
+</tr>
+<tr>
+<td><code>src/</code></td>
+<td>Importable package source in a src-layout project</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>Automated tests</td>
+</tr>
+<tr>
+<td><code>.venv/</code></td>
+<td>Local virtual environment; do not commit it</td>
+</tr>
+<tr>
+<td><code>dist/</code></td>
+<td>Built distribution files; usually do not commit it</td>
+</tr>
+<tr>
+<td><code>build/</code></td>
+<td>Temporary build output; usually do not commit it</td>
+</tr>
+<tr>
+<td><code>__pycache__/</code></td>
+<td>Generated bytecode cache; usually do not commit it</td>
+</tr>
+</tbody>
+</table>
+<p>A common <code>.gitignore</code> excerpt:</p>
+<pre><code class="language-gitignore">.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+build/
+dist/
+*.egg-info/
+</code></pre>
+<p>Do not put credentials, API tokens, or private keys in source files or package metadata.</p>
+<h2 class="section-anchor" id="48-common-packaging-and-importing-pitfalls">48. Common Packaging and Importing Pitfalls</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Likely cause</th>
+<th>Practical fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ModuleNotFoundError</code> for your own package</td>
+<td>Package is not installed or project root is not on the correct import path</td>
+<td>Activate the intended environment and install with <code>python -m pip install -e .</code></td>
+</tr>
+<tr>
+<td>Works in repository, fails after installation</td>
+<td>Source-tree import masked a missing packaged file</td>
+<td>Build a wheel and test it in a clean environment</td>
+</tr>
+<tr>
+<td><code>attempted relative import with no known parent package</code></td>
+<td>A package module was run directly by file path</td>
+<td>Run it with <code>python -m package.module</code> or provide a package entry point</td>
+</tr>
+<tr>
+<td><code>partially initialized module</code></td>
+<td>Circular import or local module shadowing</td>
+<td>Inspect import order and <code>module.__file__</code>; consider restructuring modules</td>
+</tr>
+<tr>
+<td>Wrong version is imported</td>
+<td>Multiple environments or duplicate module names</td>
+<td>Check <code>sys.executable</code>, <code>sys.path</code>, and <code>module.__file__</code></td>
+</tr>
+<tr>
+<td>Package data missing after install</td>
+<td>Data files were not included in the wheel</td>
+<td>Configure package data and inspect the wheel contents</td>
+</tr>
+<tr>
+<td>CLI command not found</td>
+<td>Environment not activated, entry point not configured, or package not reinstalled</td>
+<td>Check <code>[project.scripts]</code> and reinstall the package</td>
+</tr>
+<tr>
+<td>Old files appear in release</td>
+<td><code>dist/</code> contains stale artifacts</td>
+<td>Delete <code>dist/</code> and rebuild before uploading</td>
+</tr>
+<tr>
+<td><code>from module import name</code> is stale after reload</td>
+<td>Local name still references the previous object</td>
+<td>Re-import the name or access it through the module object</td>
+</tr>
+<tr>
+<td><code>isinstance()</code> unexpectedly fails across imports</td>
+<td>Same source file imported under different module names</td>
+<td>Use one consistent package import path and avoid running a module both as a script and by its package name</td>
+</tr>
+</tbody>
+</table>
+<h2 class="section-anchor" id="49-useful-commands-cheat-sheet">49. Useful Commands Cheat Sheet</h2>
+<table>
+<thead>
+<tr>
+<th>Goal</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Check Python version</td>
+<td><code>python --version</code></td>
+</tr>
+<tr>
+<td>Create a venv</td>
+<td><code>python -m venv .venv</code></td>
+</tr>
+<tr>
+<td>Upgrade pip</td>
+<td><code>python -m pip install --upgrade pip</code></td>
+</tr>
+<tr>
+<td>Install current project</td>
+<td><code>python -m pip install .</code></td>
+</tr>
+<tr>
+<td>Install editable project</td>
+<td><code>python -m pip install -e .</code></td>
+</tr>
+<tr>
+<td>Install development extra</td>
+<td><code>python -m pip install -e ".[dev]"</code></td>
+</tr>
+<tr>
+<td>Run tests</td>
+<td><code>python -m pytest</code></td>
+</tr>
+<tr>
+<td>Run a module</td>
+<td><code>python -m package.module</code></td>
+</tr>
+<tr>
+<td>Run a package</td>
+<td><code>python -m package</code></td>
+</tr>
+<tr>
+<td>Build sdist and wheel</td>
+<td><code>python -m build</code></td>
+</tr>
+<tr>
+<td>Inspect installed metadata</td>
+<td><code>python -m pip show distribution-name</code></td>
+</tr>
+<tr>
+<td>Inspect import path</td>
+<td><code>python -c "import sys; print(sys.path)"</code></td>
+</tr>
+<tr>
+<td>Inspect a module origin</td>
+<td><code>python -c "import json; print(json.__file__)"</code></td>
+</tr>
+<tr>
+<td>Measure import time</td>
+<td><code>python -X importtime -c "import package"</code></td>
+</tr>
+</tbody>
+</table>
+<hr/>
+<h1 class="section-anchor" id="part-xii--practice-and-quick-reference">Part XII — Practice and Quick Reference</h1>
+<h2 class="section-anchor" id="50-practice-exercises">50. Practice Exercises</h2>
+<p>Try solving each exercise before looking at documentation or an existing implementation.</p>
+<h3 class="section-anchor" id="exercise-1--create-a-simple-module">Exercise 1 — Create a simple module</h3>
+<p>Create <code>string_utils.py</code> with:</p>
+<ul>
+<li><code>reverse_text(value)</code> that returns a reversed string.</li>
+<li><code>count_words(value)</code> that returns the number of whitespace-separated words.</li>
+</ul>
+<p>Import both functions from another file and call them.</p>
+<h3 class="section-anchor" id="exercise-2--build-a-package">Exercise 2 — Build a package</h3>
+<p>Create this package:</p>
+<pre><code class="language-text">school/
+├── __init__.py
+├── students.py
+└── courses.py
+</code></pre>
+<p>Implement one function in each module. Re-export both functions from <code>school/__init__.py</code> and import them from the package root.</p>
+<h3 class="section-anchor" id="exercise-3--absolute-and-relative-imports">Exercise 3 — Absolute and relative imports</h3>
+<p>Create a nested package:</p>
+<pre><code class="language-text">company/
+├── __init__.py
+├── employees.py
+└── payroll/
+    ├── __init__.py
+    └── salary.py
+</code></pre>
+<p>Use one absolute import and one relative import. Run the module with <code>python -m company.payroll.salary</code> from the correct directory.</p>
+<h3 class="section-anchor" id="exercise-4--main-guard">Exercise 4 — Main guard</h3>
+<p>Create a module containing a function and a <code>main()</code> function. Verify that <code>main()</code> runs when the file is executed but does not run when another module imports it.</p>
+<h3 class="section-anchor" id="exercise-5--diagnose-a-circular-import">Exercise 5 — Diagnose a circular import</h3>
+<p>Create two modules that import each other. Observe the partially initialized module error. Refactor the shared class into a third module.</p>
+<h3 class="section-anchor" id="exercise-6--inspect-the-import-system">Exercise 6 — Inspect the import system</h3>
+<p>Use <code>sys.modules</code>, <code>sys.path</code>, <code>module.__file__</code>, and <code>importlib.util.find_spec()</code> to inspect the <code>json</code> module.</p>
+<h3 class="section-anchor" id="exercise-7--build-an-installable-package">Exercise 7 — Build an installable package</h3>
+<p>Create a <code>src/</code>-layout package with <code>pyproject.toml</code>, install it in editable mode, run a test, and build a wheel.</p>
+<h3 class="section-anchor" id="exercise-8--include-package-data">Exercise 8 — Include package data</h3>
+<p>Add a JSON configuration file to your package. Include it in the wheel and read it with <code>importlib.resources.files()</code>.</p>
+<h3 class="section-anchor" id="exercise-9--create-a-console-command">Exercise 9 — Create a console command</h3>
+<p>Add a <code>main()</code> function and configure <code>[project.scripts]</code>. Install the project and run the generated command.</p>
+<h3 class="section-anchor" id="exercise-10--test-a-wheel-outside-the-repository">Exercise 10 — Test a wheel outside the repository</h3>
+<p>Build the wheel, install it in a clean virtual environment, move outside the source tree, then import and use the package.</p>
+<h2 class="section-anchor" id="51-commonly-used-standard-library-modules-and-apis">51. Commonly Used Standard-Library Modules and APIs</h2>
+<p>This is the practical map of the tools used throughout this guide. You do not need to memorize every function; know which module to consult for each job.</p>
+<table>
+<thead>
+<tr>
+<th>Module / API</th>
+<th>Common use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sys</code></td>
+<td>Inspect interpreter state, <code>sys.path</code>, <code>sys.modules</code>, <code>sys.meta_path</code>, and <code>sys.executable</code></td>
+</tr>
+<tr>
+<td><code>importlib</code></td>
+<td>Import modules dynamically and reload modules</td>
+</tr>
+<tr>
+<td><code>importlib.util</code></td>
+<td>Find module specifications with <code>find_spec()</code></td>
+</tr>
+<tr>
+<td><code>importlib.resources</code></td>
+<td>Read data files shipped inside packages</td>
+</tr>
+<tr>
+<td><code>importlib.metadata</code></td>
+<td>Read installed distribution metadata and discover entry points</td>
+</tr>
+<tr>
+<td><code>venv</code></td>
+<td>Create isolated Python environments</td>
+</tr>
+<tr>
+<td><code>runpy</code></td>
+<td>Run a module or script using Python's execution mechanisms; mainly useful for advanced tooling</td>
+</tr>
+</tbody>
+</table>
+<h3 class="section-anchor" id="511-inspect-the-active-python-environment-with-sys">51.1 Inspect the active Python environment with <code>sys</code></h3>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">executable</span><span class="p">)</span>       <span class="c1"># Exact Python interpreter running this program</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">version</span><span class="p">)</span>          <span class="c1"># Full interpreter version/build information</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">path</span><span class="p">)</span>             <span class="c1"># Search locations used by the path-based finder</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"json"</span> <span class="ow">in</span> <span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">)</span>  <span class="c1"># Whether json is already loaded by this name</span>
+</code></pre>
+<h3 class="section-anchor" id="512-find-a-module-with-importlibutil">51.2 Find a module with <code>importlib.util</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.util</span><span class="w"> </span><span class="kn">import</span> <span class="n">find_spec</span>
+
+<span class="n">spec</span> <span class="o">=</span> <span class="n">find_spec</span><span class="p">(</span><span class="s2">"json"</span><span class="p">)</span>
+<span class="k">if</span> <span class="n">spec</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"json cannot be found"</span><span class="p">)</span>
+<span class="k">else</span><span class="p">:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Found:"</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Origin:"</span><span class="p">,</span> <span class="n">spec</span><span class="o">.</span><span class="n">origin</span><span class="p">)</span>
+</code></pre>
+<p>This checks discovery, not whether importing the module will successfully execute all of its code.</p>
+<h3 class="section-anchor" id="513-read-package-resources-with-importlibresources">51.3 Read package resources with <code>importlib.resources</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.resources</span><span class="w"> </span><span class="kn">import</span> <span class="n">files</span>
+
+<span class="n">resource</span> <span class="o">=</span> <span class="n">files</span><span class="p">(</span><span class="s2">"shop"</span><span class="p">)</span><span class="o">.</span><span class="n">joinpath</span><span class="p">(</span><span class="s2">"data"</span><span class="p">,</span> <span class="s2">"tax_rates.json"</span><span class="p">)</span>
+<span class="n">contents</span> <span class="o">=</span> <span class="n">resource</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">contents</span><span class="p">)</span>
+</code></pre>
+<p>Use this rather than building a resource path from the current working directory.</p>
+<h3 class="section-anchor" id="514-read-installed-package-metadata-with-importlibmetadata">51.4 Read installed package metadata with <code>importlib.metadata</code></h3>
+<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">importlib.metadata</span><span class="w"> </span><span class="kn">import</span> <span class="n">metadata</span><span class="p">,</span> <span class="n">version</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="n">version</span><span class="p">(</span><span class="s2">"sample-shop-utils"</span><span class="p">))</span>
+<span class="n">project_metadata</span> <span class="o">=</span> <span class="n">metadata</span><span class="p">(</span><span class="s2">"sample-shop-utils"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">project_metadata</span><span class="p">[</span><span class="s2">"Name"</span><span class="p">])</span>
+</code></pre>
+<p>These functions read metadata for an installed distribution. They do not import the Python package itself.</p>
+<h3 class="section-anchor" id="515-when-would-you-use-runpy">51.5 When would you use <code>runpy</code>?</h3>
+<p><code>runpy.run_module("package.module", run_name="__main__")</code> executes a module's code using module execution semantics and returns its resulting global namespace. It is useful for tooling that needs to run modules programmatically. For ordinary application commands, prefer the shell form <code>python -m package.module</code> because it is easier to understand and debug.</p>
+<h2 class="section-anchor" id="52-quick-reference">52. Quick Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Syntax / API</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Import a module</td>
+<td><code>import module</code></td>
+<td>Bind module object by its top-level name</td>
+</tr>
+<tr>
+<td>Import a name</td>
+<td><code>from module import name</code></td>
+<td>Bind a specific object directly</td>
+</tr>
+<tr>
+<td>Alias</td>
+<td><code>import module as alias</code></td>
+<td>Use a local alternative name</td>
+</tr>
+<tr>
+<td>Package initializer</td>
+<td><code>__init__.py</code></td>
+<td>Initialize a regular package</td>
+</tr>
+<tr>
+<td>Wildcard exports</td>
+<td><code>__all__</code></td>
+<td>Control names imported by <code>import *</code></td>
+</tr>
+<tr>
+<td>Module cache</td>
+<td><code>sys.modules</code></td>
+<td>See loaded modules by import name</td>
+</tr>
+<tr>
+<td>Search path</td>
+<td><code>sys.path</code></td>
+<td>Path-based search locations</td>
+</tr>
+<tr>
+<td>Module metadata</td>
+<td><code>__name__</code>, <code>__package__</code>, <code>__spec__</code></td>
+<td>Inspect runtime/import context</td>
+</tr>
+<tr>
+<td>Main guard</td>
+<td><code>if __name__ == "__main__":</code></td>
+<td>Prevent command-line code from running on import</td>
+</tr>
+<tr>
+<td>Package runner</td>
+<td><code>__main__.py</code></td>
+<td>Support <code>python -m package</code></td>
+</tr>
+<tr>
+<td>Dynamic import</td>
+<td><code>importlib.import_module()</code></td>
+<td>Import from a runtime string</td>
+</tr>
+<tr>
+<td>Module discovery</td>
+<td><code>importlib.util.find_spec()</code></td>
+<td>Ask whether a module can be found</td>
+</tr>
+<tr>
+<td>Reload module</td>
+<td><code>importlib.reload()</code></td>
+<td>Re-execute an imported module (with caveats)</td>
+</tr>
+<tr>
+<td>Package data</td>
+<td><code>importlib.resources.files()</code></td>
+<td>Read resources attached to a package</td>
+</tr>
+<tr>
+<td>Distribution version</td>
+<td><code>importlib.metadata.version()</code></td>
+<td>Read installed distribution metadata</td>
+</tr>
+<tr>
+<td>Build config</td>
+<td><code>pyproject.toml</code></td>
+<td>Declare build system and project metadata</td>
+</tr>
+<tr>
+<td>Editable install</td>
+<td><code>python -m pip install -e .</code></td>
+<td>Install for local development</td>
+</tr>
+<tr>
+<td>Build artifacts</td>
+<td><code>python -m build</code></td>
+<td>Build sdist and wheel</td>
+</tr>
+<tr>
+<td>CLI command</td>
+<td><code>[project.scripts]</code></td>
+<td>Create an installed command wrapper</td>
+</tr>
+<tr>
+<td>Plugin discovery</td>
+<td><code>importlib.metadata.entry_points()</code></td>
+<td>Discover installed plugins</td>
+</tr>
+<tr>
+<td>Namespace package</td>
+<td>No <code>__init__.py</code> at namespace level</td>
+<td>Allow multiple distributions to contribute to a namespace</td>
+</tr>
+</tbody>
+</table>
+<h1 class="section-anchor" id="final-notes-and-common-gotchas">Final Notes and Common Gotchas</h1>
+<ul>
+<li>A module is an importable unit; a <code>.py</code> file is the most common implementation, not the only one.</li>
+<li>A regular package normally has <code>__init__.py</code>; a namespace package deliberately does not.</li>
+<li>An import executes module-level code the first time that module name is loaded in the process.</li>
+<li><code>sys.modules</code> is keyed by import name, not by physical source-file path.</li>
+<li><code>import package.module</code> binds the top-level package name; <code>import package.module as alias</code> binds the alias.</li>
+<li><code>from module import name</code> binds the object reference into the caller's namespace.</li>
+<li><code>__all__</code> controls wildcard imports; it does not provide privacy or block explicit imports.</li>
+<li>Importing a submodule first initializes its parent package, so keep <code>__init__.py</code> lightweight.</li>
+<li>Relative imports need package context; run package modules with <code>python -m</code> rather than by file path.</li>
+<li>The main guard prevents command-line behavior from running as a side effect of an ordinary import.</li>
+<li>A circular import is an initialization-order issue involving partially initialized modules, not a deadlock.</li>
+<li>A local file can shadow a standard-library or third-party module if it is found earlier in the import search process.</li>
+<li>Editable installation is useful during development, but a built wheel must be tested separately.</li>
+<li>Distribution names and import names are separate concepts.</li>
+<li>Non-Python files must be deliberately included in the distribution if runtime code needs them.</li>
+<li>Use <code>importlib.resources</code> rather than assuming package data lives at a path relative to the current working directory.</li>
+<li>Use modern packaging frontends such as <code>python -m build</code>, <code>python -m pip install</code>, and Twine rather than deprecated direct <code>setup.py</code> commands.</li>
+</ul>
+<p>These checks validate the examples in the stated environment. They do not guarantee that every third-party build backend, operating system, Python version, or CI configuration behaves identically.</p>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain module caching, import side effects, package boundaries, and why executable work should be behind a main guard.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Split a single-file script into a small package with a CLI entry point and testable functions.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="07-Choose-Collection.html">07 — Choosing the Right Python Collection</a></div><div class="chapter-card next"><small>Next guide →</small><a href="09-Closures.html">09 — Python Closures</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>

@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Choosing the Right Python Collection — Python Core technical guide." name="description"/><title>Choosing the Right Python Collection | Python Core</title>
+<style>
+:root{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#fff;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;--sidebar:296px;--topbar:66px;--radius:16px;--shadow:0 14px 38px rgba(11,32,38,.08);--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar) + 24px)}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:15.5px;line-height:1.72;-webkit-font-smoothing:antialiased}a{color:#C63222;text-decoration:none}a:hover{text-decoration:underline;color:var(--lava-deep)}button,input{font:inherit}button{cursor:pointer}
+.topbar{position:fixed;z-index:50;inset:0 0 auto var(--sidebar);height:var(--topbar);display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}.topbrand{display:flex;align-items:center;gap:11px;color:var(--navy);font-weight:800;letter-spacing:-.035em;font-size:15px}.brand-mark{width:30px;height:30px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:#fff;font-size:13px;font-weight:900;box-shadow:0 5px 12px rgba(255,54,33,.22)}.topright{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:12px}.topright .meta{border-right:1px solid var(--line);padding-right:14px}.top-action{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 12px;color:var(--navy);font-weight:700;font-size:12px}.top-action:hover{border-color:#FF9B8F;color:var(--lava-deep)}.mobile-menu{display:none;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:var(--navy)}
+.sidebar{position:fixed;z-index:60;left:0;top:0;bottom:0;width:var(--sidebar);background:var(--navy);color:#D9E4E6;overflow-y:auto;padding:22px 16px 28px;scrollbar-width:thin;scrollbar-color:#35535B transparent}.side-head{display:flex;align-items:center;gap:10px;padding:5px 8px 19px;border-bottom:1px solid rgba(255,255,255,.1);margin-bottom:17px}.side-head .brand-mark{width:31px;height:31px}.side-name{color:#fff;font-weight:800;letter-spacing:-.025em;font-size:14px}.side-caption{color:#8FA6AA;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-top:2px;font-weight:800}.home-link{display:flex;align-items:center;gap:10px;padding:9px 11px;border-radius:9px;color:#DDE7E8;font-size:12px;font-weight:700;margin:0 2px 13px}.home-link:hover,.home-link.active{background:#18343C;color:#fff;text-decoration:none}.home-link .home-icon{color:#FF8678;font-size:15px}.side-label{font-size:9px;text-transform:uppercase;letter-spacing:.15em;color:#82999E;font-weight:800;margin:19px 10px 7px}.search-wrap{position:relative;margin:0 2px 16px}.search-wrap:before{content:"⌕";position:absolute;left:12px;top:5px;color:#91A6AA;font-size:19px}.search-wrap input{width:100%;height:39px;border:1px solid #365058;background:#142C33;border-radius:9px;padding:0 12px 0 34px;color:#fff;outline:none;font-size:12px}.search-wrap input::placeholder{color:#8FA4A8}.search-wrap input:focus{border-color:var(--lava);box-shadow:0 0 0 3px rgba(255,54,33,.14)}.nav-group{margin-bottom:8px}.nav-link{display:flex;align-items:flex-start;gap:9px;padding:7px 10px;border-radius:8px;color:#B9C9CC;font-size:11.5px;line-height:1.42;margin:2px 0;transition:background .15s,color .15s}.nav-link .num{font-family:var(--mono);font-size:10px;color:#749097;min-width:20px;padding-top:1px}.nav-link:hover{background:#18343C;color:#fff;text-decoration:none}.nav-link.active{background:rgba(255,54,33,.15);color:#fff;box-shadow:inset 2px 0 var(--lava)}.nav-link.active .num{color:#FF978B}.nav-link.hidden,.side-label.hidden{display:none}.side-foot{border-top:1px solid rgba(255,255,255,.1);margin:22px 5px 0;padding:14px 5px;color:#82999E;font-size:10px;line-height:1.6}
+.overlay{display:none;position:fixed;inset:0;background:rgba(4,17,20,.52);z-index:55}.main{margin-left:var(--sidebar);padding-top:var(--topbar);min-height:100vh}.container{width:min(1160px,100%);margin:0 auto;padding:0 42px 72px}.breadcrumb{display:flex;align-items:center;gap:9px;color:#829095;font-size:11px;padding:21px 0 15px}.breadcrumb .sep{color:#B5C0C3}.hero{position:relative;overflow:hidden;border-radius:19px;padding:37px 42px 33px;margin:4px 0 29px;background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%);box-shadow:0 18px 42px rgba(11,32,38,.14);color:#fff}.hero:before{content:"";position:absolute;width:330px;height:330px;border:1px solid rgba(255,255,255,.08);border-radius:50%;right:-90px;top:-175px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 65px rgba(255,255,255,.02)}.hero:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--lava);right:102px;top:76px;box-shadow:0 0 0 10px rgba(255,54,33,.12),0 0 0 22px rgba(255,54,33,.06)}.eyebrow{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#FF9D91;font-weight:800;margin-bottom:10px}.hero h1{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(30px,4vw,43px);line-height:1.13;letter-spacing:-.045em;font-weight:820;max-width:800px}.hero-meta{position:relative;z-index:1;display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:21px}.pill{font-size:9px;letter-spacing:.08em;font-weight:800;color:#DCE7E9;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 9px;background:rgba(255,255,255,.05)}.hero-accent{display:inline-block;width:24px;height:3px;background:var(--lava);border-radius:3px;vertical-align:middle;margin-right:8px}
+.toc{background:#fff;border:1px solid var(--line);border-radius:13px;padding:17px 20px 16px;margin:0 0 29px;box-shadow:0 5px 17px rgba(11,32,38,.035)}.toc-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}.toc-title{font-size:11px;font-weight:850;text-transform:uppercase;letter-spacing:.11em;color:var(--navy)}.toc-hint{font-size:10px;color:#8A999D}.toc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px;max-height:280px;overflow:auto;padding-right:7px}.toc-list a{display:flex;align-items:flex-start;gap:8px;padding:5px 2px;color:#506268;font-size:12px;line-height:1.45;border-bottom:1px solid #F0F2F2}.toc-list a:before{content:"›";color:var(--lava);font-weight:900}.toc-list a:hover,.toc-list a.active{color:var(--lava-deep);text-decoration:none}.toc-list a.active{font-weight:750}.toc-list.empty{display:block}
+.markdown-body{max-width:100%;overflow-wrap:anywhere}.markdown-body>*:first-child{margin-top:0}.markdown-body h1{font-size:25px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:48px 0 17px;padding-top:19px;border-top:3px solid var(--lava);font-weight:850}.markdown-body h2{font-size:27px;line-height:1.25;letter-spacing:-.03em;color:var(--navy);margin:43px 0 15px;padding-bottom:11px;border-bottom:1px solid var(--line);font-weight:820}.markdown-body h3{font-size:20px;line-height:1.35;letter-spacing:-.02em;color:#1B343B;margin:30px 0 10px;font-weight:780}.markdown-body h4{font-size:16px;color:#29464D;margin:24px 0 8px;font-weight:760}.markdown-body p{margin:0 0 16px;color:#35494F}.markdown-body strong{color:#172D33;font-weight:750}.markdown-body ul,.markdown-body ol{padding-left:25px;margin:5px 0 18px;color:#35494F}.markdown-body li{padding-left:3px;margin:5px 0}.markdown-body li::marker{color:#D94A3A}.markdown-body blockquote{margin:20px 0;padding:13px 18px;border-left:3px solid var(--lava);background:#FFF4F2;border-radius:0 10px 10px 0;color:#43545A}.markdown-body blockquote p:last-child{margin-bottom:0}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:30px 0}.markdown-body a{overflow-wrap:anywhere}.markdown-body code:not(pre code){font-family:var(--mono);font-size:.88em;padding:2px 5px;border-radius:5px;background:#EEF1F2;color:#A12D22;border:1px solid #E3E8E9}.markdown-body pre{margin:17px 0 22px;padding:18px 20px;overflow:auto;border-radius:12px;background:#0B2026;color:#E6F0F1;border:1px solid #18343C;box-shadow:0 8px 22px rgba(11,32,38,.09);font-size:12.5px;line-height:1.68;tab-size:4}.markdown-body pre code{font-family:var(--mono);white-space:pre;word-break:normal;color:inherit;background:none;border:0;padding:0;font-size:inherit}.markdown-body .highlight{color:#E6F0F1}.markdown-body table{display:block;width:max-content;max-width:100%;overflow:auto;border-collapse:separate;border-spacing:0;margin:19px 0 25px;font-size:12.5px;line-height:1.55;border:1px solid #DDE4E6;border-radius:10px;background:#fff;box-shadow:0 5px 16px rgba(11,32,38,.035)}.markdown-body th,.markdown-body td{padding:10px 13px;text-align:left;vertical-align:top;border-bottom:1px solid #E9EDEE;border-right:1px solid #EFF2F2}.markdown-body th{font-weight:800;color:#18343C;background:#F1F4F5;white-space:nowrap}.markdown-body tr:last-child td{border-bottom:0}.markdown-body td:last-child,.markdown-body th:last-child{border-right:0}.markdown-body tr:nth-child(even) td{background:#FAFBFB}.markdown-body img{max-width:100%;height:auto;border-radius:10px}.markdown-body details{margin:12px 0;padding:12px 15px;border:1px solid var(--line);border-radius:10px;background:#fff}.markdown-body summary{cursor:pointer;font-weight:750;color:var(--navy)}.section-anchor{scroll-margin-top:calc(var(--topbar) + 22px)}
+.chapter-nav{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px;padding-top:21px;border-top:1px solid var(--line)}.chapter-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px;min-width:0}.chapter-card.next{text-align:right}.chapter-card a{display:block;color:var(--navy);font-size:13px;font-weight:750;line-height:1.45}.chapter-card small{display:block;color:#819095;font-size:9px;text-transform:uppercase;letter-spacing:.12em;font-weight:800;margin-bottom:5px}.chapter-card a:hover{color:var(--lava-deep);text-decoration:none}.footer{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;color:#89969A;font-size:10px;display:flex;justify-content:space-between;gap:12px}.to-top{position:fixed;right:22px;bottom:22px;z-index:30;width:38px;height:38px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--navy);box-shadow:var(--shadow);font-size:18px;opacity:0;pointer-events:none;transform:translateY(6px);transition:.2s}.to-top.show{opacity:1;pointer-events:auto;transform:none}.empty-search{display:none;color:#9CB0B4;font-size:11px;padding:6px 10px}.empty-search.show{display:block}
+@media(max-width:1100px){.container{padding-left:30px;padding-right:30px}.topbar{padding:0 25px}}
+@media(max-width:780px){:root{--sidebar:296px}.sidebar{transform:translateX(-102%);transition:transform .22s ease;box-shadow:14px 0 35px rgba(0,0,0,.22)}body.nav-open .sidebar{transform:translateX(0)}body.nav-open .overlay{display:block}.topbar{left:0;padding:0 15px;gap:10px}.mobile-menu{display:block}.top-meta .meta{display:none}.main{margin-left:0}.container{padding:0 18px 55px}.breadcrumb{padding-top:15px}.hero{padding:30px 24px 26px;border-radius:15px}.hero:before{right:-225px}.hero:after{right:55px}.markdown-body h2{font-size:24px}.markdown-body h3{font-size:18px}.toc-list{grid-template-columns:1fr;max-height:240px}.chapter-nav{grid-template-columns:1fr}.chapter-card.next{text-align:left}.footer{flex-direction:column}.top-action{padding:7px 9px}}
+@media(max-width:420px){.top-meta{display:none}.hero h1{font-size:31px}.hero{padding:27px 20px}.container{padding-left:14px;padding-right:14px}.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{body{background:#fff;color:#111;font-size:11pt}.sidebar,.topbar,.overlay,.mobile-menu,.to-top,.toc,.chapter-nav{display:none!important}.main{margin:0;padding:0}.container{width:100%;max-width:none;padding:0 12mm}.hero{background:#fff;color:#111;box-shadow:none;border:2px solid var(--navy);padding:22px;margin:0 0 20px}.hero h1{color:#111}.eyebrow{color:#444}.hero:before,.hero:after{display:none}.pill{color:#333;border-color:#aaa}.markdown-body h2,.markdown-body h3,.markdown-body h4{color:#111;break-after:avoid}.markdown-body p,.markdown-body li{color:#111}.markdown-body pre{background:#f4f4f4;color:#111;box-shadow:none;break-inside:avoid;white-space:pre-wrap}.markdown-body code:not(pre code){color:#222;background:#eee}.markdown-body table{box-shadow:none}.markdown-body th{background:#eee}.footer{color:#333}a{color:#111;text-decoration:underline}}
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.markdown-body .highlight .hll { background-color: #ffffcc }
+.markdown-body .highlight { background: #f8f8f8; }
+.markdown-body .highlight .c { color: #3D7B7B; font-style: italic } /* Comment */
+.markdown-body .highlight .err { border: 1px solid #F00 } /* Error */
+.markdown-body .highlight .k { color: #008000; font-weight: bold } /* Keyword */
+.markdown-body .highlight .o { color: #666 } /* Operator */
+.markdown-body .highlight .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.markdown-body .highlight .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.markdown-body .highlight .cp { color: #9C6500 } /* Comment.Preproc */
+.markdown-body .highlight .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.markdown-body .highlight .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.markdown-body .highlight .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.markdown-body .highlight .gd { color: #A00000 } /* Generic.Deleted */
+.markdown-body .highlight .ge { font-style: italic } /* Generic.Emph */
+.markdown-body .highlight .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.markdown-body .highlight .gr { color: #E40000 } /* Generic.Error */
+.markdown-body .highlight .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.markdown-body .highlight .gi { color: #008400 } /* Generic.Inserted */
+.markdown-body .highlight .go { color: #717171 } /* Generic.Output */
+.markdown-body .highlight .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.markdown-body .highlight .gs { font-weight: bold } /* Generic.Strong */
+.markdown-body .highlight .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.markdown-body .highlight .gt { color: #04D } /* Generic.Traceback */
+.markdown-body .highlight .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.markdown-body .highlight .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.markdown-body .highlight .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.markdown-body .highlight .kp { color: #008000 } /* Keyword.Pseudo */
+.markdown-body .highlight .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.markdown-body .highlight .kt { color: #B00040 } /* Keyword.Type */
+.markdown-body .highlight .m { color: #666 } /* Literal.Number */
+.markdown-body .highlight .s { color: #BA2121 } /* Literal.String */
+.markdown-body .highlight .na { color: #687822 } /* Name.Attribute */
+.markdown-body .highlight .nb { color: #008000 } /* Name.Builtin */
+.markdown-body .highlight .nc { color: #00F; font-weight: bold } /* Name.Class */
+.markdown-body .highlight .no { color: #800 } /* Name.Constant */
+.markdown-body .highlight .nd { color: #A2F } /* Name.Decorator */
+.markdown-body .highlight .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.markdown-body .highlight .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.markdown-body .highlight .nf { color: #00F } /* Name.Function */
+.markdown-body .highlight .nl { color: #767600 } /* Name.Label */
+.markdown-body .highlight .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.markdown-body .highlight .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.markdown-body .highlight .nv { color: #19177C } /* Name.Variable */
+.markdown-body .highlight .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.markdown-body .highlight .w { color: #BBB } /* Text.Whitespace */
+.markdown-body .highlight .mb { color: #666 } /* Literal.Number.Bin */
+.markdown-body .highlight .mf { color: #666 } /* Literal.Number.Float */
+.markdown-body .highlight .mh { color: #666 } /* Literal.Number.Hex */
+.markdown-body .highlight .mi { color: #666 } /* Literal.Number.Integer */
+.markdown-body .highlight .mo { color: #666 } /* Literal.Number.Oct */
+.markdown-body .highlight .sa { color: #BA2121 } /* Literal.String.Affix */
+.markdown-body .highlight .sb { color: #BA2121 } /* Literal.String.Backtick */
+.markdown-body .highlight .sc { color: #BA2121 } /* Literal.String.Char */
+.markdown-body .highlight .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.markdown-body .highlight .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.markdown-body .highlight .s2 { color: #BA2121 } /* Literal.String.Double */
+.markdown-body .highlight .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.markdown-body .highlight .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.markdown-body .highlight .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.markdown-body .highlight .sx { color: #008000 } /* Literal.String.Other */
+.markdown-body .highlight .sr { color: #A45A77 } /* Literal.String.Regex */
+.markdown-body .highlight .s1 { color: #BA2121 } /* Literal.String.Single */
+.markdown-body .highlight .ss { color: #19177C } /* Literal.String.Symbol */
+.markdown-body .highlight .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.markdown-body .highlight .fm { color: #00F } /* Name.Function.Magic */
+.markdown-body .highlight .vc { color: #19177C } /* Name.Variable.Class */
+.markdown-body .highlight .vg { color: #19177C } /* Name.Variable.Global */
+.markdown-body .highlight .vi { color: #19177C } /* Name.Variable.Instance */
+.markdown-body .highlight .vm { color: #19177C } /* Name.Variable.Magic */
+.markdown-body .highlight .il { color: #666 } /* Literal.Number.Integer.Long */
+.markdown-body .highlight .c,.markdown-body .highlight .ch,.markdown-body .highlight .cm,.markdown-body .highlight .c1,.markdown-body .highlight .cs{color:#8EA5AA;font-style:italic}
+.markdown-body .highlight .k,.markdown-body .highlight .kc,.markdown-body .highlight .kd,.markdown-body .highlight .kn,.markdown-body .highlight .kp,.markdown-body .highlight .kr{color:#FF9B8D;font-weight:700}
+.markdown-body .highlight .s,.markdown-body .highlight .sa,.markdown-body .highlight .sb,.markdown-body .highlight .sc,.markdown-body .highlight .dl,.markdown-body .highlight .sd,.markdown-body .highlight .s2,.markdown-body .highlight .se,.markdown-body .highlight .sh,.markdown-body .highlight .si,.markdown-body .highlight .sx,.markdown-body .highlight .sr,.markdown-body .highlight .s1,.markdown-body .highlight .ss{color:#B6DCA8}
+.markdown-body .highlight .nf,.markdown-body .highlight .fm{color:#8DD7E5}.markdown-body .highlight .nc,.markdown-body .highlight .nd{color:#F3C978}.markdown-body .highlight .mi,.markdown-body .highlight .mf,.markdown-body .highlight .mh,.markdown-body .highlight .mo{color:#D9B8F0}.markdown-body .highlight .o,.markdown-body .highlight .ow{color:#FFB5A9}.markdown-body .highlight .nb,.markdown-body .highlight .bp{color:#A7D8E5}
+
+.code-wrap{position:relative}.code-wrap .copy-code{position:absolute;right:10px;top:10px;z-index:2;border:1px solid #35535B;border-radius:7px;background:#18343C;color:#DDE8E9;padding:4px 8px;font-size:10px;font-weight:700;opacity:.86}.code-wrap .copy-code:hover{border-color:#FF8A7C;color:#fff}.code-wrap pre{padding-top:39px}
+
+
+/* Shared theme system */
+:root{color-scheme:light}
+html[data-theme="databricks"]{--lava:#FF3621;--lava-deep:#D92D1D;--ink:#172A30;--muted:#64757A;--navy:#0B2026;--navy-2:#18343C;--paper:#F6F7F8;--white:#FFFFFF;--line:#E3E8EA;--soft:#EDF1F2;--green:#2C8062;color-scheme:light}
+html[data-theme="midnight"]{--lava:#FF7665;--lava-deep:#FF9789;--ink:#E4EEF0;--muted:#9DB0B5;--navy:#081419;--navy-2:#18343C;--paper:#0D191E;--white:#172930;--line:#2A4149;--soft:#1C3239;--green:#68C39A;color-scheme:dark}
+html[data-theme="ocean"]{--lava:#168AAD;--lava-deep:#08789A;--ink:#203746;--muted:#657D89;--navy:#102A43;--navy-2:#1B4965;--paper:#F1F7FA;--white:#FFFFFF;--line:#D8E5EA;--soft:#E8F2F6;--green:#2C8062;color-scheme:light}
+html[data-theme="paper"]{--lava:#C66B26;--lava-deep:#A94F16;--ink:#3D332A;--muted:#776B5E;--navy:#35291F;--navy-2:#5B4432;--paper:#FAF5EB;--white:#FFFCF5;--line:#E9DDCB;--soft:#F2E9DA;--green:#567B50;color-scheme:light}
+.theme-control{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.theme-label{font-size:11px;color:var(--muted);font-weight:750}
+.theme-select{height:34px;min-width:116px;border:1px solid var(--line);border-radius:9px;background:var(--white);color:var(--ink);padding:0 28px 0 10px;font:700 11px var(--sans);outline:none;cursor:pointer}
+.theme-select:focus{border-color:var(--lava);box-shadow:0 0 0 3px color-mix(in srgb,var(--lava) 18%,transparent)}
+html[data-theme="midnight"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="midnight"] .topbar{background:rgba(17,32,38,.96);border-color:var(--line)}
+html[data-theme="midnight"] .topbrand{color:var(--ink)}
+html[data-theme="midnight"] .top-action,html[data-theme="midnight"] .mobile-menu,html[data-theme="midnight"] .to-top{background:var(--white);color:var(--ink);border-color:var(--line)}
+html[data-theme="midnight"] .breadcrumb{color:var(--muted)}
+html[data-theme="midnight"] .toc,html[data-theme="midnight"] .chapter-card,html[data-theme="midnight"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .toc-title,html[data-theme="midnight"] .markdown-body h1,html[data-theme="midnight"] .markdown-body h2,html[data-theme="midnight"] .markdown-body h3,html[data-theme="midnight"] .markdown-body h4,html[data-theme="midnight"] .markdown-body summary,html[data-theme="midnight"] .chapter-card a{color:var(--ink)}
+html[data-theme="midnight"] .toc-hint,html[data-theme="midnight"] .toc-list a,html[data-theme="midnight"] .chapter-card small,html[data-theme="midnight"] .footer{color:var(--muted)}
+html[data-theme="midnight"] .toc-list a{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body p,html[data-theme="midnight"] .markdown-body ul,html[data-theme="midnight"] .markdown-body ol,html[data-theme="midnight"] .markdown-body li,html[data-theme="midnight"] .markdown-body blockquote{color:var(--ink)}
+html[data-theme="midnight"] .markdown-body strong{color:#F4FAFB}
+html[data-theme="midnight"] .markdown-body blockquote{background:#1B3037;border-left-color:var(--lava)}
+html[data-theme="midnight"] .markdown-body code:not(pre code){background:#21363D;color:#FFB2A8;border-color:#344C54}
+html[data-theme="midnight"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th,html[data-theme="midnight"] .markdown-body td{border-color:var(--line)}
+html[data-theme="midnight"] .markdown-body th{background:#21373F;color:#E8F1F2}
+html[data-theme="midnight"] .markdown-body tr:nth-child(even) td{background:#1A2D34}
+html[data-theme="midnight"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="midnight"] .chapter-card a:hover{color:var(--lava-deep)}
+html[data-theme="ocean"] body,html[data-theme="paper"] body{background:var(--paper);color:var(--ink)}
+html[data-theme="ocean"] .topbar,html[data-theme="paper"] .topbar{background:color-mix(in srgb,var(--white) 95%,transparent);border-color:var(--line)}
+html[data-theme="ocean"] .topbrand,html[data-theme="paper"] .topbrand{color:var(--navy)}
+html[data-theme="ocean"] .top-action,html[data-theme="ocean"] .mobile-menu,html[data-theme="ocean"] .to-top,html[data-theme="paper"] .top-action,html[data-theme="paper"] .mobile-menu,html[data-theme="paper"] .to-top{background:var(--white);color:var(--navy);border-color:var(--line)}
+html[data-theme="ocean"] .toc,html[data-theme="ocean"] .chapter-card,html[data-theme="ocean"] .markdown-body details,html[data-theme="paper"] .toc,html[data-theme="paper"] .chapter-card,html[data-theme="paper"] .markdown-body details{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .toc-title,html[data-theme="ocean"] .markdown-body h1,html[data-theme="ocean"] .markdown-body h2,html[data-theme="ocean"] .markdown-body h3,html[data-theme="ocean"] .markdown-body h4,html[data-theme="ocean"] .markdown-body summary,html[data-theme="ocean"] .chapter-card a,html[data-theme="paper"] .toc-title,html[data-theme="paper"] .markdown-body h1,html[data-theme="paper"] .markdown-body h2,html[data-theme="paper"] .markdown-body h3,html[data-theme="paper"] .markdown-body h4,html[data-theme="paper"] .markdown-body summary,html[data-theme="paper"] .chapter-card a{color:var(--navy)}
+html[data-theme="ocean"] .toc-hint,html[data-theme="ocean"] .toc-list a,html[data-theme="ocean"] .chapter-card small,html[data-theme="ocean"] .footer,html[data-theme="paper"] .toc-hint,html[data-theme="paper"] .toc-list a,html[data-theme="paper"] .chapter-card small,html[data-theme="paper"] .footer{color:var(--muted)}
+html[data-theme="ocean"] .toc-list a,html[data-theme="paper"] .toc-list a{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body p,html[data-theme="ocean"] .markdown-body ul,html[data-theme="ocean"] .markdown-body ol,html[data-theme="ocean"] .markdown-body li,html[data-theme="paper"] .markdown-body p,html[data-theme="paper"] .markdown-body ul,html[data-theme="paper"] .markdown-body ol,html[data-theme="paper"] .markdown-body li{color:var(--ink)}
+html[data-theme="ocean"] .markdown-body strong,html[data-theme="paper"] .markdown-body strong{color:var(--navy)}
+html[data-theme="ocean"] .markdown-body blockquote{background:#E5F2F7;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="paper"] .markdown-body blockquote{background:#F4EBDD;color:var(--ink);border-left-color:var(--lava)}
+html[data-theme="ocean"] .markdown-body code:not(pre code){background:#E6F1F5;color:#086B88;border-color:#D1E4EB}
+html[data-theme="paper"] .markdown-body code:not(pre code){background:#F2E9DB;color:#8D4B1C;border-color:#E7D9C4}
+html[data-theme="ocean"] .markdown-body table,html[data-theme="paper"] .markdown-body table{background:var(--white);border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th,html[data-theme="ocean"] .markdown-body td,html[data-theme="paper"] .markdown-body th,html[data-theme="paper"] .markdown-body td{border-color:var(--line)}
+html[data-theme="ocean"] .markdown-body th{background:#E4F0F5;color:#153A4A}
+html[data-theme="paper"] .markdown-body th{background:#F1E7D8;color:#45372B}
+html[data-theme="ocean"] .markdown-body tr:nth-child(even) td{background:#F6FAFC}
+html[data-theme="paper"] .markdown-body tr:nth-child(even) td{background:#FBF7F0}
+html[data-theme="ocean"] .markdown-body a,html[data-theme="paper"] .markdown-body a{color:var(--lava-deep)}
+html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter-card a:hover{color:var(--lava-deep)}
+@media(max-width:780px){.theme-label{display:none}.theme-select{min-width:102px;max-width:108px;height:32px;padding-left:8px;padding-right:21px;font-size:10px}.theme-control{gap:4px}.topright{gap:7px}}
+@media(max-width:420px){.theme-select{min-width:90px;max-width:94px}.top-action{padding:7px 8px;font-size:10px}}
+@media print{.theme-control{display:none!important}}
+
+
+
+.priority-tag{flex-shrink:0;align-self:flex-start;margin-left:auto;font-size:7.5px;line-height:1.2;letter-spacing:.04em;font-weight:900;padding:3px 5px;border-radius:5px;white-space:nowrap;border:1px solid rgba(255,255,255,.13)}
+.priority-tag.core{color:#B9E3D0;background:rgba(50,145,105,.16)}
+.priority-tag.senior{color:#FFD0A9;background:rgba(230,130,60,.13)}
+.priority-tag.advanced{color:#C1D0D4;background:rgba(150,170,176,.12)}
+.nav-link>span:nth-child(2){flex:1;min-width:0}
+.path-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:20px 0 28px}
+.path-card{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 5px 16px rgba(11,32,38,.035);min-width:0}
+.path-card .path-kicker{font-size:9px;letter-spacing:.12em;text-transform:uppercase;font-weight:900;color:var(--lava-deep)}
+.path-card h3{margin:7px 0 7px;color:var(--navy);font-size:18px;line-height:1.25}
+.path-card p{color:var(--muted);font-size:13px;margin:0 0 12px}
+.path-card ul.path-links{margin:0;padding-left:17px}
+.path-card ul.path-links li{margin:6px 0;font-size:12px;line-height:1.45}
+.path-card .path-links a{color:var(--ink)}
+.path-card .path-links a:hover{color:var(--lava-deep)}
+.path-note,.project-callout{padding:16px 18px;border:1px solid var(--line);border-left:4px solid var(--lava);border-radius:10px;background:var(--soft);margin:18px 0 24px}
+.path-note p,.project-callout p{margin:0 0 6px}.path-note p:last-child,.project-callout p:last-child{margin-bottom:0}
+.practice-check{margin:38px 0 16px;padding:23px 25px;background:var(--white);border:1px solid var(--line);border-radius:15px;box-shadow:0 6px 20px rgba(11,32,38,.04)}
+.practice-check h2{margin:0 0 15px;padding:0;border:0;font-size:22px}
+.practice-check-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.practice-check-block{padding:14px 15px;background:var(--soft);border-radius:10px}
+.practice-check-block h3{margin:0 0 7px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--navy)}
+.practice-check-block p{margin:0;font-size:13px;color:var(--ink)}
+.practice-check-block ul{margin:0;padding-left:18px;font-size:13px}
+.practice-check .check-footer{font-size:12px;color:var(--muted);margin:13px 0 0}
+.practice-lab-hero{background:linear-gradient(115deg,#0B2026 0%,#15333B 68%,#24434A 100%)}
+.practice-lab-hero .eyebrow{color:#FF9D91}
+.code-review-panel{background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:18px 20px;margin:20px 0}
+.code-review-panel h3{margin-top:0}
+.code-review-panel summary{cursor:pointer;font-weight:800;color:var(--navy)}
+.practice-project-steps{counter-reset:projectstep;list-style:none;padding:0!important}
+.practice-project-steps>li{counter-increment:projectstep;position:relative;padding:5px 0 14px 42px;margin:0 0 9px;border-bottom:1px solid var(--line)}
+.practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
+@media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
+</style></head><body>
+<div class="overlay" id="overlay"></div>
+<aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
+<a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Core Interview Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link active" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Interview Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Senior Interviews</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
+<header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
+<main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Collections, files, and standard library</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Collections, files, and standard library</div><h1>Choosing the Right Python Collection</h1><div class="hero-meta"><span class="pill">CHAPTER 07</span><span class="pill">COLLECTIONS, FILES, AND STANDARD LIBRARY</span><span class="pill">CORE PRIORITY</span></div></section>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#core-built-in-types">Core Built-In Types</a><a href="#specialized-collections-collections-module">Specialized Collections (`collections` Module)</a><a href="#priority-queues-and-sorted-sequences--heapq-and-bisect">Priority Queues and Sorted Sequences — `heapq` and `bisect`</a><a href="#also-worth-knowing">Also Worth Knowing</a><a href="#common-pitfalls--best-practices">Common Pitfalls &amp; Best Practices</a><a href="#choosing-the-right-collection-decision-tree">Choosing the Right Collection: Decision Tree</a><a href="#quick-reference-memory--performance">Quick Reference: Memory &amp; Performance</a><a href="#interview-gotchas">Interview Gotchas</a><a href="#interview-practical-check">Interview &amp; Practical Check</a></div></nav><article class="markdown-body"><h2 class="section-anchor" id="core-built-in-types">Core Built-In Types</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Mutability</th>
+<th>Order</th>
+<th>Duplicates</th>
+<th>Lookup/Indexing</th>
+<th>Insertion/Append</th>
+<th>Memory Footprint</th>
+<th>Use Case Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>list</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>O(1) for index, O(n) for membership test</td>
+<td>O(1) amortized append</td>
+<td>Moderate</td>
+<td>Ordered, resizable sequence with duplicates</td>
+</tr>
+<tr>
+<td><strong>tuple</strong></td>
+<td>Immutable</td>
+<td>Yes</td>
+<td>Yes</td>
+<td>O(1) for index, O(n) for membership test</td>
+<td>N/A</td>
+<td>Low</td>
+<td>Fixed-size records; hashable keys for dicts</td>
+</tr>
+<tr>
+<td><strong>set</strong></td>
+<td>Mutable</td>
+<td>No</td>
+<td>No</td>
+<td>O(1) membership/test</td>
+<td>O(1)</td>
+<td>Moderate-High</td>
+<td>Unique-item collection; fast de-dup and lookups</td>
+</tr>
+<tr>
+<td><strong>frozenset</strong></td>
+<td>Immutable</td>
+<td>No</td>
+<td>No</td>
+<td>O(1) membership/test</td>
+<td>N/A</td>
+<td>Moderate-High</td>
+<td>Hashable set for use as dict keys or in other sets</td>
+</tr>
+<tr>
+<td><strong>dict</strong></td>
+<td>Mutable</td>
+<td>Yes*</td>
+<td>N/A</td>
+<td>O(1) key lookup</td>
+<td>O(1)</td>
+<td>High</td>
+<td>Key→value mapping; fast lookups and inserts</td>
+</tr>
+</tbody>
+</table>
+<p>*Insertion-ordered; iteration order is not a sorting guarantee.</p>
+<h3 class="section-anchor" id="list">list</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>You need an ordered, growable collection that may include duplicates.</li>
+<li>Frequent random access by index.</li>
+<li>Sequential iteration with modifications (via loops).</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>Large datasets requiring many membership tests (<code>x in lst</code>)—those run in O(n).</li>
+<li>Repeated insertions/removals at front or middle (shifts cost O(n)).</li>
+<li>Use as dictionary keys (unhashable).</li>
+</ul>
+</li>
+<li><strong>Performance Notes:</strong>
+<ul>
+<li><code>append()</code>: O(1) amortized (occasional resize costs more).</li>
+<li><code>pop()</code> from end: O(1); from front or middle: O(n).</li>
+<li><code>insert(i, x)</code>: O(n) due to element shifting.</li>
+<li><code>remove(x)</code>, <code>index(x)</code>: O(n). <code>sort()</code> / <code>sorted()</code>: O(n log n) (Timsort, stable).</li>
+<li><code>del lst[i]</code>: O(n) for front/middle, O(1) for end.</li>
+<li>Slicing <code>lst[a:b]</code>: O(b-a) creates new list.</li>
+<li>Iteration: O(n). Each slot stores an 8-byte pointer (plus the object itself), and the buffer over-allocates so that <code>append</code> is amortized O(1).</li>
+<li><strong>Thread-safe for atomic operations only</strong> (append, pop); not safe for multi-step sequences.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="tuple">tuple</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Fixed collections of items (e.g., coordinates, record rows, function return values).</li>
+<li>Use as keys in dicts or elements in sets (hashable).</li>
+<li>When immutability guarantees data integrity.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>You need to modify, append, or reorder elements.</li>
+<li>Very large homogeneous sequences (consider NumPy arrays).</li>
+</ul>
+</li>
+<li><strong>Performance Notes:</strong>
+<ul>
+<li>Iteration O(n), the same as a list.</li>
+<li>Lower memory than a list because there is no over-allocation buffer: <code>sys.getsizeof((1, 2, 3))</code> is 64 bytes versus 88 for <code>[1, 2, 3]</code>.</li>
+<li>Hashable only if <strong>all</strong> its elements are: <code>hash((1, 2))</code> works, <code>hash((1, [2]))</code> raises <code>TypeError</code>.</li>
+<li>Unpacking: O(n); equality checking: O(n) until first difference.</li>
+<li>Single element tuple requires trailing comma: <code>(x,)</code>.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="set">set</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>You need unique elements and O(1) membership tests.</li>
+<li>Performing set algebra: union, intersection, difference.</li>
+<li>Removing duplicates from a collection.</li>
+<li>Checking exclusivity/containment efficiently.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>Order matters for your logic or output.</li>
+<li>You require indexed access or slicing.</li>
+<li>Storing unhashable items (lists, dicts, sets).</li>
+</ul>
+</li>
+<li>Memory: hash-table overhead is higher than a compact list for many workloads. Choose a set for membership and uniqueness, not because it is always the most memory-efficient container.</li>
+</ul>
+<h3 class="section-anchor" id="frozenset">frozenset</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>All the benefits of <code>set</code> plus immutability.</li>
+<li>Use as dict keys or inside other sets.</li>
+<li>Function parameters where mutation must be prevented.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>Any scenario where you must update the collection (use <code>set</code> instead).</li>
+<li>Building the collection incrementally: a <code>frozenset</code> has no <code>add()</code>, so build a <code>set</code> first and convert once at the end.</li>
+</ul>
+</li>
+<li><strong>Performance Notes:</strong>
+<ul>
+<li>Same time complexities as <code>set</code>.</li>
+<li>Same memory per element as <code>set</code> (measured: about 42 bytes each).</li>
+<li>Hashable, so it can be a dict key or an element of another set; equal frozensets hash equal regardless of element order.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="dict">dict</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Mapping unique keys to values with constant-time lookups.</li>
+<li>Configs, lookup tables, JSON-like structures, caching.</li>
+<li>Counting occurrences (use alongside or instead of <code>Counter</code>).</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>When insertion order pre-3.7 mattered and you needed extra ordering features (use <code>OrderedDict</code>).</li>
+<li>Keys must be unhashable; use nested structures or custom key transforms instead.</li>
+<li>When you need ordered iteration in Python &lt;3.7 (use <code>OrderedDict</code>).</li>
+</ul>
+</li>
+<li><strong>Performance Notes:</strong>
+<ul>
+<li><code>__getitem__</code>, <code>__setitem__</code>, <code>in</code>: O(1) average, O(n) worst-case (hash collisions).</li>
+<li><code>keys()</code>, <code>values()</code>, <code>items()</code>: O(1) to create (they are live views, not copies) and O(n) to iterate. <code>keys()</code> and <code>items()</code> views also support set operations, e.g. <code>d.keys() &amp; other</code>.</li>
+<li><code>pop(key)</code>, <code>get(key)</code>: O(1) average.</li>
+<li>Higher memory than a list: an empty dict is 64 bytes and a populated one costs about 52 bytes per item.</li>
+<li>Iteration follows insertion order (guaranteed by the language since 3.7); only avoid relying on it if you must support Python older than 3.7.</li>
+<li><strong>Subclassing gotcha:</strong> overriding <code>__setitem__</code> in a <code>dict</code> subclass does <em>not</em> affect <code>update()</code> or the constructor (they bypass it). Subclass <code>collections.UserDict</code> when you need every write to go through your override.</li>
+</ul>
+</li>
+</ul>
+<h2 class="section-anchor" id="specialized-collections-collections-module">Specialized Collections (<code>collections</code> Module)</h2>
+<table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Mutability</th>
+<th>Order</th>
+<th>Lookup/Indexing</th>
+<th>Insertion/Append</th>
+<th>Best For</th>
+<th>Avoid When</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>deque</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>O(n)</td>
+<td>O(1) at both ends</td>
+<td>Fast queues/stacks, sliding windows</td>
+<td>Random access/slicing</td>
+</tr>
+<tr>
+<td><strong>defaultdict</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Grouping/counting w/o key checks</td>
+<td>Strict missing-key control</td>
+</tr>
+<tr>
+<td><strong>OrderedDict</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>LRU caches, reordering on updates</td>
+<td>Python ≥3.7 plain dicts</td>
+</tr>
+<tr>
+<td><strong>Counter</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Frequency tallying</td>
+<td>Values that aren't counts</td>
+</tr>
+<tr>
+<td><strong>ChainMap</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>O(k) for k maps</td>
+<td>O(1)</td>
+<td>Layered configs, nested scopes</td>
+<td>Needing single underlying dict</td>
+</tr>
+<tr>
+<td><strong>namedtuple</strong></td>
+<td>Immutable</td>
+<td>Yes</td>
+<td>O(1) via name</td>
+<td>N/A</td>
+<td>Lightweight record objects</td>
+<td>Behavior-rich classes</td>
+</tr>
+<tr>
+<td><strong>UserDict</strong>, <strong>UserList</strong>, <strong>UserString</strong></td>
+<td>Mutable</td>
+<td>Yes</td>
+<td>Respective type</td>
+<td>Respective type</td>
+<td>Customizing behavior of built-ins</td>
+<td>Direct subclassing built-ins</td>
+</tr>
+</tbody>
+</table>
+<h3 class="section-anchor" id="deque">deque</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Real-time FIFO/LIFO queues, sliding window algorithms, BFS/DFS.</li>
+<li>Efficient rotation of collections (<code>rotate(n)</code>).</li>
+<li>Buffer with fast append/pop on both ends.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>Random-access lookups or slicing—those are O(n).</li>
+<li>Frequent index-based updates; use <code>list</code> instead.</li>
+<li>Memory-constrained scenarios with many tiny deques: an empty <code>deque</code> is 760 bytes (it allocates a 64-slot block up front), although a populated one costs only about 8 to 9 bytes per item.</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li><code>append()</code>, <code>appendleft()</code>, <code>pop()</code>, <code>popleft()</code>: O(1)</li>
+<li><code>rotate(n)</code>: O(n)</li>
+<li>Iteration: O(n). Indexing is fast near either end but O(n) toward the middle.</li>
+<li><code>deque(maxlen=n)</code> automatically discards from the opposite end when full, which gives you a ready-made "last n items" buffer.</li>
+<li><strong>Thread-safe for individual atomic operations</strong> (append/pop from either end are safe from race conditions), but this isn't the same as <code>queue.Queue</code> — see the dedicated comparison below.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="collectionsdeque-vs-queuequeue--dont-confuse-these"><code>collections.deque</code> vs. <code>queue.Queue</code> — Don't Confuse These</h3>
+<p>Both support fast append/pop, but they solve <strong>different problems</strong>:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>collections.deque</code></th>
+<th><code>queue.Queue</code> / <code>LifoQueue</code> / <code>PriorityQueue</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>General-purpose double-ended sequence</td>
+<td>Purpose-built for <strong>producer-consumer</strong> threading</td>
+</tr>
+<tr>
+<td>Thread safety</td>
+<td>Individual ops are atomic (GIL-protected); no blocking support</td>
+<td>Fully thread-safe, with <strong>blocking</strong> <code>put()</code>/<code>get()</code> and internal locking</td>
+</tr>
+<tr>
+<td>Blocking behavior</td>
+<td>None — <code>popleft()</code> on empty raises <code>IndexError</code> immediately</td>
+<td><code>get()</code> can block until an item is available; supports timeouts</td>
+</tr>
+<tr>
+<td>Typical use</td>
+<td>Sliding windows, BFS, general fast queue/stack in single-threaded code</td>
+<td>Coordinating work between threads (e.g., a thread pool's task queue)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Rule of thumb:</strong> use <code>deque</code> for algorithmic/general-purpose queueing; use <code>queue.Queue</code> specifically when multiple threads need to safely hand off work items to each other with blocking semantics.</p>
+<h3 class="section-anchor" id="defaultdict">defaultdict</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Auto-initialize missing keys without KeyError (e.g., grouping lists, counting).</li>
+<li>Simplifies code: no need for <code>if key in dict</code> checks.</li>
+<li>Building accumulator structures (e.g., <code>defaultdict(list)</code> or <code>defaultdict(int)</code>).</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>You need to strictly detect missing keys (avoiding silent defaults).</li>
+<li>Silent initialization masks logic errors.</li>
+<li>Pickling with a lambda factory: <code>defaultdict(lambda: 0)</code> can't be pickled, while <code>defaultdict(int)</code> can. (<code>json.dumps</code> handles a defaultdict fine, since it is a <code>dict</code> subclass.)</li>
+<li>Lookup side effect: <code>d[missing]</code> <strong>inserts</strong> the default, so merely reading can grow the dict; <code>k in d</code> and <code>d.get(k)</code> do not insert.</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li>Same as dict: O(1) for get/set, with default factory invoked on miss.</li>
+<li>Factory function called only for missing keys.</li>
+<li>No performance penalty over <code>dict</code> for existing keys.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="ordereddict">OrderedDict</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Pre-3.7: preserve insertion order plus support methods like <code>move_to_end()</code>.</li>
+<li>LRU cache implementations (reorder on access via <code>move_to_end()</code>).</li>
+<li>Explicit ordering guarantees for backward compatibility.</li>
+<li>Order-sensitive equality: two <code>OrderedDict</code>s with the same items in a different order are <strong>not</strong> equal (<code>OrderedDict(a=1, b=2) == OrderedDict(b=2, a=1)</code> is <code>False</code>), unlike plain dicts. Also offers <code>popitem(last=False)</code>.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>modern Python when plain insertion order is all you need: a plain <code>dict</code> is faster and uses about half the memory (measured: roughly 105 versus 52 bytes per item).</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li>Extra bookkeeping (a doubly linked list) makes it slower and larger than a plain <code>dict</code>.</li>
+<li><code>move_to_end(key)</code>: O(1) operation.</li>
+<li>Iteration: O(n), guaranteed insertion order.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="counter">Counter</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Counting frequencies of hashable items in one pass.</li>
+<li>Finding most common elements via <code>.most_common(n)</code>.</li>
+<li>Set-like operations on tallies (add/subtract counts).</li>
+<li>It is a <code>dict</code> subclass, so it keeps insertion order, and a missing key reads as <code>0</code> without being inserted.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>When you need custom ordering beyond counts.</li>
+<li>You need negative or zero counts to survive arithmetic: <code>a - b</code> and <code>a + b</code> silently drop results that are zero or negative (use <code>a.subtract(b)</code> to keep negatives).</li>
+<li>Per-item data that isn't a count (use a plain <code>dict</code>).</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li><code>update()</code> and lookups: O(1) per element; uses <code>dict</code> underneath.</li>
+<li><code>.most_common(n)</code>: O(k log n) for k unique elements (it uses <code>heapq.nlargest</code>); <code>.most_common()</code> with no argument sorts everything, O(k log k).</li>
+<li>Subtraction/intersection: O(n) where n is total keys.</li>
+<li>Memory: the same as a <code>dict</code> (the counts are just the values), about 52 bytes per item measured.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="chainmap">ChainMap</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Merging multiple dict contexts (e.g., multiple config layers, environment + defaults).</li>
+<li>Scoping/namespace simulation without copying dicts.</li>
+<li>Fallback chains: primary config → secondary config → defaults.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>You must update all underlying maps at once (only updates first map).</li>
+<li>Needing a single unified dict (use <code>.copy()</code> or dict merge instead).</li>
+<li>Performance-critical lookups across many layers.</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li>Lookup: checks each mapping in turn, O(k) for k maps; returns first match.</li>
+<li>Insertion/deletion: only affects first map, O(1) per operation.</li>
+<li>Iteration yields each key <strong>once</strong> (no duplicates). <code>cm[key]</code> returns the value from the first map containing it, but the iteration order starts from the <em>last</em> map, so don't rely on it.</li>
+<li>Memory: O(k) overhead for k mappings; no data duplication.</li>
+</ul>
+</li>
+</ul>
+<h3 class="section-anchor" id="namedtuple">namedtuple</h3>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>Lightweight record types with named fields and tuple semantics.</li>
+<li>Function return values with named components (<code>return Point(x=1, y=2)</code>).</li>
+<li>Keys in dicts or set members (hashable, lightweight).</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>When you need methods or mutable attributes—use <code>@dataclass</code> or classic class.</li>
+<li>High inheritance complexity; use classes instead.</li>
+<li>Large datasets (use NumPy structured arrays for better performance).</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li>Attribute access is O(1): a named lookup that maps onto a tuple index.</li>
+<li>Memory is identical to a plain tuple of the same length (64 bytes for 3 fields). The field names live on the class, and instances have no <code>__dict__</code>.</li>
+<li>Creation: <code>_make()</code> O(n); unpacking O(n).</li>
+<li>Iteration: O(n), same as tuple.</li>
+</ul>
+</li>
+</ul>
+<h2 class="section-anchor" id="priority-queues-and-sorted-sequences--heapq-and-bisect">Priority Queues and Sorted Sequences — <code>heapq</code> and <code>bisect</code></h2>
+<p>These two standard-library tools solve two very commonly asked "which collection would you use" interview scenarios and are missing from a plain list/dict/set comparison.</p>
+<h3 class="section-anchor" id="heapq--priority-queue-via-a-binary-min-heap"><code>heapq</code> — Priority Queue via a Binary Min-Heap</h3>
+<p><code>heapq</code> doesn't give you a new collection type — it turns a plain <code>list</code> into a binary min-heap in place, giving O(log n) push/pop with the smallest element always at index 0.</p>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>You repeatedly need the smallest (or largest, with negation) item from a changing collection — task schedulers, Dijkstra's algorithm, merge-k-sorted-lists, top-k streaming problems.</li>
+<li>You want O(log n) insert/extract instead of O(n log n) re-sorting on every change.</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>You need to inspect anything other than the minimum efficiently — arbitrary-position lookup is still O(n).</li>
+<li>You need a <strong>max-heap</strong> directly — <code>heapq</code> only implements a min-heap; negate values (or wrap in a tuple with a negated priority) to simulate one.</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li><code>heappush()</code>, <code>heappop()</code>: O(log n)</li>
+<li><code>heapify(list)</code>: O(n) — converts an existing list in place, faster than pushing n items one at a time</li>
+<li><code>heapq.nlargest(k, iterable)</code> / <code>nsmallest(k, iterable)</code>: O(n log k) — better than a full <code>sorted()</code> when k is small relative to n</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
+
+<span class="n">tasks</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="s2">"medium priority"</span><span class="p">))</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"high priority"</span><span class="p">))</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="s2">"low priority"</span><span class="p">))</span>
+
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappop</span><span class="p">(</span><span class="n">tasks</span><span class="p">)</span>   <span class="c1"># (1, "high priority") — smallest tuple wins</span>
+</code></pre>
+<p><strong>Tie-break gotcha:</strong> when two entries have the same priority, <code>heapq</code> compares the <em>next</em> tuple element, and if that isn't comparable you get an error:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">{</span><span class="s2">"job"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">}))</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="p">{</span><span class="s2">"job"</span><span class="p">:</span> <span class="s2">"b"</span><span class="p">}))</span>   <span class="c1"># TypeError: '&lt;' not supported between instances of 'dict' and 'dict'</span>
+</code></pre>
+<p>The standard fix is a unique, increasing counter as a tie-breaker, which also makes equal priorities pop in insertion order:</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">heapq</span><span class="o">,</span><span class="w"> </span><span class="nn">itertools</span>
+
+<span class="n">h</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">counter</span> <span class="o">=</span> <span class="n">itertools</span><span class="o">.</span><span class="n">count</span><span class="p">()</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">counter</span><span class="p">),</span> <span class="p">{</span><span class="s2">"job"</span><span class="p">:</span> <span class="s2">"a"</span><span class="p">}))</span>
+<span class="n">heapq</span><span class="o">.</span><span class="n">heappush</span><span class="p">(</span><span class="n">h</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">next</span><span class="p">(</span><span class="n">counter</span><span class="p">),</span> <span class="p">{</span><span class="s2">"job"</span><span class="p">:</span> <span class="s2">"b"</span><span class="p">}))</span>   <span class="c1"># never compares the dicts</span>
+</code></pre>
+<h3 class="section-anchor" id="bisect--keeping-a-list-sorted-without-re-sorting"><code>bisect</code> — Keeping a List Sorted Without Re-sorting</h3>
+<p><code>bisect</code> provides binary-search insertion into an already-sorted list, avoiding an O(n log n) full re-sort every time you add one item.</p>
+<ul>
+<li><strong>When to Use:</strong>
+<ul>
+<li>You maintain a sorted list that grows incrementally (leaderboard, sorted timestamps, grading-curve cutoffs) and need fast insert-in-place or "find where this value would fit."</li>
+<li>You need fast range queries on sorted data (e.g., "how many values are ≤ x").</li>
+</ul>
+</li>
+<li><strong>When to Avoid:</strong>
+<ul>
+<li>The underlying list isn't already sorted — <code>bisect</code> assumes sortedness and won't detect or fix violations, silently giving wrong results.</li>
+<li>You need frequent insertions <strong>and</strong> frequent removals from the middle — insertion into a <code>list</code> is still O(n) to shift elements, even though <em>finding</em> the position is O(log n); a <code>SortedList</code> from the third-party <code>sortedcontainers</code> library is a better fit at scale.</li>
+</ul>
+</li>
+<li><strong>Performance:</strong>
+<ul>
+<li><code>bisect_left()</code>/<code>bisect_right()</code>: O(log n) to find the insertion point</li>
+<li><code>insort()</code>: O(log n) to find the position + O(n) to shift elements — the search is fast, but the actual list insertion isn't</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">bisect</span>
+
+<span class="n">scores</span> <span class="o">=</span> <span class="p">[</span><span class="mi">10</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">40</span><span class="p">,</span> <span class="mi">60</span><span class="p">]</span>
+<span class="n">bisect</span><span class="o">.</span><span class="n">insort</span><span class="p">(</span><span class="n">scores</span><span class="p">,</span> <span class="mi">35</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">scores</span><span class="p">)</span>   <span class="c1"># [10, 25, 35, 40, 60] — inserted in the correct sorted position</span>
+</code></pre>
+<p>The bisect functions can use a key function to compare a derived value from each element. Apply the key consistently when searching and maintaining the sorted sequence.</p>
+<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">bisect</span>
+
+<span class="n">L</span> <span class="o">=</span> <span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">]</span>
+<span class="n">bisect</span><span class="o">.</span><span class="n">bisect_left</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>    <span class="c1"># 1</span>
+<span class="n">bisect</span><span class="o">.</span><span class="n">bisect_right</span><span class="p">(</span><span class="n">L</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>   <span class="c1"># 4</span>
+
+<span class="n">records</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"a"</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="p">(</span><span class="s2">"b"</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="p">(</span><span class="s2">"c"</span><span class="p">,</span> <span class="mi">9</span><span class="p">)]</span>
+<span class="n">bisect</span><span class="o">.</span><span class="n">bisect</span><span class="p">(</span><span class="n">records</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="n">r</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span>   <span class="c1"># 2 — the search value is compared against the key of each element</span>
+</code></pre>
+<h2 class="section-anchor" id="also-worth-knowing">Also Worth Knowing</h2>
+<ul>
+<li><strong><code>array.array('i', ...)</code></strong> stores raw C integers compactly (4 bytes per item), where a list pays an 8-byte pointer <em>plus</em> a 28-byte <code>int</code> object for each value. Handy for large numeric sequences when NumPy isn't available.</li>
+<li><strong><code>range</code></strong> is a lazy sequence, not a list: it is always 48 bytes, and <code>len</code>, indexing and <code>in</code> on integers are O(1) arithmetic (<code>999_999_999 in range(10**9)</code> is instant).</li>
+<li><strong>Dict views behave like sets:</strong> <code>d.keys() &amp; other_keys</code>, <code>d1.keys() - d2.keys()</code> and <code>d.items() &amp; other.items()</code> work without building intermediate sets.</li>
+</ul>
+<h2 class="section-anchor" id="common-pitfalls--best-practices">Common Pitfalls &amp; Best Practices</h2>
+<h3 class="section-anchor" id="mutability--hashing">Mutability &amp; Hashing</h3>
+<ul>
+<li><strong>Never use mutable objects (list, dict, set) as dict keys or set members</strong>—they're unhashable.</li>
+<li><strong>Mutable default arguments</strong> (<code>def f(x, bucket=[])</code>) share one object across every call; default to <code>None</code> and create the container inside the function (see <a href="03-Functions.html">Chapter 03 — Python Functions: From Fundamentals to Advanced Concepts</a>).</li>
+</ul>
+<h3 class="section-anchor" id="iteration-safety">Iteration Safety</h3>
+<ul>
+<li><strong>Don't modify a list while iterating over it</strong> (causes skipped/repeated elements). Use list comprehension or <code>list.copy()</code> instead.</li>
+<li><strong>Set/dict mutation during iteration</strong> raises <code>RuntimeError</code> when the <em>size</em> changes (adding or removing keys). Overwriting the value of an existing dict key is fine. Iterate over <code>.copy()</code> or a list of the items when you need to add or remove.</li>
+</ul>
+<h3 class="section-anchor" id="performance-traps">Performance Traps</h3>
+<ul>
+<li><strong>Checking <code>x in list</code> is O(n)</strong>; use <code>set</code> for large datasets with many lookups.</li>
+<li><strong>String concatenation in loops</strong>: use <code>''.join([...])</code> or <code>io.StringIO()</code>, not <code>+=</code>.</li>
+<li><strong>Deepcopy is slow</strong>: verify you need it; often a reference or shallow copy suffices.</li>
+<li><strong>Re-sorting a growing list on every insert is O(n log n) each time</strong>; use <code>bisect.insort</code> (O(n) but with an O(log n) search) or a <code>heapq</code> if you only ever need the extreme value.</li>
+</ul>
+<h3 class="section-anchor" id="memory-awareness">Memory Awareness</h3>
+<ul>
+<li><strong>Empty containers still consume memory</strong>: <code>[]</code> is 56 bytes, <code>()</code> 40, <code>{}</code> 64, <code>set()</code> 216, <code>deque()</code> 760.</li>
+<li><strong>Slicing creates a new list</strong>: <code>lst[1:1000]</code> copies 999 references (not the objects themselves); use <code>itertools.islice</code> to iterate over a window without copying.</li>
+</ul>
+<hr/>
+<h2 class="section-anchor" id="choosing-the-right-collection-decision-tree">Choosing the Right Collection: Decision Tree</h2>
+<ol>
+<li>
+<p><strong>Need mutability?</strong></p>
+<ul>
+<li><strong>Yes:</strong> <code>list</code>, <code>dict</code>, <code>set</code>, <code>deque</code>, <code>defaultdict</code>, <code>Counter</code>, <code>OrderedDict</code></li>
+<li><strong>No:</strong> <code>tuple</code>, <code>frozenset</code>, <code>namedtuple</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Need ordering?</strong></p>
+<ul>
+<li><strong>Yes:</strong> <code>list</code>, <code>tuple</code>, <code>dict</code> and its subclasses <code>defaultdict</code>, <code>Counter</code> and <code>OrderedDict</code>, plus <code>deque</code> and <code>namedtuple</code></li>
+<li><strong>No:</strong> <code>set</code>, <code>frozenset</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Need O(1) random access by index?</strong></p>
+<ul>
+<li><strong>Yes:</strong> <code>list</code>, <code>tuple</code>, <code>namedtuple</code></li>
+<li><strong>No:</strong> <code>set</code>, <code>frozenset</code>, <code>dict</code>, <code>deque</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Need fast membership tests (<code>x in collection</code>)?</strong></p>
+<ul>
+<li><strong>O(1):</strong> <code>set</code>, <code>frozenset</code>, <code>dict</code>, <code>defaultdict</code>, <code>Counter</code></li>
+<li><strong>O(n):</strong> <code>list</code>, <code>tuple</code>, <code>deque</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Need to use as dict key or set member (hashable)?</strong></p>
+<ul>
+<li><strong>Use:</strong> <code>tuple</code>, <code>frozenset</code>, <code>namedtuple</code>, or scalar types (<code>int</code>, <code>str</code>, etc.)</li>
+<li><strong>Avoid:</strong> <code>list</code>, <code>dict</code>, <code>set</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Frequent insertions/deletions at both ends?</strong></p>
+<ul>
+<li><strong>Yes:</strong> <code>deque</code> (O(1) for both ends)</li>
+<li><strong>No:</strong> <code>list</code> (O(n) for front/middle)</li>
+</ul>
+</li>
+<li>
+<p><strong>Need frequency counts or auto-key defaults?</strong></p>
+<ul>
+<li><strong>Frequency counts:</strong> <code>Counter</code></li>
+<li><strong>Auto-initialize missing keys:</strong> <code>defaultdict(list)</code> or <code>defaultdict(int)</code></li>
+</ul>
+</li>
+<li>
+<p><strong>Need lightweight records with named attributes?</strong></p>
+<ul>
+<li><strong>Yes:</strong> <code>namedtuple</code> (immutable) or <code>@dataclass</code> (mutable, more features)</li>
+<li><strong>No:</strong> use dict or class instance</li>
+</ul>
+</li>
+<li>
+<p><strong>Need the smallest/largest item repeatedly from a changing collection, or a sorted list you insert into incrementally?</strong></p>
+<ul>
+<li><strong>Repeated min/max extraction:</strong> <code>heapq</code></li>
+<li><strong>Maintain sorted order while inserting:</strong> <code>bisect.insort</code></li>
+<li><strong>Thread-safe producer-consumer handoff:</strong> <code>queue.Queue</code> (not <code>deque</code>)</li>
+</ul>
+</li>
+</ol>
+<h2 class="section-anchor" id="quick-reference-memory--performance">Quick Reference: Memory &amp; Performance</h2>
+<table>
+<thead>
+<tr>
+<th>Collection</th>
+<th>Empty size</th>
+<th>Per-item cost*</th>
+<th>Insertion at end</th>
+<th>Lookup</th>
+<th>Membership</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>list</code></td>
+<td>56 B</td>
+<td>8 B (a pointer)</td>
+<td>O(1) amortized</td>
+<td>O(1) by index</td>
+<td>O(n)</td>
+<td>Over-allocates so appends are amortized O(1)</td>
+</tr>
+<tr>
+<td><code>tuple</code></td>
+<td>40 B</td>
+<td>8 B</td>
+<td>N/A</td>
+<td>O(1) by index</td>
+<td>O(n)</td>
+<td>Immutable; hashable if all elements are</td>
+</tr>
+<tr>
+<td><code>dict</code></td>
+<td>64 B</td>
+<td>~52 B</td>
+<td>O(1)</td>
+<td>O(1) by key</td>
+<td>O(1)</td>
+<td>Insertion-ordered</td>
+</tr>
+<tr>
+<td><code>set</code></td>
+<td>216 B</td>
+<td>~42 B</td>
+<td>O(1)</td>
+<td>N/A</td>
+<td>O(1)</td>
+<td>Unordered, unique, hashable items</td>
+</tr>
+<tr>
+<td><code>frozenset</code></td>
+<td>216 B</td>
+<td>~42 B</td>
+<td>N/A</td>
+<td>N/A</td>
+<td>O(1)</td>
+<td>Immutable and hashable</td>
+</tr>
+<tr>
+<td><code>deque</code></td>
+<td>760 B</td>
+<td>~8-9 B</td>
+<td>O(1) both ends</td>
+<td>O(n) toward the middle</td>
+<td>O(n)</td>
+<td>Stored in blocks of 64 items</td>
+</tr>
+<tr>
+<td><code>Counter</code></td>
+<td>80 B</td>
+<td>~52 B</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td><code>dict</code> subclass; ordered; missing key reads as 0</td>
+</tr>
+<tr>
+<td><code>OrderedDict</code></td>
+<td>128 B</td>
+<td>~105 B</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>Extra linked-list bookkeeping</td>
+</tr>
+<tr>
+<td><code>defaultdict</code></td>
+<td>72 B</td>
+<td>~52 B</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td>O(1)</td>
+<td><code>d[missing]</code> inserts the default</td>
+</tr>
+<tr>
+<td><code>namedtuple</code></td>
+<td>tuple-sized (64 B for 3 fields)</td>
+<td>8 B per field</td>
+<td>N/A</td>
+<td>O(1) by name or index</td>
+<td>O(n)</td>
+<td>No per-instance <code>__dict__</code></td>
+</tr>
+<tr>
+<td><code>heapq</code> (on a list)</td>
+<td>56 B</td>
+<td>8 B</td>
+<td>O(log n) push</td>
+<td>O(1) min only</td>
+<td>O(n)</td>
+<td>In-place min-heap over a list</td>
+</tr>
+</tbody>
+</table>
+<p>Memory measurements vary by implementation, platform, and data shape. Use profiling on representative data rather than relying on fixed object-size figures.</p>
+<h2 class="section-anchor" id="interview-gotchas">Interview Gotchas</h2>
+<ul>
+<li><strong>"How would you implement a priority queue in Python?"</strong> — <code>heapq</code>, not manually re-sorting a list on every insert.</li>
+<li><strong>"How do you keep a list sorted as you insert into it?"</strong> — <code>bisect.insort</code>; know that the search is O(log n) but the actual shift is still O(n).</li>
+<li><strong><code>deque</code> is not <code>queue.Queue</code></strong> — one is a general-purpose double-ended container, the other is a blocking, thread-safe handoff primitive for producer-consumer patterns.</li>
+<li><strong><code>heapq</code> is a min-heap only</strong> — simulate a max-heap by negating values or using <code>(-priority, item)</code> tuples.</li>
+<li><strong><code>bisect</code> assumes the list is already sorted</strong> — it won't warn you if it isn't; it'll just silently return a meaningless insertion point.</li>
+<li><strong><code>Counter</code> keeps insertion order and returns 0 for a missing key without inserting it</strong>, but <code>a - b</code> and <code>a + b</code> drop non-positive counts (<code>subtract()</code> keeps them).</li>
+<li><strong><code>dict.keys()</code>, <code>.values()</code> and <code>.items()</code> are O(1) live views</strong>, not copies, and <code>keys()</code>/<code>items()</code> support set operators.</li>
+<li><strong>Subclass <code>UserDict</code>, not <code>dict</code>, when you override <code>__setitem__</code></strong>: <code>dict.update()</code> and the constructor bypass the override.</li>
+<li><strong><code>heapq</code> with equal priorities needs a tie-breaker</strong> like <code>(priority, next(counter), item)</code>, or comparing the payloads can raise <code>TypeError</code>.</li>
+<li><strong>A <code>namedtuple</code> is exactly as small as a tuple</strong>; its field names are stored once on the class.</li>
+</ul>
+<section class="practice-check section-anchor" id="interview-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Choose between list, tuple, set, dict, deque, and heap for common access patterns and explain the trade-offs.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Implement stable de-duplication and a frequency counter using the standard collection types.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="06-OneLiners.html">06 — Python One-Liners Cheat Sheet</a></div><div class="chapter-card next"><small>Next guide →</small><a href="08-Modules-And-Packages.html">08 — Python Modules and Packages — Beginner to Advanced</a></div></nav>
+<footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
+<button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
+(function(){
+ const body=document.body, sidebar=document.getElementById('sidebar'), overlay=document.getElementById('overlay');
+ const menu=document.getElementById('mobileMenu'), search=document.getElementById('navSearch');
+ if(menu) menu.addEventListener('click',()=>body.classList.toggle('nav-open'));
+ if(overlay) overlay.addEventListener('click',()=>body.classList.remove('nav-open'));
+ if(search){search.addEventListener('input',()=>{const q=search.value.trim().toLowerCase();const links=[...document.querySelectorAll('.nav-link')];links.forEach(a=>a.classList.toggle('hidden',!a.textContent.toLowerCase().includes(q)));document.querySelectorAll('.side-label').forEach(label=>{let node=label.nextElementSibling,has=false;while(node&&node.classList.contains('nav-group')){if([...node.querySelectorAll('.nav-link')].some(a=>!a.classList.contains('hidden')))has=true;node=node.nextElementSibling;}label.classList.toggle('hidden',!has);});const empty=document.getElementById('emptySearch');if(empty)empty.classList.toggle('show',q.length>0&&!links.some(a=>!a.classList.contains('hidden')));});}
+ const tocLinks=[...document.querySelectorAll('.toc-list a')];
+ if('IntersectionObserver' in window && tocLinks.length){const map=new Map(tocLinks.map(a=>[a.getAttribute('href').slice(1),a]));const observer=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){tocLinks.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}});},{rootMargin:'-15% 0px -72% 0px'});map.forEach((a,id)=>{const el=document.getElementById(id);if(el)observer.observe(el);});}
+ const top=document.getElementById('toTop');if(top){window.addEventListener('scroll',()=>top.classList.toggle('show',window.scrollY>450),{passive:true});top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));}
+ document.querySelectorAll('.markdown-body pre').forEach(pre=>{const btn=document.createElement('button');btn.type='button';btn.className='copy-code';btn.textContent='Copy';btn.setAttribute('aria-label','Copy code');btn.addEventListener('click',async()=>{const code=pre.querySelector('code')?.innerText||pre.innerText;try{await navigator.clipboard.writeText(code);btn.textContent='Copied';setTimeout(()=>btn.textContent='Copy',1400);}catch(e){btn.textContent='Select code to copy';setTimeout(()=>btn.textContent='Copy',1600);}});const wrap=document.createElement('div');wrap.className='code-wrap';pre.parentNode.insertBefore(wrap,pre);wrap.appendChild(btn);wrap.appendChild(pre);});
+})();
+</script>
+<script>
+(function(){
+  const select = document.getElementById('themeSelect');
+  const allowed = ['databricks','midnight','ocean','paper'];
+  let saved = 'databricks';
+  try { saved = localStorage.getItem('pythonCoreTheme') || saved; } catch(e) {}
+  let fromUrl = '';
+  try { fromUrl = new URLSearchParams(location.search).get('theme') || ''; } catch(e) {}
+  let current = allowed.includes(fromUrl) ? fromUrl : (allowed.includes(saved) ? saved : 'databricks');
+  function carryThemeToLinks(){
+    document.querySelectorAll('a[href]').forEach(a => {
+      const raw = a.getAttribute('href');
+      if (!raw || raw.startsWith('#') || /^(?:[a-z][a-z0-9+.-]*:|\/\/)/i.test(raw)) return;
+      if (!/\.html(?:[?#]|$)/i.test(raw)) return;
+      try {
+        const target = new URL(raw, location.href);
+        if (target.protocol !== location.protocol) return;
+        target.searchParams.set('theme', current);
+        a.setAttribute('href', target.href);
+      } catch(e) {}
+    });
+  }
+  function applyTheme(value){
+    current = allowed.includes(value) ? value : 'databricks';
+    document.documentElement.setAttribute('data-theme', current);
+    if (select) select.value = current;
+    try { localStorage.setItem('pythonCoreTheme', current); } catch(e) {}
+    carryThemeToLinks();
+  }
+  applyTheme(current);
+  if (select) select.addEventListener('change', () => applyTheme(select.value));
+})();
+</script>
+</body></html>
