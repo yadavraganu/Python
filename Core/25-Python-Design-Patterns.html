@@ -849,6 +849,7 @@ DarkFactory ['[# Dark Button #]', '[x] Dark Checkbox']
 <p><strong>Note:</strong> <code>frozen=True</code> prevents rebinding dataclass attributes; it does not recursively freeze nested values. The <code>headers</code> dictionary in this example can still be mutated. Use an immutable mapping or copy/validate nested data when deep immutability is required.</p>
 <p><strong>Pitfalls:</strong> a builder that is just a pile of setters adds nothing over keyword arguments; make <code>build()</code> the place that validates the whole object, and let <code>build()</code> produce a fresh object so the builder can be reused.</p>
 <hr/>
+<p><strong>SQL safety boundary:</strong> values should be passed as bind parameters, but table names, column names, sort directions, and the <code>condition</code> fragments in this example are SQL syntax, not values. They must come from trusted code or a strict allowlist. Never accept raw SQL fragments from untrusted input, even when the query's data values use placeholders.</p>
 <h2 class="section-anchor" id="8-prototype">8. Prototype</h2>
 <p><strong>Intent:</strong> create new objects by copying an existing one (the prototype) instead of building from scratch.</p>
 <p><strong>Use when:</strong> construction is expensive or complicated, or you want many objects that start from a configured template.</p>
@@ -2801,6 +2802,7 @@ state=closed    ok: response
 </code></pre>
 <p>Injecting the <code>clock</code> made the time-dependent logic testable without sleeping. In production use a maintained library, and add locking if the breaker is shared between threads.</p>
 <hr/>
+<p><strong>Concurrency caveat:</strong> this circuit-breaker implementation is a single-threaded teaching example. If shared by threads, protect its state transitions and reserve the half-open probe atomically; otherwise several callers can pass the half-open check at the same time. A production breaker also needs an explicit policy for what counts as a dependency failure.</p>
 <h2 class="section-anchor" id="36-event-bus-publishsubscribe">36. Event Bus (Publish/Subscribe)</h2>
 <p><strong>Intent:</strong> decouple publishers from subscribers completely, using named topics instead of direct references.</p>
 <p><strong>Use when:</strong> several parts of one application react to events ("order created", "file uploaded") and the publisher should not know each subscriber. The example below is synchronous and in-process; it is not a durable message broker and does not provide cross-process delivery or persistence.</p>
