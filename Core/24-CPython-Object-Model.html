@@ -311,7 +311,7 @@ tracemalloc.stop()
 <li>Memory retained by allocators may remain in process RSS after Python objects have been freed. That does not by itself prove a leak.</li>
 <li>For a systematic workflow, see <a href="32-Performance-And-Profiling.html">Chapter 32 — Performance and Profiling</a>.</li>
 </ul>
-<h2 class="section-anchor" id="notes--gotchas">Notes &amp; Gotchas Worth Knowing for Technical Discussions</h2>
+<h2 class="section-anchor" id="notes--gotchas">Notes &amp; Gotchas</h2>
 <ul>
 <li><strong>These are CPython internals.</strong> Object headers, allocator choices, table layouts, and list growth strategies can differ across Python implementations, versions, and build configurations.</li>
 <li><strong>Do not read or write C object fields directly.</strong> Use the supported C API macros and functions; free-threaded ABI layouts can be opaque and change.</li>
