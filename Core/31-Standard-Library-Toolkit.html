@@ -314,6 +314,7 @@ print(list(batched_compat(range(7), 3)))
 <li>Cached results are retained strongly until eviction or <code>cache_clear()</code>.</li>
 <li>Cache only functions whose result is determined by their arguments. Avoid caching time-dependent, random, user-specific, or side-effecting behavior.</li>
 <li>A cache is not a substitute for bounding memory or handling invalidation.</li>
+<li>The cache data structure is thread-safe, but two concurrent first calls for the same missing key may both execute the wrapped function before either result is stored. Do not use it as an exactly-once initialization guarantee.</li>
 <li><code>functools.cache</code> is an unbounded cache; <code>lru_cache(maxsize=None)</code> is equivalent.</li>
 </ul>
 <h3 class="section-anchor" id="partial-reduce-wraps-and-singledispatch"><code>partial</code>, <code>reduce</code>, <code>wraps</code>, and <code>singledispatch</code></h3>
@@ -372,7 +373,8 @@ print(list(batched_compat(range(7), 3)))
 <li>Be explicit about ambiguous/nonexistent local times around daylight-saving transitions.</li>
 <li>Use <code>date</code> for calendar dates and <code>timedelta</code> for durations.</li>
 </ul>
-<p><code>datetime.utcnow()</code> returns a naive datetime and is discouraged for new code; use <code>datetime.now(timezone.utc)</code>.</p>
+<p><code>datetime.utcnow()</code> returns a naive datetime and has been deprecated since Python 3.12. Use <code>datetime.now(timezone.utc)</code> to create an aware UTC timestamp.</p>
+<p><strong>Timezone database:</strong> <code>zoneinfo.ZoneInfo</code> uses the system IANA timezone database when available. Some minimal containers and Windows environments may not include it; add the first-party <code>tzdata</code> package as a dependency when the deployment environment needs a bundled timezone database.</p>
 <h2 class="section-anchor" id="6-exact-numeric-domains-decimal-and-fractions">6. Exact numeric domains: <code>decimal</code> and <code>fractions</code></h2>
 <p>Binary floating-point cannot represent many decimal fractions exactly.</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">decimal</span><span class="w"> </span><span class="kn">import</span> <span class="n">Decimal</span><span class="p">,</span> <span class="n">ROUND_HALF_UP</span>
@@ -454,12 +456,12 @@ print(list(batched_compat(range(7), 3)))
 <tr>
 <td><code>enum</code></td>
 <td>Named constant sets</td>
-<td>Prefer <code>Enum</code>/<code>StrEnum</code> over magic strings</td>
+<td>Prefer <code>Enum</code> over magic strings. <code>StrEnum</code> is available from Python 3.11; use <code>class Status(str, Enum)</code> on Python 3.10.</td>
 </tr>
 <tr>
 <td><code>secrets</code></td>
 <td>Cryptographically secure tokens</td>
-<td>Use for passwords/reset tokens, not <code>random</code></td>
+<td>Use for reset/session tokens and security-sensitive random values, not <code>random</code>. Hash passwords with a dedicated password-hashing scheme.</td>
 </tr>
 <tr>
 <td><code>hashlib</code></td>
