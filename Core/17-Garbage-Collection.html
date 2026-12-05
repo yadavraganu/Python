@@ -229,7 +229,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <span class="n">x</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>   <span class="c1"># 2, not 1!</span>
 </code></pre>
-<p><strong>The off-by-one gotcha, confirmed by running it:</strong> <code>getrefcount</code> itself takes <code>x</code> as an argument, creating a temporary extra reference for the duration of the call — so the reported count is always <strong>one higher</strong> than you'd naively expect. Binding a second name to the same object and checking again confirms the pattern:</p>
+<p><strong>CPython debugging note:</strong> <code>sys.getrefcount()</code> itself receives the object as an argument, so the call creates a temporary extra reference. In this simple CPython example, the displayed value is one higher than the references shown in the surrounding code. Real programs can have additional temporary or implementation-owned references, so do not use the exact count as a portable or stable measure:</p>
 <pre><code class="language-python"><span class="n">y</span> <span class="o">=</span> <span class="n">x</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">getrefcount</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>   <span class="c1"># 3 — x, y, and the temporary argument reference</span>
 <span class="k">del</span> <span class="n">y</span>
@@ -367,7 +367,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <ol>
 <li><code>count0</code> goes above <strong>700</strong>: check generation 0.</li>
 <li><code>count1</code> goes above <strong>10</strong> (that is, after 11 generation-0 checks): check generation 1 as well.</li>
-<li><code>count2</code> goes above <strong>10</strong> (after 11 generation-1 checks) <strong>and</strong> the 25% rule below allows it: check generation 2, which means everything.</li>
+<li><code>count2</code> goes above its configured threshold and the long-lived-object heuristic allows a full collection. The precise rule is CPython-version-specific.</li>
 </ol>
 <p>Now let the detector run on its own and watch it. <code>gc.callbacks</code> lets us print a line when each check starts and stops:</p>
 <pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">phase</span><span class="p">,</span> <span class="n">info</span><span class="p">):</span>
@@ -397,15 +397,16 @@ generation 0 check starting, counters = (701, 1, 0)
 <li>Because a generation-0 check just finished, <code>count1</code> is now 1 (see the second line). Generation 1 will be checked on the 11th trigger, not before.</li>
 </ul>
 <p>Over a longer run you can count how often each generation is checked. In one run of 20,000 <code>make_cycle()</code> calls, generation 0 was checked 53 times and generation 1 was checked 4 times: roughly one trigger in every eleven escalates to generation 1.</p>
-<p><strong>What about generation 2?</strong> A full check has to look at <em>every</em> tracked object in the program, which gets expensive as programs grow. So CPython adds an extra rule on top of the threshold: it only runs a full check when the number of objects that have survived since the last full check is more than <strong>25%</strong> of the number that survived the last one. You can see the rule at work:</p>
+<p><strong>What about generation 2?</strong> A full check can be expensive because it considers long-lived tracked objects too. In the three-generation collector, CPython uses a long-lived-object heuristic: a full collection is considered when the number of long-lived objects awaiting collection exceeds <strong>25%</strong> of the long-lived population from the previous full collection. This is an implementation detail, not a tuning rule to hard-code into applications.</p>
+<p>You can observe collection behavior with <code>gc.callbacks</code> and <code>gc.get_stats()</code>, but exact counts vary between runs and versions:</p>
 <pre><code class="language-python"><span class="c1"># 100,000 calls where every object is garbage that dies young:      generation 2 was checked 0 times</span>
 <span class="c1"># 100,000 calls where we also keep one long-lived object each time: generation 2 was checked 3 times</span>
 </code></pre>
 <p>When everything dies young there is nothing old to re-examine, so full checks are skipped. They only happen once enough objects are <em>surviving</em> into the oldest generation.</p>
 <p>You can also trigger checks yourself: <code>gc.collect()</code> runs a full check, and <code>gc.collect(0)</code> or <code>gc.collect(1)</code> check just the younger generations.</p>
 <h3 class="section-anchor" id="24-what-happens-during-a-check-the-algorithm-step-by-step">2.4 What Happens During a Check? (The Algorithm, Step by Step)</h3>
-<p>Here is what the detector does to the generation it is checking. Python does <strong>not</strong> start from your global variables and walk outwards. It asks a simpler question: <em>"Is this object referenced from outside this group of objects?"</em> If not, only other garbage is holding it.</p>
-<p>It uses a scratch number called <code>gc_refs</code> for each object, and works in five steps. Follow our two-node cycle through them.</p>
+<p>This is a <strong>conceptual model of the traditional CPython cyclic collector</strong>, not a public Python protocol or a description of every CPython release. The collector does not simply start from your global variables. It examines references within a candidate group and asks whether objects are also reachable from outside that group.</p>
+<p>The traditional algorithm can be understood in five simplified steps. Internal scratch fields and exact implementation steps are private CPython details. Follow our two-node cycle through the model.</p>
 <p><strong>Case 1: both names <code>a</code> and <code>b</code> are gone</strong> (what <code>make_cycle()</code> leaves behind):</p>
 <table>
 <thead>
@@ -436,14 +437,14 @@ generation 0 check starting, counters = (701, 1, 0)
 <td>0: not used</td>
 </tr>
 <tr>
-<td>4. Free the rest</td>
-<td>run <code>__del__</code> and weakref callbacks, then clear the unreachable objects' references so their counts drop to 0 and they are deallocated</td>
+<td>4. Finalize and break the cycle</td>
+<td>clear weak references and run callbacks, call finalizers, check whether finalizers resurrected objects, then clear references in the remaining unreachable isolate</td>
 <td>freed</td>
 <td>freed</td>
 </tr>
 <tr>
 <td>5. Promote survivors</td>
-<td>anything that was kept moves up one generation</td>
+<td>objects that remain reachable are retained and promoted according to this collector's generation policy</td>
 <td>n/a</td>
 <td>n/a</td>
 </tr>
@@ -526,7 +527,7 @@ generation 0 check starting, counters = (701, 1, 0)
 <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
 <span class="n">gc</span><span class="o">.</span><span class="n">is_tracked</span><span class="p">(</span><span class="n">t</span><span class="p">)</span>           <span class="c1"># False — a collection found nothing inside that could form a cycle</span>
 </code></pre>
-<p>Tuples are untracked <strong>lazily</strong>, the first time a collection examines them and finds only untrackable contents, while a dict starts untracked and only becomes tracked when a trackable value is stored in it. (A tuple written as a literal constant like <code>(1, 2, 3)</code> is typically already untracked by the first collection after the code is compiled, which is why a quick check can seem to give inconsistent answers.) A tracked dict whose contents later become untrackable is untracked by a full collection. This trimming keeps the collector's workload well below "every live object."</p>
+<p>Tuples containing only untrackable objects may be untracked after a collection determines that they cannot participate in a cycle; do not assume this always happens at a particular collection. Exact tracking behavior is an optimization detail. Dictionaries containing only atomic values may be untracked, while storing a container value can make a dictionary tracked. A later collection may optimize the tracked set again.</p>
 <h2 class="section-anchor" id="3-__del__-and-cycles-an-outdated-worry">3. <code>__del__</code> and Cycles: An Outdated Worry</h2>
 <p>Finalizers complicate object lifetime, especially when objects participate in cycles or resurrect references. Do not use __del__ as a reliable resource-cleanup mechanism; prefer context managers and explicit close methods.</p>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">gc</span>
@@ -568,8 +569,8 @@ generation 0 check starting, counters = (701, 1, 0)
 
 <span class="n">obj2</span> <span class="o">=</span> <span class="n">Big</span><span class="p">()</span>
 <span class="n">r2</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">ref</span><span class="p">(</span><span class="n">obj2</span><span class="p">,</span> <span class="n">on_collected</span><span class="p">)</span>
-<span class="k">del</span> <span class="n">obj2</span>   <span class="c1"># prints the callback message immediately — pure refcounting handles it,</span>
-            <span class="c1"># since there's no real cycle to wait for the tracing collector on</span>
+<span class="k">del</span> <span class="n">obj2</span>   <span class="c1"># CPython usually clears this promptly through reference counting;</span>
+            <span class="c1"># timing differs between Python implementations</span>
 </code></pre>
 <p><strong>The classic use case — parent/child back-references:</strong> a <code>Parent</code> holding a <code>Child</code>, and the <code>Child</code> holding a reference back to its <code>Parent</code>, is exactly the cyclic shape from Section 1. Making the child's back-reference a <code>weakref.ref</code> instead of a normal attribute breaks the cycle entirely — confirmed empirically: with the back-reference as a weak reference, <code>gc.collect()</code> after deleting both finds <strong>0</strong> unreachable objects, because plain reference counting already reclaimed them with no cycle to worry about.</p>
 <p>Other common tools in the module:</p>
@@ -606,12 +607,16 @@ generation 0 check starting, counters = (701, 1, 0)
 <td>Forces a collection (full, by default). Returns the sum of objects collected and objects found but uncollectable. The returned number is not necessarily the number of objects whose memory was freed.</td>
 </tr>
 <tr>
+<td><code>gc.get_stats()</code></td>
+<td>Returns per-generation collection statistics, including collection counts and collected/uncollectable totals.</td>
+</tr>
+<tr>
 <td><code>gc.get_count()</code></td>
 <td>Current <code>(count0, count1, count2)</code> allocation counters per generation</td>
 </tr>
 <tr>
 <td><code>gc.get_threshold()</code> / <code>gc.set_threshold(...)</code></td>
-<td>Reads/sets the <code>(threshold0, threshold1, threshold2)</code> trigger points</td>
+<td>Reads/sets CPython collection thresholds. Python 3.14.0–3.14.4 ignored <code>threshold2</code>; it was restored in Python 3.14.5.</td>
 </tr>
 <tr>
 <td><code>gc.get_objects()</code></td>
@@ -656,7 +661,7 @@ generation 0 check starting, counters = (701, 1, 0)
 <li><strong>CPython's cycle detector isn't a textbook mark-and-sweep from the roots.</strong> It subtracts references that come from inside the generation and keeps what is still referenced from outside; knowing this explains why one outside reference rescues a whole cycle.</li>
 <li><strong>Tracking is selective and implementation-specific:</strong> tuples and dictionaries containing only atomic values may be untracked after collection optimizations; do not depend on a particular object's tracked state for program correctness.</li>
 </ul>
-<section class="practice-check section-anchor" id="knowledge-practical-check"><h2>Interview &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain reference counting, reference cycles, weak references, and why object finalization timing should not be relied upon.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Diagnose an object-retention problem by inspecting references rather than adding manual garbage-collection calls.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="16-Protocols.html">16 — Python Protocols - Structural Subtyping Guide</a></div><div class="chapter-card next"><small>Next guide →</small><a href="18-Internals.html">18 — Python Internals</a></div></nav>
+<section class="practice-check section-anchor" id="knowledge-practical-check"><h2>Knowledge &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain reference counting, reference cycles, weak references, and why object finalization timing should not be relied upon.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Diagnose an object-retention problem by inspecting references rather than adding manual garbage-collection calls.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="16-Protocols.html">16 — Python Protocols - Structural Subtyping Guide</a></div><div class="chapter-card next"><small>Next guide →</small><a href="18-Internals.html">18 — Python Internals</a></div></nav>
 <footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
 <button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
 (function(){
