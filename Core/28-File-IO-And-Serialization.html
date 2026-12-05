@@ -931,7 +931,17 @@ record = json.loads(
 <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">retries</span><span class="p">,</span> <span class="nb">int</span><span class="p">)</span> <span class="ow">or</span> <span class="n">retries</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"'retries' must be a non-negative integer"</span><span class="p">)</span>
 </code></pre>
-<p>For untrusted input, also consider maximum input size, nesting depth, allowed fields, numeric ranges, and resource consumption. In Python, <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is true; use an exact-type check when a JSON field must be an integer and must reject JSON booleans.</p>
+<p>For untrusted input, also consider maximum input size, nesting depth, allowed fields, numeric ranges, and resource consumption. In Python, <code>bool</code> is a subclass of <code>int</code>, so <code>isinstance(True, int)</code> is true. Use an exact-type check when a JSON field must be an integer and must reject JSON booleans:</p>
+<pre><code class="language-python">def require_non_negative_int(data, key):
+    value = data.get(key)
+    if type(value) is not int or value < 0:
+        raise ValueError(f"{key} must be a non-negative integer")
+    return value
+
+settings = {"retries": True}
+require_non_negative_int(settings, "retries")
+# ValueError: retries must be a non-negative integer
+</code></pre>
 <h3 class="section-anchor" id="87-json-limitations">8.7 JSON Limitations</h3>
 <ul>
 <li>JSON does not preserve arbitrary Python types.</li>
