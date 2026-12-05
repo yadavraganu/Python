@@ -283,7 +283,7 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 <span class="nb">print</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">meta_path</span><span class="p">)</span>   <span class="c1"># the ordered list of finders Python checks, in order</span>
 </code></pre>
 <h2 class="section-anchor" id="3-python-code-execution">3. Python Code Execution</h2>
-<p>Python code passes through a compiler and an interpreter (the <strong>Python Virtual Machine</strong>, PVM) that bridge human-readable source and machine-executable instructions. The stages, in the standard <strong>CPython</strong> implementation:</p>
+<p>In CPython, source code is compiled into code objects and executed by the interpreter's evaluation loop. The following simplified sequence shows the main stages for a source module:</p>
 <ol>
 <li><strong>Source code</strong> — a developer writes Python code in a <code>.py</code> file or supplies source to an API such as <code>compile()</code>.</li>
 <li><strong>Compilation</strong> — in CPython, the compiler parses the source and creates code objects containing CPython bytecode and related metadata. Syntax errors are raised during this stage.</li>
@@ -292,7 +292,7 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 <li><strong>Native execution</strong> — the operating system runs the CPython interpreter executable, which was compiled to native machine code. CPython does not normally translate each Python statement into a separate native executable before running it.</li>
 </ol>
 <p>It is therefore reasonable to say that CPython compiles source to bytecode and then executes that bytecode in its interpreter. Calling Python simply "compiled" or "interpreted" hides part of the process. The bytecode belongs to a particular interpreter implementation and version; a <code>.pyc</code> file is not a cross-version or cross-implementation program format.</p>
-<p>This is why Python is called an "interpreted language" even though it does involve an initial compile-to-bytecode step: the bytecode itself is still interpreted at runtime rather than compiled ahead-of-time to native machine code, unlike a fully compiled language such as C. The bytecode/PVM design is also what gives CPython its portability across operating systems — the same <code>.pyc</code> bytecode format runs anywhere the PVM does.</p>
+
 <h3 class="section-anchor" id="inspecting-bytecode-directly">Inspecting Bytecode Directly</h3>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">dis</span>
 
@@ -313,7 +313,7 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 <li><strong>MicroPython</strong> — targets constrained devices such as microcontrollers.</li>
 <li><strong>GraalPy</strong> — a Python implementation in the GraalVM ecosystem.</li>
 </ul>
-<p>The <strong>Global Interpreter Lock (GIL)</strong> is an implementation choice, not a Python-language rule. The conventional CPython build uses a GIL, while optional free-threaded CPython builds are available from Python 3.13. Other implementations have their own runtime and concurrency behavior. See Chapter 19 for the CPython GIL and free-threaded build details.
+<p>The <strong>Global Interpreter Lock (GIL)</strong> is an implementation choice, not a Python-language rule. The conventional CPython build uses a GIL, while optional free-threaded CPython builds are available from Python 3.13. Other implementations have their own runtime and concurrency behavior. See Chapter 19 for the CPython GIL and free-threaded build details.</p>
 <h2 class="section-anchor" id="4-attribute-lookup--how-objattr-actually-resolves">4. Attribute Lookup — How <code>obj.attr</code> Actually Resolves</h2>
 <p>When you write <code>obj.attr</code>, the default <code>object.__getattribute__</code> implementation follows a defined descriptor/instance/class lookup order. A custom <code>__getattribute__</code> can override this behavior:</p>
 <ol>
