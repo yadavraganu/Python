@@ -257,7 +257,7 @@ Main: All done.
 <span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">();</span> <span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Final counter value: </span><span class="si">{</span><span class="n">shared_counter</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
-<span class="c1"># Expected: 2000000. Actual: a smaller, unpredictable number.</span>
+<span class="c1"># The final value may vary; do not rely on an unsynchronized update.</span>
 </code></pre>
 <p><code>shared_counter += 1</code> is a read-modify-write operation, not an application-level synchronization guarantee. Depending on the interpreter, version, and scheduling, the example may or may not visibly lose updates every time it runs. Do not rely on observing a wrong result to prove a race exists. Protect the complete operation whenever multiple threads update shared state.</p>
 <h3 class="section-anchor" id="the-solution-lock">The Solution: <code>Lock</code></h3>
@@ -459,7 +459,7 @@ with ThreadPoolExecutor(max_workers=3) as executor:
     <span class="n">p2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">"Main: All done."</span><span class="p">)</span>
 </code></pre>
-<p><strong>Why the <code>if __name__ == "__main__":</code> guard is mandatory here (not just good practice):</strong> with the <code>spawn</code> and <code>forkserver</code> start methods, worker processes import the main module to initialize themselves. Without the guard, top-level process creation can recursively create more workers. Use the guard for portable code, including on Unix systems.</p>
+<p><strong>Why the main guard matters:</strong> with <code>spawn</code> and <code>forkserver</code>, worker processes import the main module to initialize themselves. If process creation runs unconditionally at module import time, workers can create more workers recursively. Put process startup behind the guard even when development currently happens on a platform that defaults to <code>forkserver</code> or <code>fork</code>.</p>
 <h2 class="section-anchor" id="pool--distributing-work-across-processes"><code>Pool</code> — Distributing Work Across Processes</h2>
 <p>For simple "run this function over a bunch of inputs" parallelism, <code>multiprocessing.Pool</code> is far less code than managing individual <code>Process</code> objects:</p>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
@@ -480,26 +480,31 @@ with ThreadPoolExecutor(max_workers=3) as executor:
 <h2 class="section-anchor" id="sharing-state-between-processes">Sharing State Between Processes</h2>
 <p>Since processes <strong>don't share memory</strong> by default, mutating a plain global variable across processes silently does nothing useful — each process gets its own copy. Explicit tools are required:</p>
 <h3 class="section-anchor" id="value-and-array--shared-memory-primitives"><code>Value</code> and <code>Array</code> — Shared Memory Primitives</h3>
-<pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
+<pre><code class="language-python">import multiprocessing
 
-<span class="k">def</span><span class="w"> </span><span class="nf">increment</span><span class="p">(</span><span class="n">shared_val</span><span class="p">,</span> <span class="n">lock</span><span class="p">):</span>
-    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100000</span><span class="p">):</span>
-        <span class="k">with</span> <span class="n">lock</span><span class="p">:</span>
-            <span class="n">shared_val</span><span class="o">.</span><span class="n">value</span> <span class="o">+=</span> <span class="mi">1</span>
+def increment(shared_value):
+    for _ in range(100_000):
+        # Value is synchronized, but += is still a read-modify-write.
+        with shared_value.get_lock():
+            shared_value.value += 1
 
-<span class="k">if</span> <span class="vm">__name__</span> <span class="o">==</span> <span class="s2">"__main__"</span><span class="p">:</span>
-    <span class="n">counter</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Value</span><span class="p">(</span><span class="s1">'i'</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>   <span class="c1"># 'i' = C int, shared across processes</span>
-    <span class="n">lock</span> <span class="o">=</span> <span class="n">multiprocessing</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
+if __name__ == "__main__":
+    counter = multiprocessing.Value("i", 0)
+    processes = [
+        multiprocessing.Process(target=increment, args=(counter,))
+        for _ in range(4)
+    ]
 
-    <span class="n">processes</span> <span class="o">=</span> <span class="p">[</span><span class="n">multiprocessing</span><span class="o">.</span><span class="n">Process</span><span class="p">(</span><span class="n">target</span><span class="o">=</span><span class="n">increment</span><span class="p">,</span> <span class="n">args</span><span class="o">=</span><span class="p">(</span><span class="n">counter</span><span class="p">,</span> <span class="n">lock</span><span class="p">))</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">4</span><span class="p">)]</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">start</span><span class="p">()</span>
-    <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">processes</span><span class="p">:</span> <span class="n">p</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+    for process in processes:
+        process.start()
+    for process in processes:
+        process.join()
 
-    <span class="nb">print</span><span class="p">(</span><span class="n">counter</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>   <span class="c1"># 400000 — correct, thanks to the shared Value + Lock</span>
+    print(counter.value)  # 400000
 </code></pre>
-<p><code>Value</code> and <code>Array</code> allocate memory from a shared block that both the parent and child processes map into their own address space — a low-level but efficient way to share small amounts of data, still needing a <code>Lock</code> for the same race-condition reasons as threading.</p>
+<p><code>Value</code> and <code>Array</code> allocate memory from a shared block that parent and child processes can access. Their synchronized wrappers protect individual access to the shared value; compound read-modify-write operations still need the associated lock, as shown above. These are useful for small, fixed-layout data, not as a general replacement for message passing.</p>
 <h3 class="section-anchor" id="manager--shared-higher-level-objects"><code>Manager</code> — Shared, Higher-Level Objects</h3>
-<p>For shared <code>dict</code>s, <code>list</code>s, or more complex structures, <code>multiprocessing.Manager()</code> runs a separate server process that holds the real object; other processes get proxies that transparently forward operations to it (slower than <code>Value</code>/<code>Array</code>, but far more flexible):</p>
+<p>For shared <code>dict</code>s, <code>list</code>s, or more complex structures, <code>multiprocessing.Manager()</code> runs a separate server process that holds the real object; other processes get proxies that forward operations to it. This is more flexible than <code>Value</code>/<code>Array</code>, but every proxy operation involves inter-process communication. A multi-step operation such as “read, increment, write” is not automatically atomic just because the object is managed.</p>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">multiprocessing</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">worker</span><span class="p">(</span><span class="n">shared_dict</span><span class="p">,</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span><span class="p">):</span>
@@ -589,8 +594,8 @@ with ThreadPoolExecutor(max_workers=3) as executor:
 </tr>
 <tr>
 <td>Need CPU parallelism on GIL-enabled CPython</td>
-<td><code>multiprocessing</code> or native code</td>
-<td>Processes bypass the per-interpreter GIL; native extensions can release it</td>
+<td><code>multiprocessing</code>, native code, or Python 3.14+ <code>InterpreterPoolExecutor</code></td>
+<td>Processes or separate interpreters avoid sharing one GIL; native extensions may release it</td>
 </tr>
 </tbody>
 </table>
@@ -603,7 +608,10 @@ with ThreadPoolExecutor(max_workers=3) as executor:
 <li><strong>Data shared across processes must be explicitly shared</strong> (<code>Value</code>, <code>Array</code>, <code>Manager</code>, or message-passed via <code>Queue</code>/<code>Pipe</code>) — unlike threads, which share memory by default.</li>
 <li><strong><code>RLock</code> vs. <code>Lock</code></strong>: use <code>RLock</code> when the same thread might need to re-acquire a lock it already holds (e.g., recursive calls into locked methods); a plain <code>Lock</code> would deadlock in that case.</li>
 <li><strong>Deadlocks come from inconsistent lock-acquisition order</strong> across threads — the standard fix is a globally consistent ordering, not more locks.</li>
-<li><strong>Multiprocessing has real overhead</strong> — it's a poor fit for many small, fast tasks where process startup cost dwarfs the actual work.</li>
+<li><strong>Multiprocessing has real overhead</strong> — it's a poor fit for many small, fast tasks where process startup and serialization cost dwarf the actual work.</li>
+<li><strong>Manager proxies are not local dictionaries or lists.</strong> Each proxy operation communicates with a manager process; do not assume multi-step updates are atomic or inexpensive.</li>
+<li><strong>Process start defaults changed in Python 3.14.</strong> POSIX systems commonly use <code>forkserver</code>; Windows and macOS use <code>spawn</code>. Python 3.15.1+ can fall back to <code>spawn</code> when a writable temporary directory is unavailable.</li>
+<li><strong>On thread shutdown, daemon is not cleanup.</strong> Use a stop signal, release resources in <code>finally</code>, and join workers when completion matters.</li>
 </ul>
 <section class="practice-check section-anchor" id="knowledge-practical-check"><h2>Knowledge &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Compare threads, processes, and executors, including shared state, communication, and failure handling.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Build a bounded producer/consumer queue and make shutdown and worker errors explicit.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="19-Global-Interpreter-Lock.html">19 — The Global Interpreter Lock (GIL)</a></div><div class="chapter-card next"><small>Next guide →</small><a href="21-Async-Programming.html">21 — Asynchronous Programming in Python</a></div></nav>
 <footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
