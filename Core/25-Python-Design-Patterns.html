@@ -243,8 +243,8 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <td>A list of callbacks</td>
 </tr>
 <tr>
-<td>Visitor</td>
-<td><code>functools.singledispatch</code></td>
+<td>Visitor (partial alternative)</td>
+<td><code>functools.singledispatch</code> for dispatch on the first argument; not full double dispatch</td>
 </tr>
 <tr>
 <td>Proxy</td>
@@ -977,6 +977,7 @@ third request: no free connections
 <h1 class="section-anchor" id="part-ii-structural-patterns">Part II: Structural Patterns</h1>
 <p>Structural patterns are about <em>composition</em>: how to combine classes and objects into larger structures while keeping them flexible.</p>
 <hr/>
+<p><strong>Pool lifecycle:</strong> returning a resource in <code>finally</code> is only safe after it has been returned to a known-good state. A real connection pool should roll back unfinished transactions, reset session settings, validate the connection, and discard/recreate a broken connection rather than putting it back into the free queue.</p>
 <h2 class="section-anchor" id="10-adapter">10. Adapter</h2>
 <p><strong>Intent:</strong> convert the interface of a class into the interface that clients expect, so classes that couldn't work together can.</p>
 <p><strong>Use when:</strong> you want to use an existing class (often third-party or legacy code you can't change) whose interface doesn't match what your code expects.</p>
@@ -2803,6 +2804,7 @@ state=closed    ok: response
 <h2 class="section-anchor" id="36-event-bus-publishsubscribe">36. Event Bus (Publish/Subscribe)</h2>
 <p><strong>Intent:</strong> decouple publishers from subscribers completely, using named topics instead of direct references.</p>
 <p><strong>Use when:</strong> several parts of one application react to events ("order created", "file uploaded") and the publisher should not know each subscriber. The example below is synchronous and in-process; it is not a durable message broker and does not provide cross-process delivery or persistence.</p>
+<p><strong>Delivery model:</strong> this example is synchronous and in-process. Subscribers run in subscription order and block the publisher; delivery is not durable and does not cross process boundaries. The sample catches subscriber exceptions so later handlers still run, which is an explicit isolation policy rather than a universal rule.</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">collections</span><span class="w"> </span><span class="kn">import</span> <span class="n">defaultdict</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">EventBus</span><span class="p">:</span>
@@ -2839,13 +2841,14 @@ state=closed    ok: response
 <span class="nb">print</span><span class="p">(</span><span class="s2">"delivered to"</span><span class="p">,</span> <span class="n">bus</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s2">"order.created"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="mf">99.5</span><span class="p">),</span> <span class="s2">"handlers"</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"delivered to"</span><span class="p">,</span> <span class="n">bus</span><span class="o">.</span><span class="n">publish</span><span class="p">(</span><span class="s2">"order.cancelled"</span><span class="p">,</span> <span class="n">order_id</span><span class="o">=</span><span class="mi">42</span><span class="p">,</span> <span class="n">total</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span> <span class="s2">"handlers"</span><span class="p">)</span>
 </code></pre>
-<p><strong>Output:</strong></p>
+<p><strong>Representative output:</strong></p>
 <pre><code class="language-text">email: order 42 confirmed
 stock: reserved items for order 42
-handler broken_handler failed: analytics offline
+handler &lt;function broken_handler ...&gt; failed: analytics offline
 delivered to 2 handlers
 delivered to 0 handlers
 </code></pre>
+<p>In production, report failures through logging and metrics or an explicit error handler rather than <code>print()</code>. Add unsubscribe, retry, and durable delivery only when the application requires them.</p>
 <p><strong>Observer vs. Event Bus:</strong> an Observer is attached to one specific subject; an Event Bus is a shared middleman addressed by topic. For cross-process messaging, the same shape is provided by message brokers and queues. <strong>Pitfalls:</strong> it becomes hard to trace "what happens when X is published", and a synchronous bus makes publishers wait for every subscriber.</p>
 <hr/>
 <h1 class="section-anchor" id="part-v-putting-it-all-together">Part V: Putting It All Together</h1>
@@ -3191,8 +3194,7 @@ All wrap an object. Adapter changes the interface, Decorator adds behavior behin
 <code>@decorator</code> applies the same idea to functions (a wrapper with the same call signature). The Decorator pattern wraps <em>objects</em> that share an interface. See <a href="10-Decorators.html">Chapter 10 — Python Decorators: Fundamentals to Advanced Patterns</a>.</p>
 <p><strong>How does Observer cause memory leaks, and how do you avoid it?</strong>
 A subject holding strong references keeps observers alive forever. Use <code>weakref.WeakMethod</code>/<code>WeakSet</code>, or require explicit unsubscribe.</p>
-<p><strong>What is double dispatch, and how does Visitor use it?</strong>
-Choosing the method by the types of <em>two</em> objects: first <code>element.accept(visitor)</code> dispatches on the element, then the visitor's <code>visit_x</code> dispatches on the visitor. In Python <code>functools.singledispatch</code> gives you much of this directly.</p>
+<p><strong>What is double dispatch, and how does Visitor use it? Classic Visitor selects an element-specific method and then calls the visitor's matching operation. <code>functools.singledispatch</code> dispatches on the first argument only; it is useful for single-type dispatch but does not implement full double dispatch. When both types matter, use an explicit visitor or dispatch table.</p>
 <p><strong>What problem does Flyweight solve, and what must be true of the shared object?</strong>
 Memory duplication across many similar objects. The shared (intrinsic) state must be immutable.</p>
 <p><strong>Shallow copy vs. deep copy, and which pattern relies on it?</strong>
