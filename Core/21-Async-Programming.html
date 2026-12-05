@@ -842,14 +842,14 @@ child: finished
 <span class="n">asyncio</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="n">main</span><span class="p">())</span>
 </code></pre>
 <ul>
-<li>A set of Tasks is passed to <code>wait</code>. modern Python does not permit raw coroutine objects here; create Tasks first.</li>
+<li>Pass Tasks or Futures to <code>wait()</code>, not raw coroutine objects. Direct coroutine arguments were disallowed in Python 3.11; create Tasks first.</li>
 <li><code>FIRST_COMPLETED</code> returns after at least one Task completes.</li>
 <li><code>task.result()</code> reads a completed Task's result. If the completed Task failed, this line would re-raise its exception, so production code may need <code>try/except</code> around it.</li>
 <li>The Tasks in <code>pending</code> are still running. <code>wait()</code> does not cancel them automatically.</li>
 <li><code>task.cancel()</code> requests cancellation.</li>
 <li><code>gather(..., return_exceptions=True)</code> waits for the cancelled Tasks to finish their cancellation cleanup without letting their <code>CancelledError</code> results escape as an exception from this cleanup call.</li>
 </ul>
-<h2 class="section-anchor" id="12-choosing-the-right-task-coordination-api">12. Choosing the right task coordination API</h2><p>TaskGroup and timeout helpers are part of the modern asyncio toolkit. When supporting older Python runtimes, check that these APIs are available or choose an equivalent coordination pattern.</p><p>TaskGroup and timeout helpers are part of the modern asyncio toolkit. When supporting older Python runtimes, check that these APIs are available or choose an equivalent coordination pattern.</p>
+<h2 class="section-anchor" id="12-choosing-the-right-task-coordination-api">12. Choosing the right task coordination API</h2><p><strong>Version note:</strong> <code>TaskGroup</code> and <code>asyncio.timeout()</code> require Python 3.11+. When supporting Python 3.10, use <code>gather()</code> or explicit Task coordination and <code>wait_for()</code> as appropriate.</p>
 <table>
 <thead>
 <tr>
