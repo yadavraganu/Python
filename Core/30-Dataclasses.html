@@ -417,6 +417,7 @@ Order(order_id='ORD-1001', lines=[OrderLine(sku='BOOK-01', quantity=2), OrderLin
 <p>Design inheritance around a coherent data model; do not use dataclass inheritance merely to share a few unrelated fields.</p>
 <h2 class="section-anchor" id="11-slots-and-memory">11. Slots and memory</h2>
 <p><code>slots=True</code> asks dataclasses to create a slotted class. It can reduce per-instance memory and prevent arbitrary attributes, but it has inheritance, weak-reference, and introspection implications. The decorator returns a new class object when <code>slots=True</code> is used, so code that relies on class identity or custom metaclass behavior should be tested carefully.</p>
+<p><strong>Version and inheritance notes:</strong> <code>slots=True</code> is available from Python 3.10, which matches the project baseline. A non-slotted base class can still give instances a <code>__dict__</code>, so the memory benefit depends on the whole inheritance chain. The <code>weakref_slot=</code> option was added in Python 3.11 and is not available in Python 3.10.</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
