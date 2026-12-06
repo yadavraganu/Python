@@ -979,7 +979,6 @@ third request: no free connections
 <p>Structural patterns are about <em>composition</em>: how to combine classes and objects into larger structures while keeping them flexible.</p>
 <hr/>
 <p><strong>Pool lifecycle:</strong> returning a resource in <code>finally</code> is only safe after it has been returned to a known-good state. A real connection pool should roll back unfinished transactions, reset session settings, validate the connection, and discard/recreate a broken connection rather than putting it back into the free queue.</p>
-<p><strong>Real connection-pool caveat:</strong> this sample assumes a returned connection is healthy. A production pool should validate resources before reuse and discard/close a connection when it fails or becomes invalid. Returning a broken connection to the free queue can make the next caller inherit the previous caller's failure.</p>
 <h2 class="section-anchor" id="10-adapter">10. Adapter</h2>
 <p><strong>Intent:</strong> convert the interface of a class into the interface that clients expect, so classes that couldn't work together can.</p>
 <p><strong>Use when:</strong> you want to use an existing class (often third-party or legacy code you can't change) whose interface doesn't match what your code expects.</p>
@@ -2732,10 +2731,10 @@ except TimeoutError as exc:
     print("gave up:", exc)
 </code></pre>
 <p><strong>Example output:</strong> the injected random function returns zero, so this test run does not wait between attempts.</p>
-<pre><code class="language-text">attempt 1 failed (temporary connection failure); retrying in ...
-attempt 2 failed (temporary connection failure); retrying in ...
+<pre><code class="language-text">attempt 1 failed (temporary connection failure); retrying in 0.00s
+attempt 2 failed (temporary connection failure); retrying in 0.00s
 ok after 3 calls
-attempt 1 failed (service timed out); retrying in ...
+attempt 1 failed (service timed out); retrying in 0.00s
 gave up: service timed out
 </code></pre>
 <p><strong>Production rules:</strong> configure the exception types for the client or database driver you actually use; do not retry validation errors or programming bugs. Give each network attempt its own timeout, cap the retry count and delay, add jitter to avoid synchronized retries, and enforce an overall deadline. The <code>times</code> parameter counts total attempts, including the first call. Inject both <code>sleep</code> and the random-number function in tests so they run quickly and produce deterministic backoff values. Use structured logging rather than <code>print()</code> in application code.</p>
