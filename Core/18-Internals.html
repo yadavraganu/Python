@@ -274,7 +274,7 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 <h3 class="section-anchor" id="step-4--create-the-module-and-cache-it-early">Step 4 — Create the Module and Cache It Early</h3>
 <p>The import machinery creates the module object from its <code>ModuleSpec</code> (the loader may provide a custom object). It inserts that object into <code>sys.modules</code> <strong>before executing the module body</strong>. This prevents unbounded recursion during circular imports, but another module in a circular-import chain can observe a partially initialized module.</p>
 <h3 class="section-anchor" id="step-5--compile-and-cache-source-bytecode">Step 5 — Compile and Cache Source Bytecode</h3>
-<p>For source modules, the loader compiles source into bytecode for the running interpreter. When bytecode caching is enabled, Python can store it under <code>__pycache__</code> as a version-tagged <code>.pyc</code> file. A cache is used only when its invalidation data is valid: timestamp-based caches check source metadata such as modification time and size, while hash-based caches check a source hash. The <code>-B</code> option and <code>PYTHONDONTWRITEBYTECODE</code> disable writing cache files; they do not disable reading an existing valid cache. A <code>.pyc</code> file does not stop module code from executing on the first import in a process, and it is not a portable distribution format.</p>
+<p>When loading a source module, the loader first checks whether a valid bytecode cache can be used. If so, it can load the code object from the version-tagged <code>.pyc</code> file; otherwise it compiles the source for the running interpreter. When bytecode caching is enabled, Python can store compiled code under <code>__pycache__</code>. A cache is used only when its invalidation data is valid: timestamp-based caches check source metadata such as modification time and size, while hash-based caches check a source hash. The <code>-B</code> option and <code>PYTHONDONTWRITEBYTECODE</code> disable writing cache files; they do not disable reading an existing valid cache. A <code>.pyc</code> file does not stop module code from executing on the first import in a process, and it is not a portable distribution format.</p>
 <h3 class="section-anchor" id="step-6--execute-the-module">Step 6 — Execute the Module</h3>
 <p>The loader executes the module code in its namespace (<code>module.__dict__</code>), populating it with the functions, classes, and variables it defines. This is why <strong>top-level code has side effects on import</strong> — anything not guarded by <code>if __name__ == "__main__":</code> runs immediately. If execution fails, the failing module's cache entry is normally removed; successfully imported dependencies remain cached.</p>
 <h3 class="section-anchor" id="extensibility">Extensibility</h3>
@@ -304,20 +304,20 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 </code></pre>
 <p>Use <code>dis.dis()</code> when you need to inspect what the current CPython build generated. Treat opcode names and offsets as diagnostic clues, not stable APIs.</p>
 <h3 class="section-anchor" id="cpython-is-not-the-only-implementation">CPython Is Not the Only Implementation</h3>
-<p>Python is a language with several implementations. They share the language's syntax and semantics, but can use different runtimes and execution strategies:</p>
+<p>Python has several implementations, but they do not all target the same language version or provide identical runtime and library behavior. The details below are about implementation choices, not a promise that every program runs unchanged everywhere:</p>
 <ul>
 <li><strong>CPython</strong> — the mainstream implementation, written primarily in C; its bytecode and interpreter internals are version-specific.</li>
 <li><strong>PyPy</strong> — includes a tracing JIT compiler and can accelerate some long-running workloads; measure the workload and check extension compatibility before switching.</li>
-<li><strong>Jython</strong> — runs on the Java Virtual Machine.</li>
-<li><strong>IronPython</strong> — runs on the .NET runtime.</li>
-<li><strong>MicroPython</strong> — targets constrained devices such as microcontrollers.</li>
-<li><strong>GraalPy</strong> — a Python implementation in the GraalVM ecosystem.</li>
+<li><strong>Jython</strong> — runs on the Java Virtual Machine; its current stable release line remains Python 2.7, so it is not a target for modern Python 3 code.</li>
+<li><strong>IronPython</strong> — runs on the .NET runtime; check its supported language baseline and library compatibility before using it with a modern Python 3 project.</li>
+<li><strong>MicroPython</strong> — targets constrained devices such as microcontrollers and intentionally provides a smaller language/library surface than desktop CPython.</li>
+<li><strong>GraalPy</strong> — a Python implementation in the GraalVM ecosystem, with compatibility dependent on the GraalPy release.</li>
 </ul>
 <p>The <strong>Global Interpreter Lock (GIL)</strong> is an implementation choice, not a Python-language rule. The conventional CPython build uses a GIL, while optional free-threaded CPython builds are available from Python 3.13. Other implementations have their own runtime and concurrency behavior. See Chapter 19 for the CPython GIL and free-threaded build details.</p>
 <h2 class="section-anchor" id="4-attribute-lookup--how-objattr-actually-resolves">4. Attribute Lookup — How <code>obj.attr</code> Actually Resolves</h2>
 <p>When you write <code>obj.attr</code>, the default <code>object.__getattribute__</code> implementation follows a defined descriptor/instance/class lookup order. A custom <code>__getattribute__</code> can override this behavior:</p>
 <ol>
-<li><strong>Look up <code>attr</code> on <code>type(obj)</code> and its MRO</strong> (the class hierarchy, via C3 linearization). If found and it is a <strong>data descriptor</strong> (defines <code>__set__</code> or <code>__delete__</code>, usually alongside <code>__get__</code>, e.g. a <code>property</code>), it wins immediately — data descriptors take priority over instance attributes.</li>
+<li><strong>Look up <code>attr</code> on <code>type(obj)</code> and its MRO</strong> (the class hierarchy, via C3 linearization). If found and it has <code>__get__</code> plus either <code>__set__</code> or <code>__delete__</code> (a data descriptor with a getter, such as <code>property</code>), Python calls its getter before checking the instance dictionary. A descriptor without <code>__get__</code> does not provide a value for attribute reads.</li>
 <li><strong>Look up <code>attr</code> in <code>obj.__dict__</code></strong> (the instance's own attributes). If found here, use it — <em>unless</em> step 1 already matched a data descriptor.</li>
 <li><strong>Fall back to the class-level result from step 1</strong> if it was a plain attribute or a <strong>non-data descriptor</strong> (defines <code>__get__</code> but neither <code>__set__</code> nor <code>__delete__</code>, e.g. a plain function/method).</li>
 <li><strong>Raise <code>AttributeError</code></strong> if nothing matched, unless the class defines <code>__getattr__</code>, which is called as a last resort.</li>
@@ -337,11 +337,12 @@ The compiler may evaluate some literal-only expressions during compilation. Whet
 <h2 class="section-anchor" id="5-frame-objects-and-the-call-stack">5. Frame Objects and the Call Stack</h2>
 <p>In modern CPython, the internal interpreter frame is distinct from the Python-level frame object exposed through introspection. A Python frame object can be materialized when debugging or introspection needs it. This is an implementation detail, not a language-level guarantee:</p>
 <ul>
-<li><strong>Local variables</strong> and the mapping-like view exposed through <code>f_locals</code>. Do not assume this is an ordinary dictionary or use it as a portable way to modify function locals.</li>
+<li><strong>Local variables</strong> and the view exposed through <code>f_locals</code>. In Python 3.13+, <code>frame.f_locals</code> in an optimized function scope is a write-through proxy to live locals (PEP 667). Earlier releases had different synchronization behavior.</li>
 <li><strong>The instruction pointer</strong> (which bytecode instruction is next).</li>
 <li><strong>The value/evaluation stack</strong> used to execute that frame's bytecode.</li>
 <li><strong>A reference to the calling frame</strong> (<code>f_back</code>), which is what forms the call stack.</li>
 </ul>
+<p>Do not confuse <code>frame.f_locals</code> with the built-in <code>locals()</code>. Since Python 3.13, calling <code>locals()</code> in an optimized scope returns an independent snapshot; editing that returned dictionary does not change the function's actual local variables. In Python 3.13+, the frame attribute <code>f_locals</code> is the write-through debugging view. This is introspection machinery, not a normal application technique.</p>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">inner</span><span class="p">():</span>
