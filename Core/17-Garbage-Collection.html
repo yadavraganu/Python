@@ -214,7 +214,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <li>The object is removed from a container.</li>
 <li>A variable is reassigned to something else.</li>
 </ul>
-<p><strong>CPython deallocation:</strong> when an object's reference count reaches zero, CPython can deallocate it immediately without waiting for a cyclic-GC pass. Other Python implementations may use different lifetime and collection strategies. Also, freeing an object does not mean the allocator immediately returns its memory to the operating system.</p>
+<p><strong>CPython deallocation:</strong> in the conventional GIL-enabled CPython build, an ordinary object's reference count reaching zero normally allows prompt deallocation without waiting for a cyclic-GC pass. Free-threaded CPython uses biased, deferred, and per-thread reference counting for some objects; reclamation can be delayed until a safe point or GC run. Immortal objects are not deallocated through ordinary reference counting. Other Python implementations may use different lifetime and collection strategies. Also, freeing an object does not mean the allocator immediately returns its memory to the operating system.</p>
 <p><strong>Practical effect:</strong> many short-lived CPython objects are reclaimed promptly when their last strong reference disappears. This often reduces the work left for the cycle collector, but it does not make all Python memory usage immediately visible as reduced process memory.</p>
 <h3 class="section-anchor" id="inspecting-reference-counts--sysgetrefcount">Inspecting Reference Counts — <code>sys.getrefcount()</code></h3>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -356,11 +356,11 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <span class="nb">print</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">get_count</span><span class="p">()[</span><span class="mi">0</span><span class="p">])</span>            <span class="c1"># for example: 0 102</span>
 </code></pre>
 <p>(Each reading can be off by one or two because the call that reads the counter creates a small object itself.) Freed objects cancel out, but the cycle objects pile up, and that pile is what eventually triggers the detector.</p>
-<p><strong>The rule:</strong> after a new object is created, Python looks at the generations from oldest to youngest, and the first one whose counter is <strong>greater than</strong> its threshold gets checked. Checking generation N also checks every younger generation.</p>
+<p><strong>How the trigger works:</strong> when the net number of allocations minus deallocations exceeds <code>threshold0</code>, collection starts with generation 0. If generation 0 has been examined more than <code>threshold1</code> times since generation 1 was last examined, generation 1 is included as well. The oldest generation has an additional long-lived-object policy; the exact scheduling is version- and build-specific. A collection of a generation also includes younger generations.</p>
 <ol>
 <li><code>count0</code> goes above <strong>700</strong>: check generation 0.</li>
 <li><code>count1</code> goes above <strong>10</strong> (that is, after 11 generation-0 checks): check generation 1 as well.</li>
-<li><code>count2</code> goes above its configured threshold and the long-lived-object heuristic allows a full collection. The precise rule is CPython-version-specific.</li>
+<li>Collection of the oldest generation is controlled by a long-lived-object heuristic and implementation-specific scheduling; do not tune application behavior around one assumed counter formula.</li>
 </ol>
 <p>Now let the detector run on its own and watch it. <code>gc.callbacks</code> lets us print a line when each check starts and stops:</p>
 <pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="nf">watch</span><span class="p">(</span><span class="n">phase</span><span class="p">,</span> <span class="n">info</span><span class="p">):</span>
@@ -537,8 +537,7 @@ generation 0 check starting, counters = (701, 1, 0)
 
 <span class="nb">print</span><span class="p">(</span><span class="s2">"gc.garbage before collect:"</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">garbage</span><span class="p">)</span>   <span class="c1"># []</span>
 <span class="n">n</span> <span class="o">=</span> <span class="n">gc</span><span class="o">.</span><span class="n">collect</span><span class="p">()</span>
-<span class="c1"># __del__ called for a</span>
-<span class="c1"># __del__ called for b</span>
+<span class="c1"># Both finalizers run; the order is not guaranteed.</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"collected:"</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>                              <span class="c1"># 2</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"gc.garbage after collect:"</span><span class="p">,</span> <span class="n">gc</span><span class="o">.</span><span class="n">garbage</span><span class="p">)</span>       <span class="c1"># still [] — properly finalized and freed</span>
 </code></pre>
