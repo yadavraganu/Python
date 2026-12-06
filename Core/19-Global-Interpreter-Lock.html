@@ -273,10 +273,10 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <span class="n">t1</span><span class="o">.</span><span class="n">start</span><span class="p">();</span> <span class="n">t2</span><span class="o">.</span><span class="n">start</span><span class="p">();</span> <span class="n">t1</span><span class="o">.</span><span class="n">join</span><span class="p">();</span> <span class="n">t2</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"2 threads:  </span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">perf_counter</span><span class="p">()</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>   <span class="c1"># compare locally; results depend on CPU, build, and workload</span>
 </code></pre>
-<p>Swap <code>Thread</code> for <code>multiprocessing.Process</code> and the time drops by roughly half on a multi-core machine, since each process has its own interpreter and its own GIL.</p>
+<p>On a multi-core machine, separate processes can run CPU-bound Python code in parallel because each process has its own interpreter. The result is not guaranteed to be twice as fast: process startup, data transfer, workload size, CPU availability, and system load all matter. Measure the complete workload, including the cost of sending data to and collecting results from workers.</p>
 <h3 class="section-anchor" id="what-releases-the-gil">What Releases the GIL?</h3>
 <ul>
-<li>Blocking I/O (files, sockets, subprocess waits)</li>
+<li>Many blocking I/O operations (for example, socket waits and subprocess waits)</li>
 <li><code>time.sleep()</code> and waiting on locks/queues</li>
 <li>Many C extensions during heavy computation (NumPy, parts of pandas, <code>hashlib</code> on large inputs, <code>zlib</code>), which explicitly release the GIL while working outside Python objects</li>
 </ul>
@@ -302,9 +302,9 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <p>Free-threaded CPython is an optional build configuration that allows multiple Python threads to execute Python code in parallel without the traditional GIL. It is not the default download or build:</p>
 <ul>
 <li><strong>Python 3.13:</strong> the free-threaded build was introduced as experimental.</li>
-<li><strong>Python 3.14:</strong> free-threaded CPython became officially supported, but remains optional and non-default.</li>
+<li><strong>Python 3.14 and 3.15:</strong> free-threaded CPython is officially supported, but remains a separate optional build configuration rather than the conventional default interpreter. Installer packaging can vary by platform.</li>
 <li><strong>Performance:</strong> removing the GIL can enable parallel execution, but it does not guarantee a speed-up. The result depends on workload, hardware, build, and dependency compatibility; some single-threaded workloads can be slower.</li>
-<li><strong>Extension compatibility:</strong> C extensions must explicitly support free-threading. Importing an extension that has not declared support can cause CPython to enable the GIL and issue a warning.</li>
+<li><strong>Extension compatibility:</strong> C extensions must declare and correctly implement free-threading support. Importing an extension that has not declared support can cause CPython to enable the GIL and issue a warning. Check the actual runtime state after importing the application's dependencies; a free-threaded executable does not guarantee that the GIL stayed disabled.</li>
 </ul>
 <h3 class="section-anchor" id="checking-a-free-threaded-build">Checking a Free-Threaded Build</h3>
 <pre><code class="language-python">import sys
@@ -321,7 +321,7 @@ print("Build supports free threading:", supports_free_threading)
 if gil_enabled is not None:
     print("GIL currently enabled:", gil_enabled)
 </code></pre>
-<p><code>Py_GIL_DISABLED</code> describes how CPython was built. <code>sys._is_gil_enabled()</code>, when available, reports whether the GIL is currently enabled in this running interpreter. The latter is a CPython-specific diagnostic API, not a portable Python-language feature.</p>
+<p><code>Py_GIL_DISABLED</code> describes how CPython was built. <code>sys._is_gil_enabled()</code>, when available, reports whether the GIL is currently enabled in this running interpreter. It is especially useful after importing third-party extensions, since an extension may cause the GIL to be enabled. The latter is a CPython-specific diagnostic API, not a portable Python-language feature.</p>
 <h3 class="section-anchor" id="runtime-controls-and-extension-compatibility">Runtime Controls and Extension Compatibility</h3>
 <p>On a free-threaded build, the GIL can be controlled with the <code>PYTHON_GIL</code> environment variable or the <code>-X gil</code> command-line option. For example, <code>PYTHON_GIL=0</code> or <code>python -X gil=0</code> requests that the GIL remain disabled; <code>1</code> requests that it be enabled. These controls apply only where the interpreter supports them.</p>
 <p>A free-threaded build does not make shared application state automatically safe. Built-in containers use internal protection for their own operations, but a multi-step business operation can still race. Continue to use <code>threading.Lock</code>, queues, and other synchronization tools to protect shared invariants.</p>
@@ -331,12 +331,12 @@ if gil_enabled is not None:
 <ul>
 <li><strong>The GIL is a CPython implementation detail</strong>, not a Python language rule. Jython and IronPython don't have one.</li>
 <li><strong>The GIL historically simplified safe access to CPython's shared interpreter and object state</strong>, including reference-count updates and many internal data structures. Reference counting is an important part of the story, but saying it exists only to protect reference counts is too narrow.</li>
-<li><strong>Threads still help I/O-bound work</strong> because blocking operations release the GIL. For CPU-bound work, use <code>multiprocessing</code>, native libraries, or a free-threaded build.</li>
+<li><strong>Threads often help I/O-bound work</strong> because many blocking operations release the GIL. Check the behavior of the specific API or extension; do not assume every call releases it. For CPU-bound work, consider <code>multiprocessing</code>, native libraries that release the GIL, or a free-threaded build.</li>
 <li><strong>The GIL doesn't make your code thread-safe.</strong> <code>counter += 1</code> is multiple bytecodes, and a thread switch between them loses updates. You still need locks.</li>
-<li><strong>The switch interval is commonly 5 ms</strong> by default (<code>sys.getswitchinterval()</code>); it is an interpreter scheduling interval, not a hard real-time preemption guarantee. The OS and interpreter determine when another thread runs.</li>
+<li><strong>The switch interval is commonly 5 ms</strong> by default (<code>sys.getswitchinterval()</code>); it is an interpreter scheduling interval, not a hard real-time preemption guarantee. Treat the reported interval as a scheduling hint, not an exact time slice. The OS and interpreter determine when another thread runs.</li>
 <li><strong>CPU-bound threads can be slower than sequential code</strong> because of GIL contention on a conventional build. Benchmark on the target interpreter instead of assuming parallelism.</li>
 <li><strong>Each conventional CPython process has its own interpreter/GIL</strong>, which is why multiprocessing can achieve parallelism. It is not the only route: sub-interpreters and optional free-threaded builds also matter.</li>
-<li><strong>Free-threaded CPython remains an optional build:</strong> experimental in Python 3.13 and officially supported but non-default in Python 3.14. Some incompatible extensions can re-enable the GIL.</li>
+<li><strong>Free-threaded CPython remains optional:</strong> it was experimental in Python 3.13 and became officially supported in Python 3.14; it remains an optional build configuration in Python 3.15. Some incompatible extensions can re-enable the GIL.</li>
 <li><strong>The GIL does not make compound operations safe.</strong> Protect shared state and multi-step invariants with explicit synchronization in both GIL and free-threaded builds.</li>
 <li><strong>Python 3.14 adds <code>InterpreterPoolExecutor</code>.</strong> It enables separate interpreters per worker thread, but has serialization and extension-compatibility trade-offs.</li>
 </ul>
