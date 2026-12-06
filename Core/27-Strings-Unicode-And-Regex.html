@@ -402,13 +402,17 @@ print(canonical_casefold("Straße") == canonical_casefold("STRASSE"))
 <td>Word boundary between <code>\w</code> and <code>\W</code></td>
 </tr>
 <tr>
-<td><code>\A</code>, <code>\Z</code></td>
-<td>Start/end of the entire string, unaffected by <code>re.MULTILINE</code></td>
+<td><code>\A</code></td>
+<td>Absolute start of the string, unaffected by <code>re.MULTILINE</code></td>
+</tr>
+<tr>
+<td><code>\z</code> (Python 3.14+) and <code>\Z</code></td>
+<td>Absolute end of the string. <code>\Z</code> is the compatibility spelling for Python 3.10–3.13; in Python 3.14+ it is equivalent to <code>\z</code>.</td>
 </tr>
 </tbody>
 </table>
 <p><strong>Unicode behavior:</strong> for <code>str</code> patterns, <code>\d</code>, <code>\w</code>, and <code>\s</code> are Unicode-aware by default. Use <code>re.ASCII</code> or explicit ranges such as <code>[0-9]</code> when a protocol or identifier must be ASCII-only. Patterns over <code>bytes</code> use byte-oriented matching; a <code>str</code> pattern cannot be applied directly to a <code>bytes</code> object.</p>
-<p><strong>Anchors:</strong> <code>^</code> and <code>$</code> can operate per line with <code>re.MULTILINE</code>. Use <code>\A</code> and <code>\Z</code> when the whole original string boundary is intended. Greediness: <code>.*</code> is greedy; <code>.*?</code> is lazy. Prefer precise character classes over broad <code>.*</code> patterns when possible.</p>
+<p><strong>Anchors:</strong> <code>^</code> matches the start of the string; with <code>re.MULTILINE</code>, it also matches just after each newline. <code>$</code> matches the end of the string <em>or immediately before a final newline</em>; with <code>re.MULTILINE</code>, it also matches before each newline. Use <code>\A</code> for the absolute start and <code>\z</code> (Python 3.14+) for the absolute end. <code>\Z</code> is equivalent to <code>\z</code> in 3.14+ and remains the spelling to use when supporting Python 3.10–3.13. Greediness: <code>.*</code> is greedy; <code>.*?</code> is lazy. Prefer precise character classes over broad <code>.*</code> patterns when possible.</p>
 <h3 class="section-anchor" id="redos-and-catastrophic-backtracking">ReDoS and catastrophic backtracking</h3>
 <p>Some patterns can take exponentially long on carefully chosen input, especially nested ambiguous quantifiers such as <code>(a+)+$</code>. This can create a Regular Expression Denial of Service (ReDoS) risk when matching attacker-controlled strings.</p>
 <p>Mitigations:</p>
