@@ -286,6 +286,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <tr><td><code>ParamSpec</code>, <code>TypeGuard</code></td><td>Python 3.10+</td><td>Available in <code>typing</code></td></tr>
 <tr><td><code>Self</code>, <code>Required</code>, <code>NotRequired</code>, <code>Never</code>, <code>assert_never</code></td><td>Python 3.11+</td><td>Use supported backports from <code>typing_extensions</code></td></tr>
 <tr><td><code>Unpack</code> for typed keyword arguments (<code>**kwargs: Unpack[TypedDict]</code>)</td><td>Python 3.12+ for the documented PEP 692 form</td><td>Use an ordinary typed parameter object or a <code>Protocol</code> instead</td></tr>
+<tr><td>PEP 695 type-parameter lists and <code>type</code> statement</td><td>Python 3.12+</td><td>Use <code>TypeVar</code>, <code>Generic</code>, and ordinary assignment aliases</td></tr>
 <tr><td><code>TypeIs</code>, <code>ReadOnly</code></td><td>Python 3.13+</td><td>Use <code>typing_extensions</code> where the chosen type checker supports it</td></tr>
 <tr><td><code>annotationlib</code></td><td>Python 3.14+</td><td>Not available in the standard library; avoid requiring it in 3.10 code</td></tr>
 <tr><td><code>TypeVarTuple</code> and starred tuple type syntax</td><td>Python 3.11+</td><td>Keep the feature in an optional section; there is no syntax-only import fallback for 3.10</td></tr>
@@ -365,6 +366,11 @@ def first_or_none(values: list[T]) -&gt; T | None:
 <span class="nb">print</span><span class="p">(</span><span class="n">display_user</span><span class="p">(</span><span class="n">payload</span><span class="p">))</span>
 </code></pre>
 <p><code>TypedDict</code> does not validate a runtime dictionary. Validate decoded input before treating it as a <code>UserPayload</code>. <code>NotRequired</code> entered the standard library in Python 3.11; the import fallback above uses <code>typing_extensions</code> on Python 3.10.</p>
+<p><strong>Optional key versus nullable value:</strong> <code>NotRequired[str]</code> means the key may be absent, but if present its value must be a string. <code>str | None</code> means the key is required but its value may be a string or <code>None</code>. Use <code>NotRequired[str | None]</code> when both absence and an explicit <code>None</code> value are allowed.</p>
+<pre><code class="language-python">class UserUpdate(TypedDict):
+    nickname: NotRequired[str]       # key may be omitted
+    display_name: str | None         # key required; None is a valid value
+    contact: NotRequired[str | None] # key may be omitted or set to None</code></pre>
 <p>Useful variations:</p>
 <ul>
 <li><code>total=False</code> makes all keys optional by default.</li>
