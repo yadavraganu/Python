@@ -286,9 +286,8 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <h2 class="section-anchor" id="5a-a-practical-order-record">A Practical Order Record</h2>
 <p>A dataclass works well when a domain object mainly holds structured state and a small amount of related behavior. Keep external I/O and workflow orchestration in separate services; use the dataclass to protect the object's own basic invariants.</p>
 <pre><code class="language-python">from dataclasses import dataclass, field
-from decimal import Decimal
 
-@dataclass(slots=True)
+@dataclass(frozen=True, slots=True)
 class OrderLine:
     sku: str
     quantity: int
@@ -329,7 +328,7 @@ print(order)
 <pre><code class="language-text">5
 Order(order_id='ORD-1001', lines=[OrderLine(sku='BOOK-01', quantity=2), OrderLine(sku='PEN-02', quantity=3)], status='new')
 </code></pre>
-<p>The <code>default_factory</code> gives each order its own list. Validation is local to the data object; loading files, writing to a database, retrying a request, and coordinating order state belong in application services. The code validates the values passed when constructing each object, but it does not prevent later mutation of the <code>lines</code> list.</p>
+<p>The <code>default_factory</code> gives each order its own list. <code>OrderLine</code> is frozen, so its validated SKU and quantity cannot be reassigned through normal attribute access after construction. The containing <code>Order</code> remains mutable, and its <code>lines</code> list can still be changed. Validation is local to the data object; loading files, writing to a database, retrying a request, and coordinating order state belong in application services.</p>
 <h2 class="section-anchor" id="6-initvar-for-initialization-only-values">6. <code>InitVar</code> for initialization-only values</h2>
 <p><code>InitVar[T]</code> makes a value an initializer parameter that is passed to <code>__post_init__</code> but is not stored as a normal dataclass field.</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitVar</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
