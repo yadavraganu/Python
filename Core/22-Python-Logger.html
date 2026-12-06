@@ -519,6 +519,7 @@ request_logger.info("Loaded customer %s", "C-104")
 <li><strong>Using f-strings in log calls.</strong> F-strings format immediately. Lazy <code>%</code>-style logging defers interpolation, but function arguments are still evaluated before the logger call.</li>
 <li><strong>Sharing one log file across processes.</strong> Standard file and rotating handlers do not coordinate multiple processes. Use a single listener to own the file.</li>
 <li><strong>Logging sensitive data.</strong> Passwords, access tokens, secrets, payment details, and personal data should not be written to logs. Mask or omit sensitive values.</li>
+<li><strong>Writing untrusted text directly into logs.</strong> Newline and control characters from external input can make a single event look like several log entries. For plain text messages, represent untrusted strings with <code>%r</code> or escape control characters; for structured logs, serialize fields safely. This is separate from redacting secrets and personal data.</li>
 <li><strong>Logging the same exception at every layer.</strong> Prefer one useful traceback at the boundary that handles the failure; re-raise lower down with context when needed.</li>
 </ul>
 <h2 class="section-anchor" id="15-minimal-reusable-setup-for-a-project">15. Minimal Reusable Setup for a Project</h2>
