@@ -196,6 +196,61 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
 <main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Collections, files, and standard library</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Collections, files, and standard library</div><h1>Python Standard-Library Toolkit</h1><div class="hero-meta"><span class="pill">CHAPTER 31</span><span class="pill">COLLECTIONS, FILES, AND STANDARD LIBRARY</span><span class="pill">CORE PRIORITY</span></div></section>
 <nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-collections-specialized-containers">1. `collections`: specialized containers</a><a href="#2-itertools-memory-efficient-iteration">2. `itertools`: memory-efficient iteration</a><a href="#3-functools-function-composition-and-caching">3. `functools`: function composition and caching</a><a href="#4-operator-avoid-unnecessary-lambdas">4. `operator`: avoid unnecessary lambdas</a><a href="#5-dates-and-times-datetime-zoneinfo-and-utc">5. Dates and times: `datetime`, `zoneinfo`, and UTC</a><a href="#6-exact-numeric-domains-decimal-and-fractions">6. Exact numeric domains: `decimal` and `fractions`</a><a href="#7-contextvars-context-local-state">7. `contextvars`: context-local state</a><a href="#8-other-high-value-modules">8. Other high-value modules</a><a href="#9-common-practical-questions">9. Common Practical Questions</a><a href="#10-practical-checklist">10. Practical checklist</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav><article class="markdown-body">
+<h2 class="section-anchor" id="1-collections-specialized-containers">1. <code>collections</code>: specialized containers</h2>
+<p>The <code>collections</code> module provides ready-made structures for common counting, grouping, queue, and layered-configuration tasks. Choose the type based on the operation you perform most often rather than building a custom container first.</p>
+<h3 class="section-anchor" id="counter-for-frequency-counts"><code>Counter</code> for frequency counts</h3>
+<pre><code class="language-python">from collections import Counter
+
+statuses = ["new", "paid", "new", "failed", "paid", "new"]
+counts = Counter(statuses)
+
+print(counts["new"])       # 3
+print(counts["missing"])   # 0
+print(counts.most_common(2))  # [('new', 3), ('paid', 2)]
+</code></pre>
+<p>Use <code>Counter</code> when the values represent frequencies. A missing key reads as zero, and <code>most_common()</code> is a convenient way to retrieve the most frequent values.</p>
+<h3 class="section-anchor" id="defaultdict-for-grouping"><code>defaultdict</code> for grouping</h3>
+<pre><code class="language-python">from collections import defaultdict
+
+orders = [
+    {"customer_id": "C1", "order_id": "O-10"},
+    {"customer_id": "C2", "order_id": "O-11"},
+    {"customer_id": "C1", "order_id": "O-12"},
+]
+
+orders_by_customer = defaultdict(list)
+for order in orders:
+    orders_by_customer[order["customer_id"]].append(order["order_id"])
+
+print(dict(orders_by_customer))
+# {'C1': ['O-10', 'O-12'], 'C2': ['O-11']}
+</code></pre>
+<p>Indexing a missing key creates and stores a value using the factory. Calling <code>get()</code> does not invoke the factory or insert a missing key.</p>
+<h3 class="section-anchor" id="deque-for-double-ended-queues"><code>deque</code> for both ends</h3>
+<pre><code class="language-python">from collections import deque
+
+recent_events = deque(maxlen=3)
+for event in ["created", "paid", "packed", "shipped"]:
+    recent_events.append(event)
+
+print(list(recent_events))  # ['paid', 'packed', 'shipped']
+</code></pre>
+<p>Appending and removing at either end is efficient. A bounded deque discards items from the opposite end when it is full, which makes it useful for recent-history windows. Do not use <code>maxlen</code> for a work queue when every item must be processed. For synchronized producer/consumer coordination between threads, use <code>queue.Queue</code>.</p>
+<h3 class="section-anchor" id="chainmap-for-layered-configuration"><code>ChainMap</code> for layered configuration</h3>
+<pre><code class="language-python">from collections import ChainMap
+
+defaults = {"timeout": 5, "region": "ap-south-1"}
+environment = {"timeout": 10}
+command_line = {"timeout": 2}
+
+settings = ChainMap(command_line, environment, defaults)
+print(settings["timeout"])  # 2: first mapping wins
+print(settings["region"])   # 'ap-south-1'
+
+settings["timeout"] = 1     # writes only to command_line
+</code></pre>
+<p>Lookup searches mappings from first to last, while writes affect only the first mapping. This is useful for command-line values overriding environment settings and application defaults. <code>ChainMap</code> references the original mappings rather than copying them.</p>
+<p><strong>Other useful details:</strong> a normal <code>dict</code> already preserves insertion order; reach for <code>OrderedDict</code> when you need its additional operations such as <code>move_to_end()</code> or <code>popitem(last=False)</code>.</p>
 <h2 class="section-anchor" id="2-itertools-memory-efficient-iteration">2. <code>itertools</code>: memory-efficient iteration</h2>
 <p><strong>Version note:</strong> <code>pairwise()</code> is available in Python 3.10; <code>batched()</code> was added in Python 3.12. The table includes both, but the compatibility helper below keeps batching available on Python 3.10 and 3.11.</p>
 <p><code>itertools</code> functions generally produce results lazily, which helps avoid intermediate result lists. Not every operation can accept an infinite source: for example, <code>product()</code> consumes its input iterables into finite pools before producing output. Read each function's consumption behavior before passing it an unbounded stream.</p>
@@ -240,7 +295,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <tr>
 <td><code>product(a, b)</code></td>
 <td>Cartesian product</td>
-<td>Generate combinations; input iterables are first consumed into finite pools
+<td>Generate combinations; input iterables are first consumed into finite pools</td>
 </tr>
 <tr>
 <td><code>combinations(items, r)</code></td>
