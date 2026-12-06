@@ -346,6 +346,26 @@ T = TypeVar("T")
 def first_or_none(values: list[T]) -&gt; T | None:
     return values[0] if values else None</code></pre>
 <p>Use aliases when they make a domain concept clearer, and use TypeVar when the return type depends on the input type. Avoid creating an alias for every built-in type.</p>
+<h3 class="section-anchor" id="pep-695-type-parameter-syntax">Python 3.12+: PEP 695 Type-Parameter Syntax</h3>
+<p>Python 3.12 introduced a shorter syntax for generic functions, generic classes, and type aliases. Keep it separate from the Python 3.10-compatible examples above: this is real Python syntax and cannot be backported with <code>typing_extensions</code>.</p>
+<pre><code class="language-python">from collections.abc import Sequence
+
+type UserId = int
+type Page[T] = list[T]
+
+def first_or_none[T](values: Sequence[T]) -> T | None:
+    return values[0] if values else None
+
+class Box[T]:
+    def __init__(self, value: T):
+        self.value = value
+
+    def get(self) -> T:
+        return self.value
+
+page: Page[str] = ["a", "b"]
+box = Box[UserId](42)</code></pre>
+<p>The <code>type</code> statement creates a runtime type-alias object (<code>TypeAliasType</code>) whose value is evaluated lazily. The generic parameter list declares type variables in the scope of that function, class, or alias; there is no separate module-level <code>TypeVar</code> to create. Static type checkers still need to support the syntax and target the intended Python version.</p>
 <h2 class="section-anchor" id="6-typeddict-for-dictionary-shaped-records">6. <code>TypedDict</code> for dictionary-shaped records</h2>
 <p>A <code>TypedDict</code> describes the expected keys and value types of a dictionary. It is useful when a JSON/API payload remains a dictionary rather than becoming a class instance.</p>
 <pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">TypedDict</span>
