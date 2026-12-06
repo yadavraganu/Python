@@ -620,8 +620,12 @@ owner.close()  # Prefer an explicit close or context manager in normal code.</co
 <td>Returns per-generation collection statistics. In Python 3.15+, each statistics dictionary also includes <code>candidates</code> (objects considered and traversed) and <code>duration</code> (collection time in seconds).</td>
 </tr>
 <tr>
-<td><code>gc.isenabled()</code> / <code>gc.get_count()</code></td>
-<td>Whether automatic collection is enabled; current collector counters. Their meaning is version-specific, especially for Python 3.14.0–3.14.4.</td>
+<td><code>gc.isenabled()</code></td>
+<td>Whether automatic cyclic collection is currently enabled.</td>
+</tr>
+<tr>
+<td><code>gc.get_count()</code></td>
+<td>Returns the current collector counters. Their meaning is version-specific, especially for Python 3.14.0–3.14.4.</td>
 </tr>
 <tr>
 <td><code>gc.get_threshold()</code> / <code>gc.set_threshold(...)</code></td>
@@ -668,7 +672,7 @@ owner.close()  # Prefer an explicit close or context manager in normal code.</co
 <h2 class="section-anchor" id="notes--gotchas">Notes &amp; Gotchas</h2>
 <ul>
 <li><strong>Reference counting is immediate; the generational collector is a periodic backstop specifically for cycles</strong> — a strong answer distinguishes these two mechanisms rather than treating "Python's GC" as one monolithic thing.</li>
-<li><strong>In a simple CPython example, <code>sys.getrefcount(x)</code> is usually one higher than the surrounding references suggest</strong>, because the call itself temporarily holds a reference. Other temporary references and implementation optimizations can change the result, so it is a debugging clue, not a reliable object-lifetime measurement.</li>
+<li><strong>In a simple CPython example, <code>sys.getrefcount(x)</code> is usually one higher than the surrounding references suggest</strong>, because the call itself temporarily holds a reference. Other temporary references, immortal objects, and free-threaded implementation details can make the result differ; use it only as a debugging clue, not as a reliable object-lifetime measurement.</li>
 <li>Avoid the oversimplified claim that every finalizer in a cycle makes the objects uncollectable. The important engineering rule is that finalizer order and timing are not a dependable cleanup contract.</li>
 <li><strong><code>gc.collect()</code> returns the sum of collected and uncollectable objects.</strong> It is not a direct count of bytes freed or necessarily the number of objects successfully deallocated.</li>
 <li><strong>Not everything is GC-tracked</strong> — scalar types that can't reference other objects (<code>int</code>, <code>str</code>, ...) are skipped by <code>gc.is_tracked()</code>, so the collector's real workload is smaller than "every live object."</li>
