@@ -196,8 +196,8 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
 <main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Object model and design</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Object model and design</div><h1>Python Design Patterns</h1><div class="hero-meta"><span class="pill">CHAPTER 25</span><span class="pill">OBJECT MODEL AND DESIGN</span><span class="pill">ADVANCED REFERENCE</span></div></section>
 <nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#high-value-patterns">Patterns Worth Recognizing First</a><a href="#part-i-creational-patterns">Part I: Creational Patterns</a><a href="#part-ii-structural-patterns">Part II: Structural Patterns</a><a href="#part-iii-behavioral-patterns">Part III: Behavioral Patterns</a><a href="#part-iv-patterns-python-and-modern-back-end-code-lean-on">Part IV: Patterns Python and Modern Back-End Code Lean On</a><a href="#part-v-putting-it-all-together">Part V: Putting It All Together</a><a href="#1-patterns-in-python-are-different">1. Patterns in Python Are Different</a><a href="#2-the-principles-behind-the-patterns-solid">2. The Principles Behind the Patterns (SOLID)</a><a href="#3-choosing-a-pattern-start-from-the-problem">3. Choosing a Pattern: Start From the Problem</a><a href="#4-singleton">4. Singleton</a><a href="#5-factory-method">5. Factory Method</a><a href="#6-abstract-factory">6. Abstract Factory</a><a href="#7-builder">7. Builder</a><a href="#8-prototype">8. Prototype</a><a href="#9-object-pool">9. Object Pool</a><a href="#10-adapter">10. Adapter</a><a href="#11-bridge">11. Bridge</a><a href="#12-composite">12. Composite</a><a href="#13-decorator-the-structural-pattern">13. Decorator (the Structural Pattern)</a><a href="#14-facade">14. Facade</a><a href="#15-flyweight">15. Flyweight</a><a href="#16-proxy">16. Proxy</a><a href="#17-chain-of-responsibility">17. Chain of Responsibility</a><a href="#18-command">18. Command</a><a href="#19-iterator">19. Iterator</a><a href="#20-mediator">20. Mediator</a><a href="#21-memento">21. Memento</a><a href="#22-observer">22. Observer</a><a href="#23-state">23. State</a><a href="#24-strategy">24. Strategy</a><a href="#25-template-method">25. Template Method</a><a href="#26-visitor">26. Visitor</a><a href="#27-interpreter">27. Interpreter</a><a href="#28-dependency-injection">28. Dependency Injection</a><a href="#29-registry--plugin">29. Registry / Plugin</a><a href="#30-null-object">30. Null Object</a><a href="#31-repository-and-unit-of-work">31. Repository and Unit of Work</a><a href="#32-specification">32. Specification</a><a href="#33-pipeline-pipes-and-filters">33. Pipeline (Pipes and Filters)</a><a href="#34-retry">34. Retry</a><a href="#35-circuit-breaker">35. Circuit Breaker</a><a href="#36-event-bus-publishsubscribe">36. Event Bus (Publish/Subscribe)</a><a href="#37-telling-similar-patterns-apart">37. Telling Similar Patterns Apart</a><a href="#38-combining-patterns">38. Combining Patterns</a><a href="#39-anti-patterns-and-when-not-to-use-a-pattern">39. Anti-Patterns and When *Not* to Use a Pattern</a><a href="#40-patterns-you-already-use-from-the-standard-library">40. Patterns You Already Use From the Standard Library</a><a href="#41-review-questions-and-answers">41. Review Questions and Answers</a><a href="#42-quick-reference">42. Quick Reference</a><a href="#43-practice-exercises">43. Practice Exercises</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav><article class="markdown-body">
-<p><strong>Suggested learning path:</strong> start with sections 1–3 to understand when a pattern is useful. For practical application design, focus next on <a href="#high-value-patterns">Patterns Worth Recognizing First</a> and Part IV (Dependency Injection, Repository, Pipeline, Retry, and Circuit Breaker). Parts I–III are a catalogue of classic patterns; treat them as optional lookups, not a checklist to implement. In Python, a function, module, dictionary, or small object is often the better design.</p><h2 class="section-anchor" id="1-patterns-in-python-are-different">1. Patterns in Python Are Different</h2>
-<p>The classic patterns were described for languages like C++ and Java, where everything must be a class and functions can't be passed around. Python has first-class functions, duck typing, modules, generators, decorators and context managers, and those language features make many patterns shrink to a few lines or disappear.</p>
+<h2 class="section-anchor" id="1-patterns-in-python-are-different">1. Patterns in Python Are Different</h2>
+<p>Many classic pattern examples use classes and interfaces to organize object collaboration. Python has first-class functions, duck typing, modules, generators, decorators and context managers, so a pattern often becomes a function, a small object, or disappears into a language feature. Start with the simplest form that solves the problem; use a class-based pattern when it adds a meaningful boundary, state, or extension point.</p>
 <table>
 <thead>
 <tr>
@@ -2673,11 +2673,12 @@ def retry(
         raise ValueError("delay/max_delay must be non-negative and backoff >= 1")
 
     sleep = time.sleep if sleep is None else sleep
+    random_fn = random.uniform if random_fn is None else random_fn
 
     def decorator(func):
         @functools.wraps(func)
         def wrapper(*args, **kwargs):
-            wait = delay
+            wait = min(delay, max_delay)
             for attempt in range(1, times + 1):
                 try:
                     return func(*args, **kwargs)
@@ -2686,7 +2687,7 @@ def retry(
                         raise
 
                     # Full jitter spreads concurrent clients over [0, wait].
-                    actual_wait = random.uniform(0, wait)
+                    actual_wait = random_fn(0, wait)
                     print(
                         f"attempt {attempt} failed ({exc}); "
                         f"retrying in {actual_wait:.2f}s"
@@ -2704,6 +2705,7 @@ calls = {"n": 0}
     times=4,
     delay=1.0,
     sleep=lambda seconds: None,
+    random_fn=lambda low, high: 0.0,
 )
 def flaky():
     calls["n"] += 1
@@ -2713,7 +2715,12 @@ def flaky():
 
 print(flaky())
 
-@retry(times=2, delay=1.0, sleep=lambda seconds: None)
+@retry(
+    times=2,
+    delay=1.0,
+    sleep=lambda seconds: None,
+    random_fn=lambda low, high: 0.0,
+)
 def always_fails():
     raise TimeoutError("service timed out")
 
@@ -2729,10 +2736,11 @@ ok after 3 calls
 attempt 1 failed (service timed out); retrying in ...
 gave up: service timed out
 </code></pre>
-<p><strong>Production rules:</strong> configure the exception types for the client or database driver you actually use; do not retry validation errors or programming bugs. Give each network attempt its own timeout, cap the retry count and delay, add jitter to avoid synchronized retries, and enforce an overall deadline. The <code>times</code> parameter counts total attempts, including the first call. The injected <code>sleep</code> keeps tests fast and deterministic.</p>
+<p><strong>Production rules:</strong> configure the exception types for the client or database driver you actually use; do not retry validation errors or programming bugs. Give each network attempt its own timeout, cap the retry count and delay, add jitter to avoid synchronized retries, and enforce an overall deadline. The <code>times</code> parameter counts total attempts, including the first call. Inject both <code>sleep</code> and the random-number function in tests so they run quickly and produce deterministic backoff values. Use structured logging rather than <code>print()</code> in application code.</p>
 <h2 class="section-anchor" id="35-circuit-breaker">35. Circuit Breaker</h2>
 <p><strong>Intent:</strong> stop calling a failing dependency for a while, failing fast instead, so a struggling service isn't hammered and callers don't pile up waiting on timeouts.</p>
 <p><strong>States:</strong> <strong>closed</strong> (normal), <strong>open</strong> (failing fast), <strong>half-open</strong> (after a cool-down, let one trial call through: success closes it, failure re-opens it).</p>
+<p><strong>Concurrency boundary:</strong> the implementation below is a single-threaded teaching example. Without synchronization, two callers can both observe the half-open state and send trial requests at the same time. A production breaker shared by threads needs a lock around state transitions and a reservation for exactly one half-open probe. An async application needs an async-compatible synchronization strategy rather than blocking the event loop.</p>
 <pre><code class="language-python"><span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
 
 <span class="k">class</span><span class="w"> </span><span class="nc">CircuitOpen</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
