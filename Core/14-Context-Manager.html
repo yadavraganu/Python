@@ -225,11 +225,15 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <li><strong><code>__exit__(self, exc_type, exc_value, traceback)</code></strong> — runs when the <code>with</code> block ends, provided <code>__enter__</code> completed successfully. If the block ended normally, all three arguments are <code>None</code>. If the block raised an exception, they contain its type, value, and traceback.</li>
 </ul>
 <p><strong>Important:</strong> if <code>__enter__</code> raises before the block is entered, <code>__exit__</code> is not called. Also, the value returned by <code>__enter__</code> (not necessarily the manager object itself) is what the optional <code>as</code> target receives.</p>
-<p>The return value of <code>__exit__</code> decides what happens to an exception. When no exception occurred, its return value is ignored:</p>
-<ul>
-<li><strong>Truthy</strong> → the exception is <strong>suppressed</strong>; execution continues after the <code>with</code> block as if nothing happened.</li>
-<li><strong>Falsy (including no explicit <code>return</code>, i.e. <code>None</code>)</strong> → the exception <strong>propagates</strong> normally.</li>
-</ul>
+<p>The return value of <code>__exit__</code> matters only when an exception is raised inside the <code>with</code> block:</p>
+<table>
+<thead><tr><th>What happened in the block</th><th>Return from <code>__exit__</code></th><th>Result</th></tr></thead>
+<tbody>
+<tr><td>No exception</td><td>Any value</td><td>Ignored; execution continues</td></tr>
+<tr><td>Exception raised</td><td>Truthy</td><td>Exception is suppressed; execution continues after the block</td></tr>
+<tr><td>Exception raised</td><td>Falsy, including <code>None</code></td><td>Exception propagates normally</td></tr>
+</tbody>
+</table>
 <h3 class="section-anchor" id="custom-context-manager-with-exception-handling">Custom Context Manager with Exception Handling</h3>
 <pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">SafeDivision</span><span class="p">:</span>
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">):</span>
@@ -280,11 +284,14 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <h3 class="section-anchor" id="the-danger-of-unconditionally-returning-true">The Danger of Unconditionally Returning <code>True</code></h3>
 <p><code>SafeDivision.__exit__</code> returns <code>True</code> <strong>no matter what exception occurred</strong> — not just a <code>ZeroDivisionError</code>. That means it silently swallows <em>any</em> bug raised inside the block:</p>
 <pre><code class="language-python"><span class="k">with</span> <span class="n">SafeDivision</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">as</span> <span class="n">sd</span><span class="p">:</span>
-    <span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span>            <span class="c1"># a real bug, unrelated to "safe division"</span>
-    <span class="nb">print</span><span class="p">(</span><span class="n">undefined_name</span><span class="p">)</span>       <span class="c1"># NameError — also silently swallowed!</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Program continues as if nothing happened"</span><span class="p">)</span>   <span class="c1"># this really does print</span>
+    <span class="n">result</span> <span class="o">=</span> <span class="mi">10</span> <span class="o">/</span> <span class="mi">0</span>            <span class="c1"># ZeroDivisionError is swallowed by this unsafe manager</span>
+
+<span class="k">with</span> <span class="n">SafeDivision</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">2</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">undefined_name</span><span class="p">)</span>       <span class="c1"># NameError is swallowed in this separate block too</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Program continues as if nothing happened"</span><span class="p">)</span>
 </code></pre>
-<p>Both errors vanish without a trace. This is a genuine footgun, not just a style nitpick — a context manager that suppresses exceptions should <strong>check <code>exc_type</code></strong> and only suppress the specific error(s) it knows how to handle, re-raising (or returning falsy for) everything else:</p>
+<p>Each block raises one exception, and the unsafe manager suppresses both. This is a genuine footgun, not just a style nitpick. This is a genuine footgun, not just a style nitpick — a context manager that suppresses exceptions should <strong>check <code>exc_type</code></strong> and only suppress the specific error(s) it knows how to handle, re-raising (or returning falsy for) everything else:</p>
 <pre><code class="language-python"><span class="k">def</span><span class="w"> </span><span class="fm">__exit__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">exc_type</span><span class="p">,</span> <span class="n">exc_value</span><span class="p">,</span> <span class="n">traceback</span><span class="p">):</span>
     <span class="k">if</span> <span class="n">exc_type</span> <span class="ow">is</span> <span class="ne">ZeroDivisionError</span><span class="p">:</span>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Handled: </span><span class="si">{</span><span class="n">exc_value</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -492,6 +499,14 @@ print("continues cleanly")
 </code></pre>
 </li>
 </ul>
+<p><code>contextlib.aclosing(obj)</code> — the asynchronous counterpart for objects with an <code>aclose()</code> method, especially async generators. It guarantees asynchronous cleanup when iteration stops early:</p>
+<pre><code class="language-python">from contextlib import aclosing
+
+async with aclosing(stream_rows()) as rows:
+    async for row in rows:
+        if should_stop(row):
+            break  # aclose() still runs when the block exits
+</code></pre>
 <h2 class="section-anchor" id="async-context-managers">Async Context Managers</h2>
 <p>For resources that need <code>await</code> during setup/teardown (a network connection, an async DB session), the protocol has async counterparts: <code>__aenter__</code>/<code>__aexit__</code>, used with <code>async with</code>.</p>
 <pre><code class="language-python"><span class="k">class</span><span class="w"> </span><span class="nc">AsyncConnection</span><span class="p">:</span>
