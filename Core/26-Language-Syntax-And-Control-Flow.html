@@ -196,7 +196,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
 <main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Foundations and language</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Foundations and language</div><h1>Python Language Syntax and Control Flow</h1><div class="hero-meta"><span class="pill">CHAPTER 26</span><span class="pill">FOUNDATIONS AND LANGUAGE</span><span class="pill">CORE PRIORITY</span></div></section>
 <nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-statements-expressions-names-and-assignment">1. Statements, expressions, names, and assignment</a><a href="#2-truthiness-and-boolean-operators">2. Truthiness and boolean operators</a><a href="#3-equality-identity-and-membership">3. Equality, identity, and membership</a><a href="#4-conditional-expressions">4. Conditional expressions</a><a href="#5-loops-and-their-else-clauses">5. Loops and their `else` clauses</a><a href="#6-unpacking-and-the----operators">6. Unpacking and the `*` / `**` operators</a><a href="#7-comprehensions-and-generator-expressions">7. Comprehensions and generator expressions</a><a href="#8-assignment-expressions">8. Assignment expressions (`:=`)</a><a href="#9-structural-pattern-matching-match--case">9. Structural pattern matching (`match` / `case`)</a><a href="#10-enumerate-zip-any-all-and-sorted">10. `enumerate`, `zip`, `any`, `all`, and `sorted`</a><a href="#11-common-operator-and-syntax-traps">11. Common operator and syntax traps</a><a href="#12-review-questions">12. Review Questions</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav><article class="markdown-body">
-<p><strong>Choose for clarity:</strong> use <code>if</code>/<code>elif</code> for ordinary conditions, <code>match</code> when the shape of a value matters, comprehensions for direct transformations, and normal loops for multi-step work. Use <code>zip(strict=True)</code> when parallel inputs must stay aligned. The <code>match</code> statement and strict zip mode both require Python 3.10 or later.</p>
+
 <h2 class="section-anchor" id="1-statements-expressions-names-and-assignment">1. Statements, expressions, names, and assignment</h2>
 <p>An <strong>expression</strong> produces a value; a <strong>statement</strong> performs an action. A function call can be part of an expression, while <code>if</code>, <code>for</code>, <code>class</code>, and <code>def</code> are statements.</p>
 <p>Python variables are <strong>names bound to objects</strong>, not boxes that contain values. Assignment binds or rebinds a name; it does not copy an object.</p>
@@ -392,6 +392,43 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <span class="nb">print</span><span class="p">(</span><span class="n">describe</span><span class="p">([</span><span class="mi">10</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">30</span><span class="p">]))</span>              <span class="c1"># sequence starts with 10; 2 more</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">describe</span><span class="p">({</span><span class="s2">"kind"</span><span class="p">:</span> <span class="s2">"event"</span><span class="p">,</span> <span class="s2">"id"</span><span class="p">:</span> <span class="mi">7</span><span class="p">}))</span> <span class="c1"># event 7</span>
 </code></pre>
+<p><strong>Practical mapping example — routing an order event:</strong> mapping patterns require the keys you name but allow additional keys. Use <code>**extra</code> when you also need to capture the remaining entries.</p>
+<pre><code class="language-json">{
+  "type": "order.created",
+  "data": {
+    "order_id": "ORD-100",
+    "total": 125.0
+  },
+  "source": "checkout"
+}</code></pre>
+<pre><code class="language-python">import json
+
+def describe_order_event(payload):
+    match payload:
+        case {
+            "type": "order.created",
+            "data": {"order_id": order_id, "total": total},
+            **extra,
+        }:
+            source = extra.get("source", "unknown")
+            return f"Created {order_id} for {total:.2f} from {source}"
+
+        case {"type": event_type, "data": _}:
+            return f"Unhandled event: {event_type}"
+
+        case _:
+            return "Invalid event"
+
+payload = json.loads("""
+{
+  "type": "order.created",
+  "data": {"order_id": "ORD-100", "total": 125.0},
+  "source": "checkout"
+}
+""")
+
+print(describe_order_event(payload))</code></pre>
+<pre><code class="language-text">Created ORD-100 for 125.00 from checkout</code></pre>
 <p>Important rules:</p>
 <ul>
 <li>A bare name such as <code>case status:</code> is a <strong>capture pattern</strong>; it binds the value and normally matches anything. Use <code>case Status.READY:</code> or a qualified constant to compare against a constant.</li>
