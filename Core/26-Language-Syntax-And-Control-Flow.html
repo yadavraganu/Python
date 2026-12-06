@@ -370,7 +370,7 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <span class="k">if</span> <span class="p">(</span><span class="n">length</span> <span class="o">:=</span> <span class="nb">len</span><span class="p">(</span><span class="s2">"python"</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">5</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Long word: </span><span class="si">{</span><span class="n">length</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </code></pre>
-<p>Use it sparingly. A regular assignment on its own line is often easier to understand. The operator has restrictions in comprehensions and cannot be used in every expression position.</p>
+<p>Use it sparingly. A regular assignment on its own line is often easier to understand. The operator has restrictions in comprehensions and cannot be used in every expression position. Unlike comprehension loop targets, an assignment-expression target inside a comprehension is bound in the containing scope. In the example above, <code>value</code> remains available after the comprehension if the loop ran; if the iterable was empty, it would never be assigned. Avoid relying on this side effect unless it is genuinely useful.</p>
 <h2 class="section-anchor" id="9-structural-pattern-matching-match--case">9. Structural pattern matching (<code>match</code> / <code>case</code>)</h2>
 <p><strong>Version note:</strong> <code>match</code>/<code>case</code> was added in Python 3.10.</p>
 <p>Structural pattern matching is more expressive than a C-style switch: patterns can match literals, sequences, mappings, classes, and capture names.</p>
