@@ -1166,6 +1166,25 @@ with open("users.csv", encoding="utf-8", newline="") as file:
     <span class="nb">print</span><span class="p">(</span><span class="n">file</span><span class="o">.</span><span class="n">read</span><span class="p">())</span>
 </code></pre>
 <p>When extracting archives from untrusted sources, never assume member names are safe. Validate that every resolved target remains inside the intended extraction directory, reject absolute paths and traversal components, and account for symlink entries. Also limit total extracted size, per-file size, compression ratio, and file count to reduce archive traversal and decompression-bomb risks. Use a maintained extraction API with documented safety behavior for the Python version you deploy.</p>
+<p><strong>Tar extraction filters (Python 3.12+):</strong> pass <code>filter="data"</code> explicitly when extracting archives intended to contain ordinary files and directories. Python 3.14 made this the default, but explicit use documents the intended policy. The filter rejects many dangerous paths, links outside the destination, and special files; it does not prevent every denial-of-service or filesystem race. Extraction filters may be backported, so checking <code>hasattr(tarfile, "data_filter")</code> is more reliable than checking only the Python version.</p>
+<pre><code class="language-python">import tarfile
+from pathlib import Path
+
+archive_path = Path("upload.tar")
+destination = Path("extracted")
+
+if not hasattr(tarfile, "data_filter"):
+    raise RuntimeError(
+        "This Python build lacks tar extraction filters; "
+        "upgrade Python or use a separately reviewed safe extractor."
+    )
+
+destination.mkdir(parents=True, exist_ok=True)
+
+with tarfile.open(archive_path, "r:*") as archive:
+    archive.extractall(destination, filter="data")
+</code></pre>
+<p>For untrusted archives, extract into a new temporary directory, inspect the members before extraction, and enforce file-count and expanded-size limits. Do not treat <code>filter="data"</code> as a complete sandbox.</p>
 <h2 class="section-anchor" id="12-serialization-format-selection">12. Serialization Format Selection</h2>
 <p>Serialization converts in-memory data into a representation that can be stored or transmitted. Deserialization reconstructs data from that representation.</p>
 <p>Before choosing a format, evaluate:</p>
