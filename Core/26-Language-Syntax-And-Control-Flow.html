@@ -599,9 +599,9 @@ print(describe({"kind": "event", "id": 7}))  # event 7</code></pre>
 <h3>Step 3 — Use a guard for an extra condition</h3>
 <pre><code class="language-python">def classify_score(value):
     match value:
-        case int() as score if score &gt;= 80:
+        case int() as score if not isinstance(score, bool) and score &gt;= 80:
             return "pass"
-        case int():
+        case int() as score if not isinstance(score, bool):
             return "needs improvement"
         case _:
             return "not a number"
