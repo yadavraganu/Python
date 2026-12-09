@@ -608,7 +608,7 @@ print(describe({"kind": "event", "id": 7}))  # event 7</code></pre>
 
 print(classify_score(85))  # pass
 print(classify_score(60))  # needs improvement</code></pre>
-<p>A guard is the <code>if condition</code> after a pattern. The pattern must match first; then Python checks the guard. Here, the first case captures an integer as <code>score</code> and accepts it only when it is at least <code>80</code>.</p>
+<p>A guard is the <code>if condition</code> after a pattern. The pattern must match first; then Python checks the guard. Here, the cases capture an integer as <code>score</code> and check its value. The explicit Boolean check matters because <code>bool</code> is a subclass of <code>int</code>; this example treats <code>True</code> and <code>False</code> as Boolean values, not scores.</p>
 
 <h3>Step 4 — Apply pattern matching to structured data</h3>
 <p>Suppose an application receives this order event. The <code>type</code> tells us what happened, and the <code>data</code> dictionary contains the order details.</p>
@@ -655,7 +655,7 @@ print(describe_order_event(payload))
 <li>Use <code>match</code> when the shape of the data is central to the decision. For a small number of simple value comparisons, <code>if</code> / <code>elif</code> may be easier to read.</li>
 </ul>
 
-<h2 class="section-anchor" id="10-enumerate-zip-any-all-and-sorted"><code>enumerate</code>, <code>zip</code>, <code>any</code>, <code>all</code>, and <code>sorted</code></h2>
+<h2 class="section-anchor" id="10-enumerate-zip-any-all-and-sorted">10. <code>enumerate</code>, <code>zip</code>, <code>any</code>, <code>all</code>, and <code>sorted</code></h2>
 <p>These built-in functions make everyday loops shorter and clearer. They also help avoid manual indexing and unnecessary temporary lists.</p>
 
 <h3>Step 1 — Add an index with <code>enumerate()</code></h3>
