@@ -190,9 +190,12 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 @media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
 </style><style>
-.markdown-body pre.mermaid{background:#fff;color:#172A30;border:1px solid #E3E8EA;text-align:center;padding:18px;overflow-x:auto}
-.markdown-body pre.mermaid svg{max-width:100%;height:auto}
-@media print{.markdown-body pre.mermaid{break-inside:avoid;box-shadow:none}}
+/* Keep lesson code blocks readable across all themes. */
+.markdown-body pre{display:block;max-width:100%;overflow-x:auto;background:#0B2026!important;color:#E6F0F1!important;border:1px solid #18343C;border-radius:12px;padding:18px 20px;line-height:1.68;white-space:pre}
+.markdown-body pre code,.markdown-body pre code.language-python{display:block;background:transparent!important;color:#E6F0F1!important;border:0!important;padding:0!important;font-family:var(--mono);font-size:inherit;line-height:inherit;white-space:pre}
+.markdown-body pre code *{color:inherit}
+@media(max-width:420px){.markdown-body pre{padding:14px;font-size:11.5px}}
+@media print{.markdown-body pre{background:#f4f4f4!important;color:#111!important;white-space:pre-wrap;break-inside:avoid}.markdown-body pre code{color:#111!important}}
 </style>
 </head><body>
 <div class="overlay" id="overlay"></div>
@@ -200,7 +203,8 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 <a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Learning Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Practical Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Advanced Engineering</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
 <main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Object model and design</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Object model and design</div><h1>Dataclasses: Deep Dive and Practical Guide</h1><div class="hero-meta"><span class="pill">CHAPTER 30</span><span class="pill">OBJECT MODEL AND DESIGN</span><span class="pill">CORE PRIORITY</span></div></section>
-<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-basic-dataclass">1. Basic dataclass</a><a href="#2-field-ordering-and-defaults">2. Field ordering and defaults</a><a href="#3-mutable-defaults-use-default_factory">3. Mutable defaults: use `default_factory`</a><a href="#4-field-options">4. `field()` options</a><a href="#5-derived-fields-and-validation-with-__post_init__">5. Derived fields and validation with `__post_init__`</a><a href="#5a-a-practical-order-record">A Practical Order Record</a><a href="#6-initvar-for-initialization-only-values">6. `InitVar` for initialization-only values</a><a href="#7-classvar-is-not-an-instance-field">7. `ClassVar` is not an instance field</a><a href="#8-frozen-ordered-and-keyword-only-dataclasses">8. Frozen, ordered, and keyword-only dataclasses</a><a href="#9-equality-and-hashing">9. Equality and hashing</a><a href="#10-inheritance-and-field-ordering">10. Inheritance and field ordering</a><a href="#11-slots-and-memory">11. Slots and memory</a><a href="#12-useful-dataclasses-apis">12. Useful dataclasses APIs</a><a href="#13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</a><a href="#14-common-mistakes">14. Common mistakes</a><a href="#15-review-questions">15. Review Questions</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav>
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-basic-dataclass">1. Basic dataclass</a><a href="#2-field-ordering-and-defaults">2. Field ordering and defaults</a><a href="#3-mutable-defaults-use-default_factory">3. Mutable defaults: use `default_factory`</a><a href="#4-field-options">4. `field()` options</a><a href="#5-derived-fields-and-validation-with-__post_init__">5. Derived fields and validation with `__post_init__`</a><a href="#5a-a-practical-order-record">A Practical Order Record</a><a href="#6-initvar-for-initialization-only-values">6. `InitVar` for initialization-only values</a><a href="#7-classvar-is-not-an-instance-field">7. `ClassVar` is not an instance field</a><a href="#8-frozen-ordered-and-keyword-only-dataclasses">8. Frozen, ordered, and keyword-only dataclasses</a><a href="#9-equality-and-hashing">9. Equality and hashing</a><a href="#10-inheritance-and-field-ordering">10. Inheritance and field ordering</a><a href="#11-slots-and-memory">11. Slots and memory</a><a href="#12-useful-dataclasses-apis">12. Useful dataclasses APIs</a><a href="#13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</a><a href="#14-common-mistakes">14. Common mistakes</a></div></nav>
+<article class="markdown-body">
 <h2 class="section-anchor" id="1-basic-dataclass">1. Basic dataclass</h2>
 <p>Imagine that your program needs to store information about a user: an ID, a name, and whether the account is active. A class is a good way to group that information into one object. The problem is that a simple class often needs repetitive code just to store and display its data.</p>
 
@@ -280,13 +284,7 @@ print(user.user_id)             # seven
 </code></pre>
 <p>Python does not reject this value just because the annotation says <code>int</code>. Use explicit checks, a parsing layer, or a validation library when data comes from an untrusted source such as a form, file, or API.</p>
 
-<h3>How a dataclass is prepared</h3>
-<pre class="mermaid">flowchart TD
-    A["Write a class with annotated fields"] --> B["Apply the @dataclass decorator"]
-    B --> C["Dataclasses inspect the field declarations"]
-    C --> D["Python generates selected methods"]
-    D --> E["Call the class to create an instance"]
-    E --> F["Use the fields and generated behavior"]</pre>
+
 <p><strong>Remember:</strong> a dataclass is still a normal Python class. It is not a dictionary, and it does not automatically validate, serialize, or save its data.</p>
 
 <h2 class="section-anchor" id="2-field-ordering-and-defaults">2. Field ordering and defaults</h2>
@@ -460,13 +458,7 @@ print(rectangle.area)
 <li>It calculates <code>area</code> and stores the result on the object.</li>
 <li>If validation fails, it raises <code>ValueError</code> and object creation does not complete normally.</li>
 </ol>
-<pre class="mermaid">flowchart TD
-    A["Call Rectangle(4, 5)"] --> B["Generated __init__ assigns width and height"]
-    B --> C["__post_init__ runs"]
-    C --> D{"Are both dimensions positive?"}
-    D -- "No" --> E["Raise ValueError"]
-    D -- "Yes" --> F["Calculate and store area"]
-    F --> G["The initialized object is ready"]</pre>
+
 <h3>When should you use <code>__post_init__()</code>?</h3>
 <p>Good uses include checking that a quantity is positive, ensuring that a date range is valid, normalizing a simple value, or calculating a field from other fields. Keep it focused on the object's own data. Database calls, network requests, file access, and multi-step business workflows usually belong in a separate service.</p>
 <p><strong>Important:</strong> <code>__post_init__()</code> is automatically called by the initializer generated by <code>@dataclass</code>. If you write your own <code>__init__()</code>, dataclasses do not generate one and do not automatically call <code>__post_init__()</code> for you.</p>
@@ -848,81 +840,6 @@ User(user_id=7, name='Ana')</code></pre>
 <li><strong>Assuming <code>replace()</code> copies every field exactly.</strong> It reconstructs the instance through initialization; derived <code>init=False</code> fields may be recalculated.</li>
 </ul>
 
-<h2 class="section-anchor" id="15-review-questions">15. Review Questions</h2>
-<p>Try to answer these without looking back at the examples. The goal is to explain the idea in your own words, not merely remember an option name.</p>
-<ol>
-<li>What problem does <code>@dataclass</code> solve, and which methods does it generate by default?</li>
-<li>Do type annotations on dataclass fields validate values at runtime?</li>
-<li>Why must a required positional field normally appear before a field with a default?</li>
-<li>Why is <code>field(default_factory=list)</code> safer than a shared mutable default?</li>
-<li>What is the difference between <code>init=False</code> and <code>InitVar</code>?</li>
-<li>When is <code>__post_init__()</code> called, and what happens if you write your own initializer?</li>
-<li>What does <code>ClassVar</code> tell the dataclass decorator?</li>
-<li>What does <code>frozen=True</code> prevent, and what does it not prevent?</li>
-<li>Why are mutable dataclasses normally unhashable?</li>
-<li>How can a keyword-only field help with dataclass inheritance?</li>
-<li>What trade-offs should you consider before using <code>slots=True</code>?</li>
-<li>What is the difference between <code>asdict()</code> and <code>replace()</code>?</li>
-</ol>
-<details>
-<summary>Suggested answers — open after you try</summary>
-<ol>
-<li>It reduces repetitive code for data-holding classes. By default, it generates an initializer, a useful representation, and field-based equality when those methods are not already defined.</li>
-<li>No. Annotations document expected types and support tools such as type checkers, but runtime validation must be added separately.</li>
-<li>The generated positional initializer cannot place a required argument after an optional argument with a default.</li>
-<li>The factory is called to create a new mutable value for each instance that needs a default.</li>
-<li><code>init=False</code> is a stored dataclass field omitted from the generated initializer. <code>InitVar</code> is an initialization-only parameter passed to <code>__post_init__()</code> and not stored as a normal field.</li>
-<li>It is called after the generated initializer assigns the fields. If you define your own initializer, dataclasses do not automatically call it.</li>
-<li>It marks a class-level attribute that should not be treated as a normal dataclass field.</li>
-<li>It prevents normal reassignment or deletion of fields. It does not recursively freeze mutable objects stored inside those fields.</li>
-<li>Because equality may depend on values that can change, which could make an object's hash unstable while it is in a dictionary or set.</li>
-<li>A keyword-only child field can be supplied by name without breaking the positional/default ordering of inherited fields.</li>
-<li>Consider memory measurements, inheritance, weak references, arbitrary attributes, and compatibility with class-creation behavior.</li>
-<li><code>asdict()</code> converts a dataclass to dictionary data. <code>replace()</code> creates a new dataclass instance with selected initialization values changed.</li>
-</ol>
-</details>
-
-<section class="practice-check section-anchor" id="knowledge-practical-check">
-<h2>Knowledge &amp; Practical Check</h2>
-<div class="practice-check-grid">
-<div class="practice-check-block">
-<h3>Explain</h3>
-<p>Explain dataclass defaults, <code>default_factory</code>, <code>frozen</code> instances, and when a regular class is more suitable. Try to explain each concept using a small example of your own.</p>
-</div>
-<div class="practice-check-block">
-<h3>Apply</h3>
-<p>Create a <code>Student</code> dataclass with a name, a list of marks, and a calculated average. Give every student a separate marks list, validate the marks in <code>__post_init__()</code>, and make the average a derived field or property.</p>
-</div>
-</div>
-<h3>A small starter exercise</h3>
-<p>Before writing the solution, think through these questions: Which fields are supplied by the caller? Which field should be calculated? Which value needs a fresh list for every student?</p>
-<pre><code class="language-python">from dataclasses import dataclass, field
-
-@dataclass
-class Student:
-    name: str
-    marks: list[float] = field(default_factory=list)
-
-    def __post_init__(self) -&gt; None:
-        if not self.name.strip():
-            raise ValueError("name cannot be empty")
-        if any(mark &lt; 0 or mark &gt; 100 for mark in self.marks):
-            raise ValueError("marks must be between 0 and 100")
-
-    @property
-    def average(self) -&gt; float:
-        if not self.marks:
-            return 0.0
-        return sum(self.marks) / len(self.marks)
-
-
-student = Student("Ravi", [80, 90, 100])
-print(student.average)
-</code></pre>
-<p><strong>Output:</strong></p>
-<pre><code class="language-python">90.0</code></pre>
-<p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p>
-</section>
 </article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="29-Typing-And-Static-Analysis.html">29 — Type Hints and Static Analysis</a></div><div class="chapter-card next"><small>Next guide →</small><a href="31-Standard-Library-Toolkit.html">31 — Python Standard-Library Toolkit</a></div></nav>
 <footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
 <button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
@@ -970,16 +887,5 @@ print(student.average)
   applyTheme(current);
   if (select) select.addEventListener('change', () => applyTheme(select.value));
 })();
-</script>
-<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
-<script>
-if (window.mermaid) {
-  window.mermaid.initialize({
-    startOnLoad: true,
-    theme: "neutral",
-    securityLevel: "strict",
-    flowchart: { curve: "basis", htmlLabels: false }
-  });
-}
 </script>
 </body></html>
