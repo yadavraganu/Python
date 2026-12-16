@@ -189,102 +189,291 @@ html[data-theme="ocean"] .chapter-card a:hover,html[data-theme="paper"] .chapter
 .practice-project-steps>li:before{content:counter(projectstep);position:absolute;left:0;top:2px;width:28px;height:28px;display:grid;place-items:center;border-radius:9px;background:var(--lava);color:white;font-weight:900;font-size:12px}
 @media(max-width:1000px){.path-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:680px){.path-grid,.practice-check-grid{grid-template-columns:1fr}.path-card{padding:17px}.practice-check{padding:18px}}
-</style></head><body>
+</style><style>
+.markdown-body pre.mermaid{background:#fff;color:#172A30;border:1px solid #E3E8EA;text-align:center;padding:18px;overflow-x:auto}
+.markdown-body pre.mermaid svg{max-width:100%;height:auto}
+@media print{.markdown-body pre.mermaid{break-inside:avoid;box-shadow:none}}
+</style>
+</head><body>
 <div class="overlay" id="overlay"></div>
 <aside aria-label="Guide navigation" class="sidebar" id="sidebar"><div class="side-head"><div class="brand-mark">Py</div><div><div class="side-name">Python Core</div><div class="side-caption">Engineering Guide Library</div></div></div>
 <a class="home-link" data-home="" href="../index.html"><span class="home-icon">⌂</span>Overview &amp; guide index</a><div class="search-wrap"><input aria-label="Search guide navigation" id="navSearch" placeholder="Search chapters and practice…" type="search"/></div><div class="side-label">All Chapters</div><div class="nav-group"><a class="nav-link" href="01-Interview-Roadmap.html"><span class="num">01</span><span>Python Learning Roadmap</span></a><a class="nav-link" href="02-Data-Types.html"><span class="num">02</span><span>Python Data Types</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="03-Functions.html"><span class="num">03</span><span>Python Functions: From Fundamentals to Advanced Concepts</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="04-Scopes.html"><span class="num">04</span><span>Python Scopes and Name Resolution</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="05-Exceptions.html"><span class="num">05</span><span>Python Exceptions and Error Handling</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="06-OneLiners.html"><span class="num">06</span><span>Python One-Liners Cheat Sheet</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="07-Choose-Collection.html"><span class="num">07</span><span>Choosing the Right Python Collection</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="08-Modules-And-Packages.html"><span class="num">08</span><span>Python Modules and Packages — Beginner to Advanced</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="09-Closures.html"><span class="num">09</span><span>Python Closures</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="10-Decorators.html"><span class="num">10</span><span>Python Decorators: Fundamentals to Advanced Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="11-Iterators-Generators.html"><span class="num">11</span><span>Iterators, Iterables, and Generators</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="12-Object-Oriented-Program.html"><span class="num">12</span><span>Object-Oriented Programming in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="13-Dunder-Methods.html"><span class="num">13</span><span>Python Dunder Methods and Data Model</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="14-Context-Manager.html"><span class="num">14</span><span>Python Context Managers</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="15-Python-Descriptors.html"><span class="num">15</span><span>Python Descriptors</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="16-Protocols.html"><span class="num">16</span><span>Python Protocols - Structural Subtyping Guide</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="17-Garbage-Collection.html"><span class="num">17</span><span>Python Garbage Collection</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="18-Internals.html"><span class="num">18</span><span>Python Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="19-Global-Interpreter-Lock.html"><span class="num">19</span><span>The Global Interpreter Lock (GIL)</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="20-Threading-Multiprocessing.html"><span class="num">20</span><span>Python Concurrency: Threads and Processes</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="21-Async-Programming.html"><span class="num">21</span><span>Asynchronous Programming in Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="22-Python-Logger.html"><span class="num">22</span><span>Logging in Python</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="23-Pytest.html"><span class="num">23</span><span>pytest: Testing Python Applications</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="24-CPython-Object-Model.html"><span class="num">24</span><span>CPython Object Model &amp; Memory Internals</span><span class="priority-tag advanced">DEEP</span></a><a class="nav-link" href="25-Python-Design-Patterns.html"><span class="num">25</span><span>Python Design Patterns</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="26-Language-Syntax-And-Control-Flow.html"><span class="num">26</span><span>Python Language Syntax and Control Flow</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="27-Strings-Unicode-And-Regex.html"><span class="num">27</span><span>Strings, Unicode, Formatting, and Regular Expressions</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="28-File-IO-And-Serialization.html"><span class="num">28</span><span>File I/O, Paths, And Serialization</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="29-Typing-And-Static-Analysis.html"><span class="num">29</span><span>Type Hints and Static Analysis</span><span class="priority-tag core">CORE</span></a><a class="nav-link active" href="30-Dataclasses.html"><span class="num">30</span><span>Dataclasses: Deep Dive and Practical Guide</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="31-Standard-Library-Toolkit.html"><span class="num">31</span><span>Python Standard-Library Toolkit</span><span class="priority-tag core">CORE</span></a><a class="nav-link" href="32-Performance-And-Profiling.html"><span class="num">32</span><span>Python Performance and Profiling</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="33-Security-And-Safe-Python.html"><span class="num">33</span><span>Security and Safe Python</span><span class="priority-tag senior">SENIOR</span></a><a class="nav-link" href="34-Python-Architecture-And-Design.html"><span class="num">34</span><span>Python Architecture and Design for Advanced Engineering</span><span class="priority-tag senior">SENIOR</span></a></div><div class="side-label">Practice</div><div class="nav-group"><a class="nav-link" href="../Practice/End-to-End-Python-Project.html"><span class="num">LAB</span><span>End-to-End Python Project</span><span class="priority-tag" style="color:#FFD0A9;background:rgba(230,130,60,.13)">HANDS-ON</span></a></div><div class="empty-search" id="emptySearch">No matching guide found.</div><div class="side-foot">Python language and engineering topics<br/>34 chapters · Practical project · Offline library</div></aside>
 <header class="topbar"><div style="display:flex;align-items:center;gap:12px"><button aria-label="Open navigation" class="mobile-menu" id="mobileMenu">☰ Menu</button><a class="topbrand" href="../index.html"><span class="brand-mark">Py</span><span>Python Core</span></a></div><div class="topright"><span class="meta">Technical guide library</span><div class="theme-control"><label class="theme-label" for="themeSelect">Theme</label><select aria-label="Change guide theme" class="theme-select" id="themeSelect" title="Change theme"><option value="databricks">Databricks</option><option value="midnight">Midnight</option><option value="ocean">Ocean</option><option value="paper">Warm Paper</option></select></div><button class="top-action" onclick="window.print()">Print / Save PDF</button></div></header>
 <main class="main"><div class="container"><div class="breadcrumb"><a href="../index.html">Python Core</a><span class="sep">›</span><span>Object model and design</span></div><section class="hero"><div class="eyebrow"><span class="hero-accent"></span>Object model and design</div><h1>Dataclasses: Deep Dive and Practical Guide</h1><div class="hero-meta"><span class="pill">CHAPTER 30</span><span class="pill">OBJECT MODEL AND DESIGN</span><span class="pill">CORE PRIORITY</span></div></section>
-<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-basic-dataclass">1. Basic dataclass</a><a href="#2-field-ordering-and-defaults">2. Field ordering and defaults</a><a href="#3-mutable-defaults-use-default_factory">3. Mutable defaults: use `default_factory`</a><a href="#4-field-options">4. `field()` options</a><a href="#5-derived-fields-and-validation-with-__post_init__">5. Derived fields and validation with `__post_init__`</a><a href="#6-initvar-for-initialization-only-values">6. `InitVar` for initialization-only values</a><a href="#7-classvar-is-not-an-instance-field">7. `ClassVar` is not an instance field</a><a href="#8-frozen-ordered-and-keyword-only-dataclasses">8. Frozen, ordered, and keyword-only dataclasses</a><a href="#9-equality-and-hashing">9. Equality and hashing</a><a href="#10-inheritance-and-field-ordering">10. Inheritance and field ordering</a><a href="#11-slots-and-memory">11. Slots and memory</a><a href="#12-useful-dataclasses-apis">12. Useful dataclasses APIs</a><a href="#13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</a><a href="#14-common-mistakes">14. Common mistakes</a><a href="#15-review-questions">15. Review Questions</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav><article class="markdown-body">
+<nav aria-label="On this page" class="toc"><div class="toc-head"><span class="toc-title">On this page</span><span class="toc-hint">Jump to a section</span></div><div class="toc-list"><a href="#1-basic-dataclass">1. Basic dataclass</a><a href="#2-field-ordering-and-defaults">2. Field ordering and defaults</a><a href="#3-mutable-defaults-use-default_factory">3. Mutable defaults: use `default_factory`</a><a href="#4-field-options">4. `field()` options</a><a href="#5-derived-fields-and-validation-with-__post_init__">5. Derived fields and validation with `__post_init__`</a><a href="#6-initvar-for-initialization-only-values">6. `InitVar` for initialization-only values</a><a href="#7-classvar-is-not-an-instance-field">7. `ClassVar` is not an instance field</a><a href="#8-frozen-ordered-and-keyword-only-dataclasses">8. Frozen, ordered, and keyword-only dataclasses</a><a href="#9-equality-and-hashing">9. Equality and hashing</a><a href="#10-inheritance-and-field-ordering">10. Inheritance and field ordering</a><a href="#11-slots-and-memory">11. Slots and memory</a><a href="#12-useful-dataclasses-apis">12. Useful dataclasses APIs</a><a href="#13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</a><a href="#14-common-mistakes">14. Common mistakes</a><a href="#15-review-questions">15. Review Questions</a><a href="#knowledge-practical-check">Knowledge &amp; Practical Check</a></div></nav>
 <h2 class="section-anchor" id="1-basic-dataclass">1. Basic dataclass</h2>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<p>Imagine that your program needs to store information about a user: an ID, a name, and whether the account is active. A class is a good way to group that information into one object. The problem is that a simple class often needs repetitive code just to store and display its data.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-    <span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">active</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
+<h3>Step 1: Understand the problem with a regular class</h3>
+<p>Here is a regular class. The <code>__init__()</code> method receives values and copies them into the object with <code>self</code>.</p>
+<pre><code class="language-python">class User:
+    def __init__(self, user_id: int, name: str, active: bool = True):
+        self.user_id = user_id
+        self.name = name
+        self.active = active
 
-<span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"Ana"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="p">)</span>            <span class="c1"># User(user_id=7, name='Ana', active=True)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>       <span class="c1"># Ana</span>
+    def __repr__(self):
+        return (
+            f"User(user_id={self.user_id}, "
+            f"name={self.name!r}, active={self.active})"
+        )
+
+
+user = User(7, "Ana")
+print(user.name)
+print(user)
 </code></pre>
-<p>By default, <code>@dataclass</code> generates:</p>
-<ul>
-<li><code>__init__</code></li>
-<li><code>__repr__</code></li>
-<li><code>__eq__</code></li>
-</ul>
-<p>It can generate ordering methods, hashing behavior, frozen assignment behavior, and slots depending on its options.</p>
+<p>This works, but we had to write the initializer and a representation method ourselves. For simple data-holding classes, Python can generate much of this repetitive code.</p>
+
+<h3>Step 2: Let <code>@dataclass</code> generate the common methods</h3>
+<p>A <strong>dataclass</strong> is a class whose fields are declared with type annotations. The <code>@dataclass</code> decorator reads those declarations and generates common methods for you.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class User:
+    user_id: int
+    name: str
+    active: bool = True
+
+
+user = User(7, "Ana")
+
+print(user.name)
+print(user)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">Ana
+User(user_id=7, name='Ana', active=True)</code></pre>
+<p>Read the class from top to bottom:</p>
+<ol>
+<li><code>from dataclasses import dataclass</code> imports the decorator from Python's standard library.</li>
+<li><code>@dataclass</code> tells Python to process the class as a dataclass.</li>
+<li><code>user_id: int</code> declares a field named <code>user_id</code>. Its annotation documents the expected kind of value.</li>
+<li><code>name: str</code> declares another required field.</li>
+<li><code>active: bool = True</code> declares a field with a default. When the caller does not provide it, the value is <code>True</code>.</li>
+<li><code>User(7, "Ana")</code> creates an instance. The generated initializer assigns the supplied values to the fields.</li>
+</ol>
+
+<h3>Step 3: What does Python generate?</h3>
+<p>With the default options, <code>@dataclass</code> generates these methods when you have not defined them yourself:</p>
+<table>
+<thead><tr><th>Generated method</th><th>What it does</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><code>__init__()</code></td><td>Initializes the fields from constructor arguments.</td><td><code>User(7, "Ana")</code></td></tr>
+<tr><td><code>__repr__()</code></td><td>Creates a useful developer-facing representation.</td><td><code>User(user_id=7, ...)</code></td></tr>
+<tr><td><code>__eq__()</code></td><td>Compares two instances field by field.</td><td><code>User(7, "Ana") == User(7, "Ana")</code></td></tr>
+</tbody>
+</table>
+<pre><code class="language-python">first = User(7, "Ana")
+second = User(7, "Ana")
+third = User(8, "Ana")
+
+print(first == second)  # True
+print(first == third)   # False
+</code></pre>
+<p>Equality is based on the dataclass fields by default. Two separate objects can therefore compare equal when their field values are equal. Dataclass equality normally requires both objects to have the same dataclass type.</p>
+
+<h3>Step 4: Understand what annotations do not do</h3>
+<p>Type annotations describe the values that are expected. They do <strong>not</strong> automatically validate values at runtime.</p>
+<pre><code class="language-python">user = User("seven", "Ana")  # Python permits this at runtime
+print(user.user_id)             # seven
+</code></pre>
+<p>Python does not reject this value just because the annotation says <code>int</code>. Use explicit checks, a parsing layer, or a validation library when data comes from an untrusted source such as a form, file, or API.</p>
+
+<h3>How a dataclass is prepared</h3>
+<pre class="mermaid">flowchart TD
+    A["Write a class with annotated fields"] --> B["Apply the @dataclass decorator"]
+    B --> C["Dataclasses inspect the field declarations"]
+    C --> D["Python generates selected methods"]
+    D --> E["Call the class to create an instance"]
+    E --> F["Use the fields and generated behavior"]</pre>
+<p><strong>Remember:</strong> a dataclass is still a normal Python class. It is not a dictionary, and it does not automatically validate, serialize, or save its data.</p>
+
 <h2 class="section-anchor" id="2-field-ordering-and-defaults">2. Field ordering and defaults</h2>
-<p>A field without a default cannot follow a field with a default in the generated initializer.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<p>The order of fields matters because the generated <code>__init__()</code> method follows that order. A required field must come before a field that has a default value when both are regular positional-or-keyword parameters.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Product</span><span class="p">:</span>
-    <span class="n">sku</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">quantity</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+<h3>Step 1: A valid field order</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class Product:
+    sku: str
+    quantity: int
+    price: float = 0.0
+
+
+product = Product("BOOK-01", 2)
+print(product)
 </code></pre>
-<p>The equivalent invalid definition would place a required field after <code>quantity</code> and raises a <code>TypeError</code> while decorating the class. Reorder the fields or make the later field keyword-only.</p>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">Product(sku='BOOK-01', quantity=2, price=0.0)</code></pre>
+<p><code>sku</code> and <code>quantity</code> are required. <code>price</code> is optional because it has a default.</p>
+
+<h3>Step 2: An invalid field order</h3>
+<pre><code class="language-python">@dataclass
+class Product:
+    sku: str
+    quantity: int = 1
+    price: float
+</code></pre>
+<p>This class raises a <code>TypeError</code> while Python processes the decorator. The problem is that <code>price</code> is required but appears after <code>quantity</code>, which already has a default.</p>
+
+<h3>Step 3: Fix the order or make the later field keyword-only</h3>
+<p>The simplest fix is to place required fields first. When the order is important for readability or compatibility, you can make a field keyword-only:</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Product:
+    sku: str
+    quantity: int = 1
+    price: float = field(kw_only=True)
+
+
+product = Product("BOOK-01", quantity=2, price=12.5)
+print(product)
+</code></pre>
+<p>A keyword-only field must be supplied by its name, as in <code>price=12.5</code>. This also makes function calls easier to read when a class has several fields with similar types.</p>
+<blockquote><p><strong>Remember:</strong> required positional fields first, defaulted positional fields later. Keyword-only fields give you more flexibility. The same ordering rule can appear across dataclass inheritance, which is covered in section 10.</p></blockquote>
+
 <h2 class="section-anchor" id="3-mutable-defaults-use-default_factory">3. Mutable defaults: use <code>default_factory</code></h2>
-<p>Do not use a mutable object as a shared default. Dataclasses reject many unhashable defaults, but <code>default_factory</code> is the correct explicit pattern.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<p>A mutable object is an object that can be changed after it is created. Lists, dictionaries, and sets are common examples. A dataclass field that needs a fresh mutable object for each instance should use <code>field(default_factory=...)</code>.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Cart</span><span class="p">:</span>
-    <span class="n">items</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">list</span><span class="p">)</span>
-    <span class="n">metadata</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+<h3>Step 1: Understand the problem</h3>
+<p>Suppose every shopping cart should start with its own empty list of items. We do not want one cart's changes to appear in another cart.</p>
+<p>Use <code>default_factory=list</code> to ask Python to create a new list when a new instance needs the default value.</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
 
-<span class="n">first</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
-<span class="n">second</span> <span class="o">=</span> <span class="n">Cart</span><span class="p">()</span>
-<span class="n">first</span><span class="o">.</span><span class="n">items</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="s2">"book"</span><span class="p">)</span>
+@dataclass
+class Cart:
+    items: list[str] = field(default_factory=list)
+    notes: dict[str, str] = field(default_factory=dict)
 
-<span class="nb">print</span><span class="p">(</span><span class="n">first</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>     <span class="c1"># ['book']</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">second</span><span class="o">.</span><span class="n">items</span><span class="p">)</span>    <span class="c1"># []</span>
+
+first = Cart()
+second = Cart()
+
+first.items.append("book")
+first.notes["delivery"] = "express"
+
+print(first.items)
+print(second.items)
+print(first.notes)
+print(second.notes)
 </code></pre>
-<p>The factory is called when a new instance needs a value for that field and the caller did not supply one. It should be callable with no arguments. If the caller explicitly supplies the field value, the factory is not called for that instance.</p>
-<h2 class="section-anchor" id="4-field-options">4. <code>field()</code> options</h2>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">['book']
+[]
+{'delivery': 'express'}
+{}</code></pre>
+<p>Each cart gets its own list and dictionary. Changing the first cart does not change the second cart.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">ApiClientConfig</span><span class="p">:</span>
-    <span class="n">base_url</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span>
-    <span class="n">token</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="nb">repr</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">compare</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
-    <span class="n">headers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+<h3>Step 2: How <code>default_factory</code> works</h3>
+<ol>
+<li>Python creates a new <code>Cart</code> instance.</li>
+<li>The constructor checks whether an <code>items</code> value was supplied.</li>
+<li>If no value was supplied, it calls <code>list()</code> to create a new empty list.</li>
+<li>The new list is assigned to that instance's <code>items</code> field.</li>
+<li>The same process happens independently for <code>notes</code>.</li>
+</ol>
+<p>The factory must be a callable that takes no required arguments. You pass the factory itself, such as <code>list</code>, not the result of calling it, such as <code>list()</code>.</p>
+<pre><code class="language-python"># Correct: pass the factory
+items: list[str] = field(default_factory=list)
+
+# Incorrect: this passes a list object, not a factory
+# items: list[str] = field(default_factory=list())
 </code></pre>
-<p>Common <code>field()</code> arguments:</p>
-<ul>
-<li><code>default</code> / <code>default_factory</code>: choose one to provide the field value.</li>
-<li><code>init=False</code>: omit the field from the generated initializer.</li>
-<li><code>repr=False</code>: omit it from the generated representation (useful for secrets).</li>
-<li><code>compare=False</code>: omit it from generated equality and ordering comparisons.</li>
-<li><code>hash=False</code>: exclude it from a generated hash, subject to the dataclass hash rules.</li>
-<li><code>kw_only=True</code>: make the field keyword-only.</li>
-<li><code>metadata</code>: an optional read-only mapping for third-party tools.</li>
-</ul>
-<p>Avoid putting secrets into <code>repr</code>; also avoid logging the full dataclass unless sensitive fields are excluded.</p>
+<p>If the caller supplies an explicit value, the factory is not called for that field for that instance. Immutable defaults such as strings, integers, and tuples can usually be written directly.</p>
+<blockquote><p><strong>Rule to remember:</strong> for a list, dictionary, or set that belongs separately to each object, use <code>default_factory</code>.</p></blockquote>
+
+<h2 class="section-anchor" id="4-field-options"><code>field()</code> options</h2>
+<p>The <code>field()</code> function lets you customize one field. You do not need it for every field. Use it when a field needs special initialization, representation, comparison, or metadata behavior.</p>
+
+<h3>A practical example</h3>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class ApiClientConfig:
+    base_url: str
+    timeout: float = 5.0
+    token: str = field(default="", repr=False, compare=False)
+    headers: dict[str, str] = field(default_factory=dict)
+
+
+first = ApiClientConfig("https://api.example.com", token="secret")
+second = ApiClientConfig("https://api.example.com", token="different")
+
+print(first)
+print(first == second)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">ApiClientConfig(base_url='https://api.example.com', timeout=5.0, headers={})
+True</code></pre>
+<p>The token is still stored on the object, but it is hidden from the generated representation and ignored by the generated equality comparison. This is useful for reducing accidental exposure in logs, but it is not a complete secrets-management solution.</p>
+
+<h3>Common <code>field()</code> arguments</h3>
+<table>
+<thead><tr><th>Argument</th><th>Meaning</th><th>When to use it</th></tr></thead>
+<tbody>
+<tr><td><code>default</code></td><td>Provides a direct default value.</td><td>For simple immutable defaults.</td></tr>
+<tr><td><code>default_factory</code></td><td>Calls a function to create a default value.</td><td>For fresh lists, dictionaries, sets, or other per-instance values.</td></tr>
+<tr><td><code>init=False</code></td><td>Leaves the field out of the generated initializer.</td><td>For a field calculated inside <code>__post_init__()</code>.</td></tr>
+<tr><td><code>repr=False</code></td><td>Leaves the field out of the generated representation.</td><td>For noisy or sensitive values.</td></tr>
+<tr><td><code>compare=False</code></td><td>Leaves the field out of generated equality and ordering comparisons.</td><td>When a field should not affect value identity.</td></tr>
+<tr><td><code>hash=False</code></td><td>Leaves the field out of a generated hash.</td><td>For advanced hash design; understand the equality/hash contract first.</td></tr>
+<tr><td><code>kw_only=True</code></td><td>Makes this field keyword-only in the generated initializer.</td><td>For clearer and more stable constructor calls.</td></tr>
+<tr><td><code>metadata</code></td><td>Stores optional metadata for other tools to inspect.</td><td>For frameworks or libraries that read dataclass field metadata.</td></tr>
+</tbody>
+</table>
+<p>You cannot provide both <code>default</code> and <code>default_factory</code> for the same field. Also remember that <code>repr=False</code> only hides a value from the generated representation; it does not encrypt the value or prevent other code from reading it.</p>
+
 <h2 class="section-anchor" id="5-derived-fields-and-validation-with-__post_init__">5. Derived fields and validation with <code>__post_init__</code></h2>
-<p><code>__post_init__</code> runs after the generated initializer assigns fields. Use it for validation and derived state.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<p>Sometimes the values supplied by the caller are not enough. You may need to check them or calculate another value. The special method <code>__post_init__()</code> is designed for this work.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Rectangle</span><span class="p">:</span>
-    <span class="n">width</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">height</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">area</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<h3>Step 1: Create a field that is calculated later</h3>
+<p>In this example, the caller supplies a rectangle's width and height. The area is calculated after those values have been assigned. Because the caller should not supply the area, declare it with <code>field(init=False)</code>.</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">&lt;=</span> <span class="mi">0</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span> <span class="o">&lt;=</span> <span class="mi">0</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"dimensions must be positive"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">area</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">width</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">height</span>
+@dataclass
+class Rectangle:
+    width: float
+    height: float
+    area: float = field(init=False)
 
-<span class="n">rectangle</span> <span class="o">=</span> <span class="n">Rectangle</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">rectangle</span><span class="o">.</span><span class="n">area</span><span class="p">)</span>  <span class="c1"># 20</span>
+    def __post_init__(self) -&gt; None:
+        if self.width &lt;= 0 or self.height &lt;= 0:
+            raise ValueError("width and height must be positive")
+
+        self.area = self.width * self.height
+
+
+rectangle = Rectangle(4, 5)
+print(rectangle.area)
 </code></pre>
-<p>If the class defines its own <code>__init__</code>, dataclasses do not generate one, and <code>__post_init__</code> is not automatically called by a custom initializer.</p>
-<h2 class="section-anchor" id="5a-a-practical-order-record">A Practical Order Record</h2>
-<p>A dataclass works well when a domain object mainly holds structured state and a small amount of related behavior. Keep external I/O and workflow orchestration in separate services; use the dataclass to protect the object's own basic invariants.</p>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">20</code></pre>
+<h3>Step 2: Follow the initialization sequence</h3>
+<ol>
+<li><code>Rectangle(4, 5)</code> calls the generated <code>__init__()</code>.</li>
+<li>The generated initializer assigns <code>width = 4</code> and <code>height = 5</code>.</li>
+<li>After the generated assignments, Python calls <code>__post_init__()</code>.</li>
+<li>The method checks that both dimensions are positive.</li>
+<li>It calculates <code>area</code> and stores the result on the object.</li>
+<li>If validation fails, it raises <code>ValueError</code> and object creation does not complete normally.</li>
+</ol>
+<pre class="mermaid">flowchart TD
+    A["Call Rectangle(4, 5)"] --> B["Generated __init__ assigns width and height"]
+    B --> C["__post_init__ runs"]
+    C --> D{"Are both dimensions positive?"}
+    D -- "No" --> E["Raise ValueError"]
+    D -- "Yes" --> F["Calculate and store area"]
+    F --> G["The initialized object is ready"]</pre>
+<h3>When should you use <code>__post_init__()</code>?</h3>
+<p>Good uses include checking that a quantity is positive, ensuring that a date range is valid, normalizing a simple value, or calculating a field from other fields. Keep it focused on the object's own data. Database calls, network requests, file access, and multi-step business workflows usually belong in a separate service.</p>
+<p><strong>Important:</strong> <code>__post_init__()</code> is automatically called by the initializer generated by <code>@dataclass</code>. If you write your own <code>__init__()</code>, dataclasses do not generate one and do not automatically call <code>__post_init__()</code> for you.</p>
+<p>Also remember that annotations do not perform runtime validation. For example, a field annotated as <code>float</code> can still receive an unexpected object unless your code checks it.</p>
+
+<h3 class="section-anchor" id="5a-a-practical-order-record">A Practical Order Record</h3>
+<p>Now combine the ideas: a small immutable order line, a mutable order containing a list of lines, per-instance list defaults, and validation at construction time.</p>
 <pre><code class="language-python">from dataclasses import dataclass, field
 
 @dataclass(frozen=True, slots=True)
@@ -292,28 +481,33 @@ class OrderLine:
     sku: str
     quantity: int
 
-    def __post_init__(self) -> None:
-        if not self.sku.strip():
+    def __post_init__(self) -&gt; None:
+        if not isinstance(self.sku, str) or not self.sku.strip():
             raise ValueError("sku cannot be empty")
-        if type(self.quantity) is not int or self.quantity <= 0:
+
+        if (
+            isinstance(self.quantity, bool)
+            or not isinstance(self.quantity, int)
+            or self.quantity &lt; 1
+        ):
             raise ValueError("quantity must be a positive integer")
 
 
-@dataclass(slots=True)
+@dataclass
 class Order:
     order_id: str
     lines: list[OrderLine] = field(default_factory=list)
     status: str = "new"
 
-    def __post_init__(self) -> None:
-        if not self.order_id.strip():
+    def __post_init__(self) -&gt; None:
+        if not isinstance(self.order_id, str) or not self.order_id.strip():
             raise ValueError("order_id cannot be empty")
 
-    def add_line(self, line: OrderLine) -> None:
+    def add_line(self, line: OrderLine) -&gt; None:
         self.lines.append(line)
 
     @property
-    def total_units(self) -> int:
+    def total_units(self) -&gt; int:
         return sum(line.quantity for line in self.lines)
 
 
@@ -325,194 +519,411 @@ print(order.total_units)
 print(order)
 </code></pre>
 <p><strong>Output:</strong></p>
-<pre><code class="language-text">5
-Order(order_id='ORD-1001', lines=[OrderLine(sku='BOOK-01', quantity=2), OrderLine(sku='PEN-02', quantity=3)], status='new')
+<pre><code class="language-python">5
+Order(order_id='ORD-1001', lines=[OrderLine(sku='BOOK-01', quantity=2), OrderLine(sku='PEN-02', quantity=3)], status='new')</code></pre>
+<p>What should you notice?</p>
+<ul>
+<li><code>OrderLine</code> uses <code>frozen=True</code>, so its fields cannot be reassigned through normal attribute access after creation.</li>
+<li><code>Order</code> is not frozen. Its <code>lines</code> list can be changed by adding order lines.</li>
+<li><code>default_factory=list</code> gives each order its own list.</li>
+<li>Validation is close to the data it protects. The order class does not try to connect to a database or send an email.</li>
+</ul>
+<p>This is a useful design pattern: keep the dataclass responsible for the validity and behavior of its own data, and keep external work in application services.</p>
+
+<h2 class="section-anchor" id="6-initvar-for-initialization-only-values"><code>InitVar</code> for initialization-only values</h2>
+<p>Most dataclass fields are stored as part of the object. Sometimes a value is needed only while the object is being initialized. <code>InitVar</code> creates an initialization parameter that is passed to <code>__post_init__()</code> but is not stored as a normal dataclass field.</p>
+
+<h3>Example: calculate a total using a temporary tax rate</h3>
+<pre><code class="language-python">from dataclasses import InitVar, dataclass, field
+
+@dataclass
+class Invoice:
+    subtotal: float
+    tax_rate: InitVar[float]
+    total: float = field(init=False)
+
+    def __post_init__(self, tax_rate: float) -&gt; None:
+        if self.subtotal &lt; 0:
+            raise ValueError("subtotal cannot be negative")
+        if tax_rate &lt; 0:
+            raise ValueError("tax_rate cannot be negative")
+
+        self.total = round(self.subtotal * (1 + tax_rate), 2)
+
+
+invoice = Invoice(100.0, 0.18)
+print(invoice.total)
+print(hasattr(invoice, "tax_rate"))
 </code></pre>
-<p>The <code>default_factory</code> gives each order its own list. <code>OrderLine</code> is frozen, so its validated SKU and quantity cannot be reassigned through normal attribute access after construction. The containing <code>Order</code> remains mutable, and its <code>lines</code> list can still be changed. Validation is local to the data object; loading files, writing to a database, retrying a request, and coordinating order state belong in application services.</p>
-<h2 class="section-anchor" id="6-initvar-for-initialization-only-values">6. <code>InitVar</code> for initialization-only values</h2>
-<p><code>InitVar[T]</code> makes a value an initializer parameter that is passed to <code>__post_init__</code> but is not stored as a normal dataclass field.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">InitVar</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">118.0
+False</code></pre>
+<p>Follow the values:</p>
+<ol>
+<li><code>Invoice(100.0, 0.18)</code> passes the subtotal and the tax rate into the generated initializer.</li>
+<li>The subtotal is stored as a normal field.</li>
+<li>The tax rate is passed to <code>__post_init__()</code>.</li>
+<li>The method calculates the total and stores it in the <code>total</code> field.</li>
+<li>The tax rate itself is not kept as a normal field on the instance.</li>
+</ol>
+<p><code>InitVar</code> values are not included in <code>dataclasses.fields()</code> or <code>asdict()</code>. This is useful for temporary inputs, but do not use it when you need to access the original value later.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">raw_password</span><span class="p">:</span> <span class="n">InitVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
-    <span class="n">password_length</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">init</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<h2 class="section-anchor" id="7-classvar-is-not-an-instance-field"><code>ClassVar</code> is not an instance field</h2>
+<p>A normal dataclass field belongs to each instance. A <code>ClassVar</code> is a class-level attribute shared through the class rather than a field managed by the dataclass.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+from typing import ClassVar
 
-    <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">raw_password</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_password</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">12</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"password is too short"</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">password_length</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">raw_password</span><span class="p">)</span>
+@dataclass
+class Job:
+    default_queue: ClassVar[str] = "normal"
+    job_id: int
+    name: str
 
-<span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="s2">"Ana"</span><span class="p">,</span> <span class="s2">"correct-horse"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">user</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">user</span><span class="o">.</span><span class="n">password_length</span><span class="p">)</span>
+
+job = Job(101, "Daily report")
+
+print(job.name)
+print(Job.default_queue)
+print(job)
 </code></pre>
-<p><code>InitVar</code> values are passed to <code>__post_init__</code> but are not stored as normal fields, are not returned by <code>dataclasses.fields()</code>, and are not included in <code>asdict()</code>. This example demonstrates initialization flow only; do not store plaintext passwords in production. Use a dedicated password-hashing scheme.</p>
-<h2 class="section-anchor" id="7-classvar-is-not-an-instance-field">7. <code>ClassVar</code> is not an instance field</h2>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">ClassVar</span>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">Daily report
+normal
+Job(job_id=101, name='Daily report')</code></pre>
+<p><code>default_queue</code> is not included in the generated initializer, representation, equality comparison, or the result of <code>dataclasses.fields()</code>. The two actual instance fields are <code>job_id</code> and <code>name</code>.</p>
+<p>Use <code>ClassVar</code> for class-level constants or configuration shared by all instances. Do not use it for data that should vary from one object to another.</p>
 
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Job</span><span class="p">:</span>
-    <span class="n">default_queue</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"normal"</span>
-    <span class="n">job_id</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-</code></pre>
-<p><code>default_queue</code> is a class attribute, not included in the generated initializer, <code>repr</code>, equality, or <code>dataclasses.fields()</code>.</p>
 <h2 class="section-anchor" id="8-frozen-ordered-and-keyword-only-dataclasses">8. Frozen, ordered, and keyword-only dataclasses</h2>
-<p><strong>Version note:</strong> <code>kw_only=</code>, <code>match_args=</code>, and <code>slots=</code> are available from Python 3.10. The examples here match the project's Python 3.10+ baseline.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<p>The dataclass decorator has options that change how instances behave. These options are available in Python 3.10 or later where noted below.</p>
 
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">order</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Coordinate</span><span class="p">:</span>
-    <span class="n">x</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">y</span><span class="p">:</span> <span class="nb">int</span>
+<h3>8.1 <code>frozen=True</code>: prevent normal field reassignment</h3>
+<pre><code class="language-python">from dataclasses import dataclass
 
-<span class="n">a</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="n">b</span> <span class="o">=</span> <span class="n">Coordinate</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+@dataclass(frozen=True)
+class Coordinate:
+    x: float
+    y: float
 
-<span class="nb">print</span><span class="p">(</span><span class="n">a</span> <span class="o">&lt;</span> <span class="n">b</span><span class="p">)</span>           <span class="c1"># True: ordering follows the field order (x, then y)</span>
-<span class="c1"># a.x = 10             # FrozenInstanceError</span>
+
+point = Coordinate(10, 20)
+print(point)
+
+# This raises dataclasses.FrozenInstanceError:
+# point.x = 50
 </code></pre>
-<ul>
-<li><code>frozen=True</code> prevents ordinary field assignment/deletion; it is shallow emulated immutability, not deep immutability.</li>
-<li><code>order=True</code> generates <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code> using field declaration order. Equality and ordering generally require the same dataclass type.</li>
-<li><code>kw_only=True</code> makes generated initializer parameters keyword-only. This can make APIs more resilient when fields are added.</li>
-<li><code>match_args=True</code> (default) can expose positional fields for structural pattern matching.</li>
-</ul>
-<p><code>frozen=True</code> blocks ordinary field assignment and deletion by generating guarded methods; it is shallow, emulated immutability, not deep immutability. Nested lists and dictionaries can still be mutated, and deliberate calls to <code>object.__setattr__()</code> can bypass the guard. A frozen dataclass is normally hashable when <code>eq=True</code>, but every field participating in the generated hash must itself be hashable.</p>
+<p>After construction, normal assignment or deletion of a field raises <code>FrozenInstanceError</code>. This is useful for values that should behave like fixed records, such as coordinates, IDs, or configuration snapshots.</p>
+<p><strong>Frozen does not mean deeply immutable.</strong> If a frozen dataclass contains a list or dictionary, the list or dictionary can still be changed. The frozen option prevents normal reassignment of the field; it does not recursively freeze objects stored inside it.</p>
+
+<h3>8.2 <code>order=True</code>: generate ordering comparisons</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(frozen=True, order=True)
+class Coordinate:
+    x: int
+    y: int
+
+
+first = Coordinate(1, 2)
+second = Coordinate(2, 1)
+
+print(first &lt; second)
+print(sorted([second, first]))
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">True
+[Coordinate(x=1, y=2), Coordinate(x=2, y=1)]</code></pre>
+<p>Ordering follows field declaration order, like comparing tuples: first compare <code>x</code>; if those values are equal, compare <code>y</code>. Ordering comparisons normally require the same dataclass type. Use <code>order=True</code> only when this field-by-field order has a meaningful interpretation in your application.</p>
+
+<h3>8.3 <code>kw_only=True</code>: require named arguments</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(kw_only=True)
+class ApiConfig:
+    base_url: str
+    timeout: float = 5.0
+
+
+config = ApiConfig(
+    base_url="https://api.example.com",
+    timeout=10.0,
+)
+print(config)
+</code></pre>
+<p>All fields in this example must be supplied by keyword. This makes calls more readable and helps prevent mistakes when several parameters have the same type.</p>
+
+<h3>8.4 <code>match_args</code> and pattern matching</h3>
+<p><code>match_args=True</code> is the default. It allows eligible fields to be used in positional structural pattern matching. You can also match by field name, which is often easier to read:</p>
+<pre><code class="language-python">match point:
+    case Coordinate(x=0, y=0):
+        print("Origin")
+    case Coordinate(x, y):
+        print(f"Point at {x}, {y}")
+</code></pre>
+<p>Use keyword patterns when clarity matters. The class-level options <code>kw_only</code>, <code>match_args</code>, and <code>slots</code> were introduced in Python 3.10.</p>
+
 <h2 class="section-anchor" id="9-equality-and-hashing">9. Equality and hashing</h2>
-<p>The default dataclass uses field-based equality. With <code>eq=True</code> and <code>frozen=True</code>, a hash is normally generated. With <code>eq=True</code> and <code>frozen=False</code>, instances are normally unhashable because mutable objects should not be used as hash keys when their equality-relevant state can change.</p>
-<p>You can set <code>eq=False</code>, or explicitly control <code>unsafe_hash</code>, but do so only after understanding the equality/hash contract:</p>
+<p>Equality and hashing are related, but they do different jobs:</p>
 <ul>
-<li>Equal objects must have equal hashes.</li>
-<li>A key's hash and equality behavior must remain stable while it is in a dict or set.</li>
-<li><code>unsafe_hash=True</code> does not make mutable fields safe.</li>
+<li><strong>Equality</strong> answers whether two objects should be treated as equal.</li>
+<li><strong>Hashing</strong> produces an integer used by hash-based collections such as dictionaries and sets.</li>
 </ul>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
+<p>By default, dataclasses compare fields for equality. Their default hash behavior depends on the <code>eq</code> and <code>frozen</code> options.</p>
 
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">CacheKey</span><span class="p">:</span>
-    <span class="n">tenant_id</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">resource</span><span class="p">:</span> <span class="nb">str</span>
-
-<span class="n">cache</span> <span class="o">=</span> <span class="p">{</span><span class="n">CacheKey</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"orders"</span><span class="p">):</span> <span class="s2">"cached"</span><span class="p">}</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">cache</span><span class="p">[</span><span class="n">CacheKey</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="s2">"orders"</span><span class="p">)])</span>  <span class="c1"># cached</span>
-</code></pre>
-<h2 class="section-anchor" id="10-inheritance-and-field-ordering">10. Inheritance and field ordering</h2>
-<p>Dataclasses inherit fields from dataclass base classes. The final field order follows the dataclass field collection rules, and a required non-keyword-only field cannot follow a defaulted field in the generated initializer—even if the fields come from different classes.</p>
-<p>A common solution is to make subclass-only parameters keyword-only:</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span>
-
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Base</span><span class="p">:</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-    <span class="n">enabled</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span>
-
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Specialized</span><span class="p">(</span><span class="n">Base</span><span class="p">):</span>
-    <span class="n">endpoint</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default</span><span class="o">=</span><span class="s2">""</span><span class="p">,</span> <span class="n">kw_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-</code></pre>
-<p>Design inheritance around a coherent data model; do not use dataclass inheritance merely to share a few unrelated fields.</p>
-<h2 class="section-anchor" id="11-slots-and-memory">11. Slots and memory</h2>
-<p><code>slots=True</code> asks dataclasses to create a slotted class. It can reduce per-instance memory and prevent arbitrary attributes, but it has inheritance, weak-reference, and introspection implications. The decorator returns a new class object when <code>slots=True</code> is used, so code that relies on class identity or custom metaclass behavior should be tested carefully.</p>
-<p><strong>Version and inheritance notes:</strong> <code>slots=True</code> is available from Python 3.10, which matches the project baseline. A non-slotted base class can still give instances a <code>__dict__</code>, so the memory benefit depends on the whole inheritance chain. The <code>weakref_slot=</code> option was added in Python 3.11 and is not available in Python 3.10.</p>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
-
-<span class="nd">@dataclass</span><span class="p">(</span><span class="n">slots</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">Point</span><span class="p">:</span>
-    <span class="n">x</span><span class="p">:</span> <span class="nb">float</span>
-    <span class="n">y</span><span class="p">:</span> <span class="nb">float</span>
-
-<span class="n">point</span> <span class="o">=</span> <span class="n">Point</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">point</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">point</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
-</code></pre>
-<p>Measure real workloads before using slots as an optimization. See <a href="12-Object-Oriented-Program.html">Chapter 12 — Object-Oriented Programming in Python</a> for general <code>__slots__</code> behavior.</p>
-<h2 class="section-anchor" id="12-useful-dataclasses-apis">12. Useful dataclasses APIs</h2>
-<pre><code class="language-python"><span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">asdict</span><span class="p">,</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">fields</span><span class="p">,</span> <span class="n">is_dataclass</span><span class="p">,</span> <span class="n">replace</span>
-
-<span class="nd">@dataclass</span>
-<span class="k">class</span><span class="w"> </span><span class="nc">User</span><span class="p">:</span>
-    <span class="n">user_id</span><span class="p">:</span> <span class="nb">int</span>
-    <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
-
-<span class="n">user</span> <span class="o">=</span> <span class="n">User</span><span class="p">(</span><span class="mi">7</span><span class="p">,</span> <span class="s2">"Ana"</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="n">is_dataclass</span><span class="p">(</span><span class="n">user</span><span class="p">))</span>                 <span class="c1"># True</span>
-<span class="nb">print</span><span class="p">([</span><span class="n">field</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">field</span> <span class="ow">in</span> <span class="n">fields</span><span class="p">(</span><span class="n">user</span><span class="p">)])</span>  <span class="c1"># ['user_id', 'name']</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">asdict</span><span class="p">(</span><span class="n">user</span><span class="p">))</span>                        <span class="c1"># {'user_id': 7, 'name': 'Ana'}</span>
-
-<span class="n">renamed</span> <span class="o">=</span> <span class="n">replace</span><span class="p">(</span><span class="n">user</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"Asha"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">renamed</span><span class="p">)</span>                             <span class="c1"># User(user_id=7, name='Asha')</span>
-</code></pre>
-<ul>
-<li><code>fields()</code> returns metadata for actual dataclass fields; <code>ClassVar</code> and <code>InitVar</code> declarations are excluded.</li>
-<li><code>asdict()</code> recursively converts nested dataclasses and containers, and deep-copies other objects as needed. It can be expensive for large object graphs and is not automatically a JSON serializer for every field type.</li>
-<li><code>astuple()</code> is the tuple-oriented counterpart.</li>
-<li><code>replace()</code> creates a new instance with selected initializer values changed. It does not copy <code>init=False</code> fields directly, so those values may be recomputed by <code>__post_init__</code>. Required <code>InitVar</code> values must be supplied again when using <code>replace()</code>.</li>
-<li><code>is_dataclass()</code> checks a class or instance.</li>
-<li><code>make_dataclass()</code> constructs a dataclass dynamically; ordinary class definitions are usually clearer.</li>
-</ul>
-<h2 class="section-anchor" id="13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</h2>
+<h3>Common default behavior</h3>
 <table>
-<thead>
-<tr>
-<th>Tool</th>
-<th>Best fit</th>
-<th>Runtime characteristics</th>
-</tr>
-</thead>
+<thead><tr><th>Options</th><th>Usual hash behavior</th><th>Reason</th></tr></thead>
 <tbody>
-<tr>
-<td><code>dict</code></td>
-<td>Dynamic key/value data</td>
-<td>Flexible, no declared schema by default.</td>
-</tr>
-<tr>
-<td><code>TypedDict</code></td>
-<td>Typed dictionary payloads</td>
-<td>Static description; still a regular <code>dict</code> at runtime.</td>
-</tr>
-<tr>
-<td><code>NamedTuple</code> / <code>namedtuple</code></td>
-<td>Small immutable tuple-like records</td>
-<td>Tuple unpacking/indexing and named fields.</td>
-</tr>
-<tr>
-<td><code>dataclass</code></td>
-<td>Domain records with fields and behavior</td>
-<td>Generated methods, defaults, validation hooks, options.</td>
-</tr>
-<tr>
-<td>Regular class</td>
-<td>Custom lifecycle, invariants, or behavior-heavy objects</td>
-<td>Maximum control, more boilerplate.</td>
-</tr>
+<tr><td><code>eq=True, frozen=False</code></td><td>Unhashable</td><td>Equality can depend on mutable fields, so the object's hash should not be used as a stable key.</td></tr>
+<tr><td><code>eq=True, frozen=True</code></td><td>Hash is generated</td><td>The dataclass is designed to prevent normal reassignment of its fields.</td></tr>
+<tr><td><code>eq=False</code></td><td>Dataclass does not generate equality; hash behavior follows the class's inheritance and other settings.</td><td>You are choosing not to use generated value equality.</td></tr>
 </tbody>
 </table>
+
+<h3>Example: use an immutable object as a dictionary key</h3>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class CacheKey:
+    tenant_id: int
+    resource: str
+
+
+cache = {
+    CacheKey(1, "orders"): "cached result"
+}
+
+print(cache[CacheKey(1, "orders")])
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">cached result</code></pre>
+<p>The newly created key compares equal to the key already in the dictionary, and its hash is consistent with that equality.</p>
+
+<h3>Important equality and hash rules</h3>
+<ul>
+<li>If two objects compare equal, their hashes must be equal.</li>
+<li>Do not change equality-relevant state while an object is being used as a dictionary key or set member.</li>
+<li><code>frozen=True</code> does not make nested mutable values hashable. A frozen dataclass containing a list can still fail when Python tries to calculate its generated hash.</li>
+<li><code>unsafe_hash=True</code> asks dataclasses to generate a hash in situations where it would normally avoid doing so. It does not make mutable state safe.</li>
+</ul>
+<p>Use a frozen dataclass as a hash key only when the values used for equality and hashing are themselves stable and hashable.</p>
+
+<h2 class="section-anchor" id="10-inheritance-and-field-ordering">10. Inheritance and field ordering</h2>
+<p>A dataclass can inherit from another dataclass. Fields from the base class are included in the generated initializer of the child class. This is useful when the classes really share a common data model.</p>
+
+<h3>Example: a base class with a default field</h3>
+<p>Here is a base class whose <code>enabled</code> field has a default. Adding a new required positional field after it in a child class causes the same ordering problem from section 2.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass
+class Base:
+    name: str
+    enabled: bool = True
+
+
+# This raises TypeError because endpoint is required
+# but follows the inherited defaulted field:
+#
+# @dataclass
+# class Specialized(Base):
+#     endpoint: str
+</code></pre>
+<h3>Fix: make the child-only field keyword-only</h3>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Base:
+    name: str
+    enabled: bool = True
+
+
+@dataclass
+class Specialized(Base):
+    endpoint: str = field(kw_only=True)
+
+
+service = Specialized("orders", endpoint="/v1/orders")
+print(service)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">Specialized(name='orders', enabled=True, endpoint='/v1/orders')</code></pre>
+<p>Keyword-only fields allow the inherited positional fields to keep their order while requiring the new field to be supplied by name. Design inheritance around a genuine shared model; do not create a dataclass parent just to avoid repeating one or two unrelated attributes.</p>
+
+<h2 class="section-anchor" id="11-slots-and-memory">11. Slots and memory</h2>
+<p><code>slots=True</code> asks dataclasses to create a slotted class. A slotted instance stores its declared attributes in slots rather than relying on a normal per-instance <code>__dict__</code>, when the inheritance chain allows it.</p>
+<pre><code class="language-python">from dataclasses import dataclass
+
+@dataclass(slots=True)
+class Point:
+    x: float
+    y: float
+
+
+point = Point(1, 2)
+print(point.x, point.y)
+
+# This normally raises AttributeError because
+# "label" was not declared as a field:
+# point.label = "home"
+</code></pre>
+<p>Potential benefits include lower per-instance memory use for suitable classes and preventing accidental creation of undeclared attributes. However, there are trade-offs:</p>
+<ul>
+<li>A non-slotted base class can still provide instances with a <code>__dict__</code>, reducing the benefit.</li>
+<li>Code that expects arbitrary new attributes may stop working.</li>
+<li>Inheritance, weak references, introspection, and custom metaclasses need to be tested.</li>
+<li>With <code>slots=True</code>, the dataclass decorator returns a new class object. Code that depends on class identity or unusual class-creation behavior should be tested carefully.</li>
+</ul>
+<p><code>slots=True</code> was added in Python 3.10. The <code>weakref_slot=True</code> option was added in Python 3.11. Measure a real workload before choosing slots only for performance reasons.</p>
+
+<h2 class="section-anchor" id="12-useful-dataclasses-apis">12. Useful dataclasses APIs</h2>
+<p>The <code>dataclasses</code> module includes helper functions for inspecting, converting, and copying dataclass instances.</p>
+<pre><code class="language-python">from dataclasses import (
+    asdict,
+    dataclass,
+    fields,
+    is_dataclass,
+    replace,
+)
+
+@dataclass
+class User:
+    user_id: int
+    name: str
+
+
+user = User(7, "Ana")
+
+print(is_dataclass(user))
+print([item.name for item in fields(user)])
+print(asdict(user))
+
+renamed = replace(user, name="Asha")
+print(renamed)
+print(user)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">True
+['user_id', 'name']
+{'user_id': 7, 'name': 'Ana'}
+User(user_id=7, name='Asha')
+User(user_id=7, name='Ana')</code></pre>
+<h3>What each helper does</h3>
+<table>
+<thead><tr><th>Function</th><th>Purpose</th><th>Important detail</th></tr></thead>
+<tbody>
+<tr><td><code>fields()</code></td><td>Returns metadata about dataclass fields.</td><td><code>ClassVar</code> and <code>InitVar</code> declarations are excluded.</td></tr>
+<tr><td><code>asdict()</code></td><td>Converts a dataclass to a dictionary.</td><td>Nested dataclasses and containers are recursively converted; other objects are deep-copied as needed.</td></tr>
+<tr><td><code>astuple()</code></td><td>Converts a dataclass to a tuple.</td><td>It follows the dataclass field order.</td></tr>
+<tr><td><code>replace()</code></td><td>Creates a new instance with selected values changed.</td><td>It calls the class initializer again; it does not directly copy <code>init=False</code> fields.</td></tr>
+<tr><td><code>is_dataclass()</code></td><td>Checks whether an object or class is a dataclass.</td><td>It can be used with either a class or an instance.</td></tr>
+<tr><td><code>make_dataclass()</code></td><td>Creates a dataclass dynamically.</td><td>A normal class definition is usually easier to read and maintain.</td></tr>
+</tbody>
+</table>
+<p><strong>Two useful cautions:</strong> <code>asdict()</code> is not automatically a JSON serializer for every possible field value, such as custom objects or date/time values. Also, <code>replace()</code> creates a new instance and runs initialization again. If a class uses required <code>InitVar</code> values without defaults, those values may need to be supplied again to <code>replace()</code>.</p>
+
+<h2 class="section-anchor" id="13-dataclass-vs-other-data-containers">13. Dataclass vs other data containers</h2>
+<p>Python offers several ways to group data. Choose based on how the data will be used, not just on which syntax looks shortest.</p>
+<table>
+<thead><tr><th>Tool</th><th>Best fit</th><th>Runtime characteristics</th></tr></thead>
+<tbody>
+<tr><td><code>dict</code></td><td>Flexible key/value data where the shape may change.</td><td>Dynamic keys; no declared schema by default.</td></tr>
+<tr><td><code>TypedDict</code></td><td>Dictionary-shaped data that benefits from static type checking.</td><td>Still a regular dictionary at runtime; annotations do not validate incoming values.</td></tr>
+<tr><td><code>NamedTuple</code> / <code>namedtuple</code></td><td>Small tuple-like records that should be immutable.</td><td>Supports tuple indexing and unpacking as well as named fields.</td></tr>
+<tr><td><code>dataclass</code></td><td>Domain records with named fields, defaults, and a little related behavior.</td><td>Can generate methods, support validation hooks, and configure equality and mutability.</td></tr>
+<tr><td>Regular class</td><td>Objects with custom lifecycle, complex invariants, or behavior-heavy responsibilities.</td><td>More control, but you write more of the behavior yourself.</td></tr>
+</tbody>
+</table>
+<p>A practical rule: use a dataclass when the object is mainly a clearly defined collection of values. Use a regular class when object creation, state changes, or behavior need more explicit control.</p>
+
 <h2 class="section-anchor" id="14-common-mistakes">14. Common mistakes</h2>
 <ul>
-<li>Using <code>items: list[str] = []</code> rather than <code>field(default_factory=list)</code>.</li>
-<li>Assuming dataclass annotations perform runtime validation. A dataclass constructor stores the supplied values; add explicit validation or use a dedicated parsing/validation layer for external data.</li>
-<li>Assuming <code>frozen=True</code> deeply freezes nested lists or dicts.</li>
-<li>Using <code>unsafe_hash=True</code> to silence an error without ensuring stable hash/equality.</li>
-<li>Assuming <code>asdict()</code> is a shallow, zero-copy conversion.</li>
-<li>Forgetting that <code>ClassVar</code> is excluded from dataclass fields.</li>
-<li>Using a dataclass for a type with complex lifecycle and invariants where a regular class is clearer.</li>
-<li>Exposing passwords, API keys, or tokens in the generated <code>repr</code>.</li>
+<li><strong>Using a shared mutable default.</strong> Use <code>field(default_factory=list)</code> or another suitable factory for per-instance mutable values.</li>
+<li><strong>Thinking annotations validate data.</strong> An annotation such as <code>age: int</code> does not reject a string at runtime. Add explicit validation where data enters your program.</li>
+<li><strong>Thinking frozen means deeply immutable.</strong> A frozen field that refers to a list can still refer to a list whose contents change.</li>
+<li><strong>Using <code>unsafe_hash=True</code> to silence an error.</strong> First understand whether all equality-relevant values are stable and hashable.</li>
+<li><strong>Assuming <code>asdict()</code> is shallow.</strong> It recursively converts dataclasses and containers and may deep-copy other values.</li>
+<li><strong>Forgetting the difference between <code>ClassVar</code> and an instance field.</strong> A <code>ClassVar</code> is excluded from dataclass field handling.</li>
+<li><strong>Putting too much work in <code>__post_init__()</code>.</strong> Keep local validation and simple derived values there. Put I/O and workflows in services.</li>
+<li><strong>Using a dataclass for every class.</strong> A regular class can be clearer when the object has a complex lifecycle or behavior.</li>
+<li><strong>Exposing secrets in <code>repr</code>.</strong> Consider <code>repr=False</code> for sensitive fields, and avoid logging sensitive objects unnecessarily.</li>
+<li><strong>Assuming <code>replace()</code> copies every field exactly.</strong> It reconstructs the instance through initialization; derived <code>init=False</code> fields may be recalculated.</li>
 </ul>
+
 <h2 class="section-anchor" id="15-review-questions">15. Review Questions</h2>
+<p>Try to answer these without looking back at the examples. The goal is to explain the idea in your own words, not merely remember an option name.</p>
 <ol>
-<li>What does <code>@dataclass</code> generate by default?</li>
-<li>Why does <code>default_factory</code> solve the mutable-default problem?</li>
-<li>What is the difference between <code>InitVar</code> and a normal field?</li>
-<li>Why is a mutable dataclass normally unhashable?</li>
-<li>What does <code>frozen=True</code> guarantee, and what does it not guarantee?</li>
-<li>When would you use <code>TypedDict</code>, <code>NamedTuple</code>, or a dataclass?</li>
-<li>What trade-offs come with <code>slots=True</code>?</li>
-<li>How do dataclass inheritance and keyword-only fields interact?</li>
+<li>What problem does <code>@dataclass</code> solve, and which methods does it generate by default?</li>
+<li>Do type annotations on dataclass fields validate values at runtime?</li>
+<li>Why must a required positional field normally appear before a field with a default?</li>
+<li>Why is <code>field(default_factory=list)</code> safer than a shared mutable default?</li>
+<li>What is the difference between <code>init=False</code> and <code>InitVar</code>?</li>
+<li>When is <code>__post_init__()</code> called, and what happens if you write your own initializer?</li>
+<li>What does <code>ClassVar</code> tell the dataclass decorator?</li>
+<li>What does <code>frozen=True</code> prevent, and what does it not prevent?</li>
+<li>Why are mutable dataclasses normally unhashable?</li>
+<li>How can a keyword-only field help with dataclass inheritance?</li>
+<li>What trade-offs should you consider before using <code>slots=True</code>?</li>
+<li>What is the difference between <code>asdict()</code> and <code>replace()</code>?</li>
 </ol>
-<section class="practice-check section-anchor" id="knowledge-practical-check"><h2>Knowledge &amp; Practical Check</h2><div class="practice-check-grid"><div class="practice-check-block"><h3>Explain</h3><p>Explain dataclass defaults, default_factory, frozen instances, and when a regular class is more suitable.</p></div><div class="practice-check-block"><h3>Apply</h3><p>Model a configuration or transaction record and add validation without putting I/O into the data object.</p></div></div><p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p></section></article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="29-Typing-And-Static-Analysis.html">29 — Type Hints and Static Analysis</a></div><div class="chapter-card next"><small>Next guide →</small><a href="31-Standard-Library-Toolkit.html">31 — Python Standard-Library Toolkit</a></div></nav>
+<details>
+<summary>Suggested answers — open after you try</summary>
+<ol>
+<li>It reduces repetitive code for data-holding classes. By default, it generates an initializer, a useful representation, and field-based equality when those methods are not already defined.</li>
+<li>No. Annotations document expected types and support tools such as type checkers, but runtime validation must be added separately.</li>
+<li>The generated positional initializer cannot place a required argument after an optional argument with a default.</li>
+<li>The factory is called to create a new mutable value for each instance that needs a default.</li>
+<li><code>init=False</code> is a stored dataclass field omitted from the generated initializer. <code>InitVar</code> is an initialization-only parameter passed to <code>__post_init__()</code> and not stored as a normal field.</li>
+<li>It is called after the generated initializer assigns the fields. If you define your own initializer, dataclasses do not automatically call it.</li>
+<li>It marks a class-level attribute that should not be treated as a normal dataclass field.</li>
+<li>It prevents normal reassignment or deletion of fields. It does not recursively freeze mutable objects stored inside those fields.</li>
+<li>Because equality may depend on values that can change, which could make an object's hash unstable while it is in a dictionary or set.</li>
+<li>A keyword-only child field can be supplied by name without breaking the positional/default ordering of inherited fields.</li>
+<li>Consider memory measurements, inheritance, weak references, arbitrary attributes, and compatibility with class-creation behavior.</li>
+<li><code>asdict()</code> converts a dataclass to dictionary data. <code>replace()</code> creates a new dataclass instance with selected initialization values changed.</li>
+</ol>
+</details>
+
+<section class="practice-check section-anchor" id="knowledge-practical-check">
+<h2>Knowledge &amp; Practical Check</h2>
+<div class="practice-check-grid">
+<div class="practice-check-block">
+<h3>Explain</h3>
+<p>Explain dataclass defaults, <code>default_factory</code>, <code>frozen</code> instances, and when a regular class is more suitable. Try to explain each concept using a small example of your own.</p>
+</div>
+<div class="practice-check-block">
+<h3>Apply</h3>
+<p>Create a <code>Student</code> dataclass with a name, a list of marks, and a calculated average. Give every student a separate marks list, validate the marks in <code>__post_init__()</code>, and make the average a derived field or property.</p>
+</div>
+</div>
+<h3>A small starter exercise</h3>
+<p>Before writing the solution, think through these questions: Which fields are supplied by the caller? Which field should be calculated? Which value needs a fresh list for every student?</p>
+<pre><code class="language-python">from dataclasses import dataclass, field
+
+@dataclass
+class Student:
+    name: str
+    marks: list[float] = field(default_factory=list)
+
+    def __post_init__(self) -&gt; None:
+        if not self.name.strip():
+            raise ValueError("name cannot be empty")
+        if any(mark &lt; 0 or mark &gt; 100 for mark in self.marks):
+            raise ValueError("marks must be between 0 and 100")
+
+    @property
+    def average(self) -&gt; float:
+        if not self.marks:
+            return 0.0
+        return sum(self.marks) / len(self.marks)
+
+
+student = Student("Ravi", [80, 90, 100])
+print(student.average)
+</code></pre>
+<p><strong>Output:</strong></p>
+<pre><code class="language-python">90.0</code></pre>
+<p class="check-footer">For a connected coding exercise and a practical code-review drill, use the <a href="../Practice/End-to-End-Python-Project.html">End-to-End Python Project</a>.</p>
+</section>
+</article><nav aria-label="Previous and next guide" class="chapter-nav"><div class="chapter-card"><small>← Previous guide</small><a href="29-Typing-And-Static-Analysis.html">29 — Type Hints and Static Analysis</a></div><div class="chapter-card next"><small>Next guide →</small><a href="31-Standard-Library-Toolkit.html">31 — Python Standard-Library Toolkit</a></div></nav>
 <footer class="footer"><span>Python Core · HTML Guide Library</span><span>Use the chapter navigation to move between topics</span></footer></div></main>
 <button aria-label="Back to top" class="to-top" id="toTop">↑</button><script>
 (function(){
@@ -559,5 +970,16 @@ Order(order_id='ORD-1001', lines=[OrderLine(sku='BOOK-01', quantity=2), OrderLin
   applyTheme(current);
   if (select) select.addEventListener('change', () => applyTheme(select.value));
 })();
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>
+if (window.mermaid) {
+  window.mermaid.initialize({
+    startOnLoad: true,
+    theme: "neutral",
+    securityLevel: "strict",
+    flowchart: { curve: "basis", htmlLabels: false }
+  });
+}
 </script>
 </body></html>
